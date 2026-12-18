@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website to App demo · Bayou Oak Family Dental · Lucid Path Advisory</title>
+  <meta name="description" content="Interactive demo: a fictional Houston clinic, Bayou Oak Family Dental, rebuilt as a phone app. Synthetic data only — booking, a patient assistant, and simulated push notifications. Not a real practice.">
+  <meta name="theme-color" content="#f3f7f8">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip" href="#demo">Skip to the demo</a>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.2 3.8 10v9.2c0 .6.4 1 1 1H9v-6.2h6V20h4.2c.6 0 1-.4 1-1V10L12 3.2Z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><path fill="currentColor" d="M8 2.4h2V5h4V2.4h2V5h1.6A2.4 2.4 0 0 1 20 7.4v11.2A2.4 2.4 0 0 1 17.6 21H6.4A2.4 2.4 0 0 1 4 18.6V7.4A2.4 2.4 0 0 1 6.4 5H8V2.4ZM6 10v8.6c0 .2.2.4.4.4h11.2c.2 0 .4-.2.4-.4V10H6Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4.2h14A2.2 2.2 0 0 1 21.2 6.4v8.2A2.2 2.2 0 0 1 19 16.8h-8.2L6 20.4c-.5.4-1.2 0-1.2-.6V6.4A2.2 2.2 0 0 1 5 4.2Z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a5.2 5.2 0 0 1 5.2 5.2v2.6l1.4 2.5a1.2 1.2 0 0 1-1 1.8H6.4a1.2 1.2 0 0 1-1-1.8l1.4-2.5V8.2A5.2 5.2 0 0 1 12 3Zm-1.7 15.2a1.9 1.9 0 0 0 3.4 0h-3.4Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.4a6.6 6.6 0 0 1 6.6 6.6c0 4.8-6.6 12.6-6.6 12.6S5.4 13.8 5.4 9A6.6 6.6 0 0 1 12 2.4Zm0 8.8a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M8.2 3.2h2.4c.4 0 .8.3.9.7l.7 2.8a1 1 0 0 1-.5 1.1l-1.6.8a11 11 0 0 0 5.3 5.3l.8-1.6a1 1 0 0 1 1.1-.5l2.8.7c.4.1.7.5.7.9v2.2a2 2 0 0 1-2.1 2C11.2 17.6 6.4 12.8 6.4 5.3a2 2 0 0 1 1.8-2.1Z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.2 2 5 13.2h6.1L9.6 22 19 9.6h-6.2L13.2 2Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.4 13.4 9 20 10.4 13.4 11.8 12 18.4 10.6 11.8 4 10.4 10.6 9 12 2.4Z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.2 4.2L19 7.2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6a9.4 9.4 0 1 1 0 18.8 9.4 9.4 0 0 1 0-18.8Zm-1.1 8h2.2V17h-2.2v-6.4Zm1.1-3.6a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/></symbol>
+  </svg>
+
+  <main class="layout" id="demo">
+    <div class="stage-phone">
+      <div class="phone-col">
+        <div class="device">
+          <span class="hw hw-l1" aria-hidden="true"></span>
+          <span class="hw hw-l2" aria-hidden="true"></span>
+          <span class="hw hw-l3" aria-hidden="true"></span>
+          <span class="hw hw-r" aria-hidden="true"></span>
+          <div class="device-frame">
+            <div class="device-screen tone-light" id="screen-root" role="region" aria-label="Bayou Oak Family Dental phone app. Interactive demo with synthetic data.">
+              <div class="island" aria-hidden="true"></div>
+              <div class="statusbar" aria-hidden="true">
+                <span id="status-time">9:41</span>
+                <span class="status-icons">
+                  <svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".6"/><rect x="5" y="4.5" width="3" height="7.5" rx=".6"/><rect x="10" y="2.2" width="3" height="9.8" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>
+                  <svg viewBox="0 0 16 12"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M1.2 4.2a9 9 0 0 1 13.6 0"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M3.6 6.6a5.4 5.4 0 0 1 8.8 0"/><circle cx="8" cy="10" r="1.15"/></svg>
+                  <svg viewBox="0 0 26 12"><rect x=".6" y="1" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.2" y="2.6" width="15" height="6.8" rx="1"/><path d="M22 4.2h1.4A1.4 1.4 0 0 1 24.8 5.6v.8A1.4 1.4 0 0 1 23.4 7.8H22" fill="currentColor"/></svg>
+                </span>
+              </div>
+
+              <button type="button" class="push" id="push" hidden>
+                <span class="push-mark" aria-hidden="true"><svg><use href="#i-leaf"/></svg></span>
+                <span class="push-copy">
+                  <span class="push-top"><strong id="push-title"></strong><span id="push-time">now</span></span>
+                  <span class="push-body" id="push-body"></span>
+                </span>
+              </button>
+
+              <div class="viewport">
+                <section class="screen is-active" id="screen-home" role="tabpanel" aria-labelledby="tab-home" data-tab="home">
+                  <div class="screen-scroll" id="home-scroll">
+                    <header class="hero">
+                      <svg class="hero-watermark" aria-hidden="true"><use href="#i-leaf"/></svg>
+                      <div class="hero-row">
+                        <span class="mark" aria-hidden="true"><svg><use href="#i-leaf"/></svg></span>
+                        <span class="sample-flag">Sample data</span>
+                      </div>
+                      <p class="open-pill" id="open-pill"><span class="dot" aria-hidden="true"></span><span id="open-text">Hours</span></p>
+                      <h2>Bayou Oak</h2>
+                      <p class="hero-sub">Family Dental · The Heights</p>
+                      <p class="hero-tag">Checkups, kids, and same-day visits.</p>
+                    </header>
+
+                    <div class="sheet">
+                      <div class="qa-card">
+                        <button type="button" class="qa" id="qa-book">
+                          <span class="qa-icon"><svg><use href="#i-cal"/></svg></span>
+                          Book
+                        </button>
+                        <button type="button" class="qa" id="qa-call">
+                          <span class="qa-icon"><svg><use href="#i-phone"/></svg></span>
+                          Call
+                        </button>
+                        <button type="button" class="qa" id="qa-dir">
+                          <span class="qa-icon"><svg><use href="#i-pin"/></svg></span>
+                          Directions
+                        </button>
+                        <button type="button" class="qa" id="qa-ask">
+                          <span class="qa-icon"><svg><use href="#i-chat"/></svg></span>
+                          Ask
+                        </button>
+                      </div>
+
+                      <article class="card next" id="next-visit" hidden>
+                        <p class="kicker">Next visit</p>
+                        <p class="next-when" id="next-when"></p>
+                        <p class="next-what" id="next-what"></p>
+                        <button type="button" class="linkish" id="next-book">Add another visit</button>
+                      </article>
+
+                      <article class="card place">
+                        <div class="addr">
+                          <span class="addr-ic" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
+                          <div>
+                            <strong>2100 Bayou Oak Lane</strong>
+                            <span>Suite 200, Houston, TX 77008</span>
+                            <span>Free lot behind the building</span>
+                            <span class="nowrap">(713) 555-0186</span>
+                          </div>
+                        </div>
+                        <div class="hours" id="hours">
+                          <div data-days="Mon Tue Wed Thu"><dt>Mon – Thu</dt><dd>7:30 AM – 5:00 PM</dd></div>
+                          <div data-days="Fri"><dt>Friday</dt><dd>7:30 AM – 1:00 PM</dd></div>
+                          <div data-days="Sat"><dt>Saturday</dt><dd>8:00 AM – 12:00 PM</dd></div>
+                          <div data-days="Sun"><dt>Sunday</dt><dd class="shut">Closed</dd></div>
+                        </div>
+                      </article>
+
+                      <article class="preview" aria-label="Push notification preview">
+                        <div class="preview-top">
+                          <span class="preview-app"><svg aria-hidden="true"><use href="#i-leaf"/></svg> Bayou Oak</span>
+                          <span>Preview</span>
+                        </div>
+                        <p class="preview-title">Time for a cleaning</p>
+                        <p class="preview-body">A six-month recall, the way a lock-screen reminder would land.</p>
+                        <button type="button" class="preview-btn" data-push="recall">Trigger this reminder</button>
+                      </article>
+
+                      <article class="nudge">
+                        <span class="nudge-ic" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span>
+                        <div>
+                          <strong>Same-day visits</strong>
+                          <p>Toothache, a crack, or a tooth that was knocked out — call and we’ll look for a time today.</p>
+                        </div>
+                      </article>
+
+                      <div class="block-head">
+                        <h3>Popular services</h3>
+                      </div>
+                      <div class="svc-list" id="service-list">
+                        <button type="button" class="svc" data-service="Cleaning &amp; exam">
+                          <span class="svc-ic" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+                          <span class="svc-copy"><strong>Cleanings &amp; exams</strong><small>About 60 minutes, every six months.</small></span>
+                          <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                        </button>
+                        <button type="button" class="svc" data-service="Child cleaning">
+                          <span class="svc-ic" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+                          <span class="svc-copy"><strong>Family dentistry</strong><small>From the first tooth through the teen years.</small></span>
+                          <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                        </button>
+                        <button type="button" class="svc" data-service="Emergency visit">
+                          <span class="svc-ic" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span>
+                          <span class="svc-copy"><strong>Same-day visits</strong><small>Held for toothaches, cracks, and knock-outs.</small></span>
+                          <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                        </button>
+                        <button type="button" class="svc" data-service="Whitening consult">
+                          <span class="svc-ic" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+                          <span class="svc-copy"><strong>Whitening</strong><small>In-office or take-home, after a consult.</small></span>
+                          <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                        </button>
+                      </div>
+                      <p class="app-foot">Fictional Houston clinic · synthetic data · not medical advice</p>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="screen" id="screen-book" role="tabpanel" aria-labelledby="tab-book" data-tab="book" hidden>
+                  <header class="subhead">
+                    <h2>Book</h2>
+                    <p>Request a visit. It stays in this browser.</p>
+                  </header>
+                  <div class="screen-scroll">
+                    <div class="confirm" id="confirm" hidden>
+                      <span class="confirm-mark" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+                      <h3>Request saved on this phone</h3>
+                      <p class="confirm-detail" id="confirm-detail"></p>
+                      <p class="confirm-note">Nothing was sent to a server. A sample notification just dropped onto the phone.</p>
+                      <div class="confirm-actions">
+                        <button type="button" class="app-btn" id="confirm-remind">Trigger reminder</button>
+                        <button type="button" class="app-btn ghost" id="confirm-again">Book another</button>
+                      </div>
+                    </div>
+
+                    <form class="book-form" id="book-form" novalidate autocomplete="off">
+                      <div class="field" id="field-svc">
+                        <label for="svc">Service</label>
+                        <select id="svc" name="service">
+                          <option value="">Choose a service</option>
+                          <option>Cleaning &amp; exam</option>
+                          <option>New patient exam</option>
+                          <option>Child cleaning</option>
+                          <option>Whitening consult</option>
+                          <option>Emergency visit</option>
+                          <option>Crown or filling consult</option>
+                          <option>Gum care visit</option>
+                        </select>
+                        <p class="err" id="err-svc"></p>
+                      </div>
+                      <div class="split">
+                        <div class="field" id="field-date">
+                          <label for="date">Preferred date</label>
+                          <input id="date" name="date" type="date" required>
+                          <p class="err" id="err-date"></p>
+                        </div>
+                        <div class="field" id="field-time">
+                          <label for="time">Preferred time</label>
+                          <select id="time" name="time" disabled>
+                            <option value="">Pick a date first</option>
+                          </select>
+                          <p class="err" id="err-time"></p>
+                        </div>
+                      </div>
+                      <div class="field" id="field-name">
+                        <label for="pname">Patient name</label>
+                        <input id="pname" name="name" type="text" maxlength="80" autocomplete="off" placeholder="Alex Nguyen">
+                        <p class="err" id="err-name"></p>
+                      </div>
+                      <div class="field" id="field-phone">
+                        <label for="phone">Mobile</label>
+                        <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="(713) 555-0100">
+                        <p class="err" id="err-phone"></p>
+                      </div>
+                      <div class="field" id="field-email">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" maxlength="120" autocomplete="off" placeholder="you@example.com">
+                        <p class="err" id="err-email"></p>
+                      </div>
+                      <div class="field" id="field-note">
+                        <label for="note">Note <span class="opt">(optional)</span></label>
+                        <textarea id="note" name="note" maxlength="240" placeholder="Anything the clinic should know"></textarea>
+                      </div>
+                      <button type="submit" class="app-btn">Request appointment</button>
+                      <p class="form-note">Saved on this phone until you refresh. A real app would send this to the clinic. This clinic is fictional.</p>
+                    </form>
+
+                    <h3 class="list-title">On this phone</h3>
+                    <ul class="appt-list" id="appt-list"></ul>
+                  </div>
+                </section>
+
+                <section class="screen screen-ask" id="screen-ask" role="tabpanel" aria-labelledby="tab-ask" data-tab="ask" hidden>
+                  <header class="subhead">
+                    <h2>Ask</h2>
+                    <p>Answers from the sample clinic notes.</p>
+                  </header>
+                  <div class="thread" id="thread" aria-live="polite"></div>
+                  <form class="composer" id="ask-form" autocomplete="off">
+                    <div class="chips" id="chips"></div>
+                    <div class="composer-row">
+                      <label class="sr-only" for="ask-input">Question for the clinic assistant</label>
+                      <input id="ask-input" type="text" maxlength="500" placeholder="Ask a question…" autocomplete="off">
+                      <button type="submit" class="send" aria-label="Send question">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                    <p class="form-note">General information only — not medical advice. Scripted demo, not a dentist.</p>
+                  </form>
+                </section>
+
+                <section class="screen" id="screen-alerts" role="tabpanel" aria-labelledby="tab-alerts" data-tab="alerts" hidden>
+                  <header class="subhead subhead-row">
+                    <div>
+                      <h2>Updates</h2>
+                      <p>Simulated pushes. Nothing is delivered to a real device.</p>
+                    </div>
+                    <button type="button" class="linkish" id="mark-read" hidden>Mark all read</button>
+                  </header>
+                  <div class="screen-scroll">
+                    <p class="in-label">Trigger one live</p>
+                    <div class="in-triggers">
+                      <button type="button" data-push="appt">Appointment reminder</button>
+                      <button type="button" data-push="recall">Recall reminder</button>
+                      <button type="button" data-push="update">Clinic update</button>
+                    </div>
+                    <ul class="note-list" id="alert-list"></ul>
+                  </div>
+                </section>
+              </div>
+
+              <nav class="tabbar" role="tablist" aria-label="App sections">
+                <button type="button" class="tab" role="tab" id="tab-home" data-tab="home" aria-selected="true" aria-controls="screen-home">
+                  <svg aria-hidden="true"><use href="#i-home"/></svg>
+                  Home
+                </button>
+                <button type="button" class="tab" role="tab" id="tab-book" data-tab="book" aria-selected="false" aria-controls="screen-book" tabindex="-1">
+                  <svg aria-hidden="true"><use href="#i-cal"/></svg>
+                  Book
+                </button>
+                <button type="button" class="tab" role="tab" id="tab-ask" data-tab="ask" aria-selected="false" aria-controls="screen-ask" tabindex="-1">
+                  <svg aria-hidden="true"><use href="#i-chat"/></svg>
+                  Ask
+                </button>
+                <button type="button" class="tab" role="tab" id="tab-alerts" data-tab="alerts" aria-selected="false" aria-controls="screen-alerts" tabindex="-1">
+                  <svg aria-hidden="true"><use href="#i-bell"/></svg>
+                  <span class="badge" id="alert-badge" hidden>1</span>
+                  Alerts
+                </button>
+              </nav>
+              <div class="home-ind" aria-hidden="true"></div>
+
+              <div class="dialog" id="dialog" hidden>
+                <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+                  <h3 id="dialog-title"></h3>
+                  <p id="dialog-body"></p>
+                  <button type="button" class="app-btn" id="dialog-close">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="device-caption">Interactive demo · fictional clinic</p>
+    </div>
+
+    <div class="copy">
+      <div class="intro">
+        <div class="intro-bar">
+          <a class="brand" href="../../index.html">
+            <img src="../../assets/img/logo-mark.svg" alt="" width="36" height="36">
+            <span>
+              <span class="brand-name">Lucid Path</span>
+              <span class="brand-sub">Advisory</span>
+            </span>
+          </a>
+          <p class="syn-pill">Interactive demo · synthetic data · not a real practice</p>
+        </div>
+        <div class="intro-copy">
+          <p class="eyebrow">Offer 04 · Interactive demo</p>
+          <h1>Website to App</h1>
+          <p class="lede">Bayou Oak Family Dental is a fictional Houston clinic. This is its site, rebuilt as the app patients would keep on their phone — booking, an assistant, and push notifications, running entirely in your browser.</p>
+        </div>
+      </div>
+
+      <div class="rest">
+        <ul class="points">
+          <li><strong>Home</strong><span>Branding, hours, location, quick actions, featured services, and a reminder preview.</span></li>
+          <li><strong>Book</strong><span>A visit request that joins the schedule on this phone and can fire a reminder.</span></li>
+          <li><strong>Ask</strong><span>Hours, insurance, parking, emergencies, cleanings, and whitening from sample notes.</span></li>
+          <li><strong>Alerts</strong><span>Appointment, recall, and clinic-update pushes you trigger live.</span></li>
+        </ul>
+
+        <p class="trigger-label" id="trigger-label">Trigger a push notification</p>
+        <div class="triggers" role="group" aria-labelledby="trigger-label">
+          <button type="button" class="trigger" data-push="appt">
+            <span class="trigger-k">Reminder</span>
+            <span class="trigger-t">Appointment</span>
+          </button>
+          <button type="button" class="trigger" data-push="recall">
+            <span class="trigger-k">Reminder</span>
+            <span class="trigger-t">Six-month recall</span>
+          </button>
+          <button type="button" class="trigger" data-push="update">
+            <span class="trigger-k">Update</span>
+            <span class="trigger-t">Clinic notice</span>
+          </button>
+        </div>
+        <p class="push-log" id="push-log">Watch the phone. The banner drops in, then the alert stays under Alerts.</p>
+
+        <div class="cta-row">
+          <a class="btn" href="mailto:qaseem@lucidpathadvisory.com?subject=Lucid%20Path%20app%20call">
+            Book a free 20-minute call
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="text-link" href="../../index.html#demos">← Lucid Path Advisory</a>
+        </div>
+        <noscript>
+          <p class="noscript">This demo needs JavaScript to switch tabs, book a sample visit, and trigger notifications. Bayou Oak Family Dental is fictional.</p>
+        </noscript>
+      </div>
+    </div>
+  </main>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+  <script src="app.js"></script>
+</body>
+</html>
