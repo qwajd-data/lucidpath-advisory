@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client intake | Lucid Path Advisory</title>
+  <meta name="description" content="Tell Lucid Path Advisory what you need. A short intake for AI report automation, a private AI assistant, predictive dashboards, a website-to-app build, or a business website.">
+  <meta name="author" content="Qaseem Wajd">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://lucidpathadvisory.com/intake/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucid Path Advisory">
+  <meta property="og:title" content="Client intake | Lucid Path Advisory">
+  <meta property="og:description" content="A short intake so Lucid Path Advisory can scope the right project.">
+  <meta property="og:url" content="https://lucidpathadvisory.com/intake/">
+  <meta property="og:image" content="https://lucidpathadvisory.com/assets/img/og-image.png?v=2">
+  <meta property="og:image:alt" content="Lucid Path Advisory">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="intake.css">
+</head>
+<body class="intake-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="intake-shell intake-header">
+      <a class="brand" href="../" aria-label="Lucid Path Advisory, home">
+        <img class="brand-mark" src="../assets/img/logo-mark.svg" alt="" width="40" height="40" decoding="async">
+        <span class="brand-word">
+          <span class="brand-name">Lucid Path</span>
+          <span class="brand-sub">Advisory</span>
+        </span>
+      </a>
+      <a class="intake-home" href="../">Back to site</a>
+    </div>
+  </header>
+
+  <main id="main" class="intake-main">
+    <div class="intake-shell">
+      <p class="sr-only" id="intake-live" aria-live="polite"></p>
+
+      <div class="intake-intro" id="intake-intro">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Client intake</p>
+        <h1>Tell us what you need.</h1>
+        <p class="lede">A few questions so we can scope the right project. It takes about three minutes, and your answers go straight to Qaseem.</p>
+      </div>
+
+      <div class="intake-card" id="intake-card">
+        <noscript>
+          <p class="noscript-note">JavaScript is off, so this form cannot check your answers here. Email <a href="mailto:qaseem@lucidpathadvisory.com?subject=Lucid%20Path%20Intake">qaseem@lucidpathadvisory.com</a> with the service you need and we will take it from there.</p>
+        </noscript>
+
+        <div id="intake-wizard">
+          <nav class="progress" aria-label="Intake progress">
+            <ol>
+              <li>
+                <button type="button" id="step-btn-1" data-step-target="1" aria-current="step">
+                  <span class="progress-index">1</span>
+                  <span class="progress-label">Contact</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" id="step-btn-2" data-step-target="2">
+                  <span class="progress-index">2</span>
+                  <span class="progress-label">Service</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" id="step-btn-3" data-step-target="3">
+                  <span class="progress-index">3</span>
+                  <span class="progress-label">Details</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" id="step-btn-4" data-step-target="4">
+                  <span class="progress-index">4</span>
+                  <span class="progress-label">Context</span>
+                </button>
+              </li>
+            </ol>
+          </nav>
+
+          <form id="intake-form" novalidate>
+            <div class="intake-honey" aria-hidden="true">
+              <label for="intake-honey">Fax</label>
+              <input type="text" id="intake-honey" name="_honey" tabindex="-1" autocomplete="off">
+            </div>
+
+            <section data-step="1" id="step-contact" aria-labelledby="contact-title">
+              <h2 class="step-title" id="contact-title" tabindex="-1">How can we reach you?</h2>
+              <p class="step-lead">We use this only to reply about your project.</p>
+              <p class="preselect" id="preselect-note" hidden></p>
+
+              <div class="fields">
+                <div class="field-grid two">
+                  <div class="field">
+                    <label for="intake-name">Full name <span class="req">Required</span></label>
+                    <input id="intake-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="intake-name-error">
+                    <p class="field-error" id="intake-name-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="intake-email">Work email <span class="req">Required</span></label>
+                    <input id="intake-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="160" required aria-describedby="intake-email-error">
+                    <p class="field-error" id="intake-email-error"></p>
+                  </div>
+                </div>
+                <div class="field-grid two">
+                  <div class="field">
+                    <label for="intake-company">Company name <span class="req">Required</span></label>
+                    <input id="intake-company" name="company" type="text" autocomplete="organization" maxlength="160" required aria-describedby="intake-company-error">
+                    <p class="field-error" id="intake-company-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="intake-role">Role / title <span class="opt">Optional</span></label>
+                    <input id="intake-role" name="role" type="text" autocomplete="organization-title" maxlength="120" aria-describedby="intake-role-error">
+                    <p class="field-error" id="intake-role-error"></p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="intake-phone">Phone <span class="opt">Optional</span></label>
+                  <input id="intake-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="(713) 555-0148" aria-describedby="intake-phone-error">
+                  <p class="field-error" id="intake-phone-error"></p>
+                </div>
+              </div>
+            </section>
+
+            <section data-step="2" id="step-service" hidden aria-labelledby="service-title">
+              <h2 class="step-title" id="service-title" tabindex="-1">Which service should we scope?</h2>
+              <p class="step-lead">Pick one. You can change it before you send.</p>
+              <div class="choice-set" id="service-block">
+                <div class="service-list" id="service-list" role="radiogroup" aria-labelledby="service-title" aria-required="true" aria-describedby="service-error"></div>
+                <p class="field-error" id="service-error"></p>
+              </div>
+            </section>
+
+            <section data-step="3" id="step-questions" hidden aria-labelledby="questions-title">
+              <h2 class="step-title" id="questions-title" tabindex="-1">Project details</h2>
+              <p class="step-lead" id="questions-lead">Five questions for the service you selected.</p>
+              <div class="fields" id="question-fields"></div>
+            </section>
+
+            <section data-step="4" id="step-context" hidden aria-labelledby="context-title">
+              <h2 class="step-title" id="context-title" tabindex="-1">Project context</h2>
+              <p class="step-lead">A few closing notes for every project.</p>
+              <div class="fields" id="context-fields">
+                <div class="field">
+                  <label for="intake-goal">What bottleneck or goal made you reach out right now? <span class="req">Required</span></label>
+                  <textarea id="intake-goal" name="goal" rows="5" maxlength="2000" required aria-describedby="intake-goal-error" placeholder="What is stuck right now, and what should be working?"></textarea>
+                  <p class="field-error" id="intake-goal-error"></p>
+                </div>
+                <fieldset class="choice-set" id="timeline-block" aria-describedby="timeline-error">
+                  <legend>Target timeline <span class="req">Required</span></legend>
+                  <div class="choices">
+                    <label class="choice">
+                      <input type="radio" name="timeline" value="ASAP / 1–2 weeks" required aria-describedby="timeline-error">
+                      <span>ASAP / 1–2 weeks</span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="timeline" value="Within 30 days" aria-describedby="timeline-error">
+                      <span>Within 30 days</span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="timeline" value="1–3 months" aria-describedby="timeline-error">
+                      <span>1–3 months</span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="timeline" value="Just exploring" aria-describedby="timeline-error">
+                      <span>Just exploring</span>
+                    </label>
+                  </div>
+                  <p class="field-error" id="timeline-error"></p>
+                </fieldset>
+                <div class="field">
+                  <label for="intake-compliance">Any data residency, compliance, or account-ownership requirements? <span class="opt">Optional</span></label>
+                  <input id="intake-compliance" name="compliance" type="text" maxlength="240" placeholder="For example, data must stay in our Microsoft 365 tenant" aria-describedby="intake-compliance-error">
+                  <p class="field-error" id="intake-compliance-error"></p>
+                </div>
+                <div class="field">
+                  <label for="intake-win">What does a clear win look like 30 days after launch? <span class="opt">Optional</span></label>
+                  <input id="intake-win" name="win" type="text" maxlength="240" placeholder="What should be true a month after launch?" aria-describedby="intake-win-error">
+                  <p class="field-error" id="intake-win-error"></p>
+                </div>
+              </div>
+              <p class="fine-print">This goes directly to Qaseem at Lucid Path Advisory. He will reply by email.</p>
+            </section>
+
+            <div class="form-actions wizard-actions">
+              <button class="btn btn-ghost" type="button" id="intake-back" hidden>Back</button>
+              <button class="btn btn-primary" type="button" id="intake-next">
+                Continue
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="btn btn-primary" type="submit" id="intake-submit" hidden>
+                <span id="intake-submit-label">Send intake</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="intake-success" hidden>
+          <div class="confirm-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2 class="step-title" id="success-title" tabindex="-1">Intake received</h2>
+          <p class="step-lead" id="success-lead"></p>
+          <div id="summary-mount"></div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="button" id="copy-summary">Copy summary</button>
+            <a class="btn btn-ghost" href="../">Back to site</a>
+          </div>
+          <p class="copy-status" id="copy-status" role="status"></p>
+        </div>
+
+        <div id="intake-error" hidden>
+          <div class="confirm-mark error-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 8v5m0 3.5h.01M12 3 2.8 19h18.4L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2 class="step-title" id="error-title" tabindex="-1">We could not send this online</h2>
+          <p class="step-lead">The form service did not respond. Email the same answers so nothing is lost. The message is already filled in.</p>
+          <div class="form-actions">
+            <a class="btn btn-primary" id="intake-mailto" href="mailto:qaseem@lucidpathadvisory.com">Email these answers</a>
+            <button class="btn btn-ghost" type="button" id="intake-retry">Try again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="intake-footer">
+    <div class="intake-shell">
+      <p>© <span id="year">2026</span> Lucid Path Advisory</p>
+      <p><a href="mailto:qaseem@lucidpathadvisory.com">qaseem@lucidpathadvisory.com</a></p>
+    </div>
+  </footer>
+
+  <script src="intake.js"></script>
+</body>
+</html>
