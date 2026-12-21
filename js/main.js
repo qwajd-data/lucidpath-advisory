@@ -2,6 +2,24 @@
 (function () {
   "use strict";
 
+  /* Old single-page hashes still land on the right page. */
+  var legacyPages = {
+    services: "services.html",
+    demos: "demos.html",
+    founder: "about.html",
+    industries: "industries.html",
+    contact: "contact.html",
+    "website-to-app": "services.html#website-to-app",
+    "business-websites": "services.html#business-websites"
+  };
+  var hashKey = (window.location.hash || "").replace(/^#/, "");
+  var pathName = window.location.pathname || "";
+  var onHome = /\/index\.html$/.test(pathName) || /\/$/.test(pathName);
+  if (onHome && legacyPages[hashKey]) {
+    window.location.replace(legacyPages[hashKey]);
+    return;
+  }
+
   var cfg = window.SITE_CONFIG || {};
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
