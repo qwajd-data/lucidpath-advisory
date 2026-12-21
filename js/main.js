@@ -1,4 +1,4 @@
-/* Portfolio site behaviour: config-driven links, mobile nav, scroll reveal. */
+/* Portfolio site behaviour: config-driven links and mobile nav. */
 (function () {
   "use strict";
 
@@ -21,7 +21,6 @@
   }
 
   var cfg = window.SITE_CONFIG || {};
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function isPlaceholder(url) {
     return !url || url === "#" || url.trim() === "";
@@ -99,26 +98,6 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-
-  /* ---- Reveal on scroll ---- */
-  var reveals = document.querySelectorAll(".reveal");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    reveals.forEach(function (el) { el.classList.add("is-visible"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    reveals.forEach(function (el, i) {
-      // small stagger for siblings in grids
-      el.style.setProperty("--reveal-delay", (i % 3) * 70 + "ms");
-      io.observe(el);
-    });
-  }
 
   /* ---- Footer year ---- */
   var year = document.getElementById("year");

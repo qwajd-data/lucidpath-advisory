@@ -548,13 +548,14 @@ strong { font-weight: 600; color: var(--text); }
   font-size: .85rem; color: var(--text-muted);
 }
 
-/* ---------- Reveal animation ---------- */
-.no-js .reveal { opacity: 1; }
-.js-ready .reveal, html:not(.no-js) .reveal {
-  opacity: 0; transform: translateY(18px);
-  transition: opacity .6s ease var(--reveal-delay, 0ms), transform .6s cubic-bezier(.2, .7, .3, 1) var(--reveal-delay, 0ms);
+/* Content is visible immediately. Do not hide sections until they scroll into view. */
+.reveal,
+.no-js .reveal,
+html:not(.no-js) .reveal,
+html:not(.no-js) .reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
-html:not(.no-js) .reveal.is-visible { opacity: 1; transform: none; }
 
 /* Hero entrance */
 @media (prefers-reduced-motion: no-preference) {
