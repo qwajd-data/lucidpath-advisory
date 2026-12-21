@@ -11,7 +11,6 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://lucidpathadvisory.com/">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lucid Path Advisory">
   <meta property="og:title" content="Lucid Path Advisory | AI &amp; Data Advisory">
@@ -23,10 +22,9 @@
   <meta property="og:image:alt" content="Lucid Path Advisory. We automate the paperwork that eats your team's week.">
   <meta property="og:locale" content="en_US">
 
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Lucid Path Advisory | AI &amp; Data Advisory">
-  <meta name="twitter:description" content="AI report automation, private AI assistants, and dashboard + forecasting setups for businesses.">
+  <meta name="twitter:description" content="AI report automation, private AI assistants, and dashboard + forecasting setups for businesses. Fixed scope, fixed price, built in your own accounts.">
   <meta name="twitter:image" content="https://lucidpathadvisory.com/assets/img/og-image.png?v=2">
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -77,7 +75,6 @@
   }
   </script>
 
-  <!-- Config must load before main.js -->
   <script src="js/config.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/booking.js" defer></script>
@@ -85,10 +82,9 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ======================= HEADER ======================= -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Lucid Path Advisory, back to top">
+      <a class="brand" href="index.html" aria-label="Lucid Path Advisory, home">
         <img class="brand-mark" src="assets/img/logo-mark.svg" alt="" width="40" height="40" decoding="async">
         <span class="brand-word">
           <span class="brand-name">Lucid Path</span>
@@ -98,13 +94,14 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#demos">Live demos</a></li>
-          <li><a href="#founder">About</a></li>
-          <li><a href="#industries">Industries</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="demos.html">Demos</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="contact.html">Contact</a></li>
           <li class="nav-book">
-            <a class="btn btn-primary btn-sm" href="#book" data-booking-open data-booking-topic="consultation">Book a free consult</a>
+            <a class="btn btn-primary btn-sm" href="contact.html#book" data-booking-open data-booking-topic="consultation">Book a free consult</a>
           </li>
           <li class="nav-social">
             <a href="https://www.linkedin.com/in/qaseem-wajd-2083a9164" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.4c0-3.13-1.67-4.58-3.9-4.58a3.36 3.36 0 0 0-3.05 1.68V8.5H10.1c.05.95 0 11.5 0 11.5h3.39v-6.42c0-.34.02-.69.13-.93.27-.69.9-1.4 1.95-1.4 1.38 0 1.93 1.05 1.93 2.59V20h3.38l-.44-6.6Z"/></svg><span>LinkedIn</span><span class="sr-only"> (opens in a new tab)</span></a>
@@ -131,7 +128,7 @@
             </a>
           </li>
         </ul>
-        <a class="btn btn-sm btn-primary header-cta" href="#book" data-booking-open data-booking-topic="consultation">Book a free consult</a>
+        <a class="btn btn-sm btn-primary header-cta" href="contact.html#book" data-booking-open data-booking-topic="consultation">Book a free consult</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <span class="nav-toggle-bar" aria-hidden="true"></span>
           <span class="nav-toggle-bar" aria-hidden="true"></span>
@@ -142,7 +139,6 @@
   </header>
 
   <main id="main">
-    <!-- ======================= HERO ======================= -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="container hero-grid">
@@ -151,11 +147,17 @@
           <h1 id="hero-title">We automate the paperwork that eats your team's week.</h1>
           <p class="hero-lead">Lucid Path Advisory builds simple AI tools for small businesses. They summarize your reports, answer staff questions from your own documents, and put your numbers in one dashboard. Each project has a fixed price, runs in your own accounts, and is yours to keep.</p>
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="#book" data-booking-open data-booking-topic="consultation">
+            <a class="btn btn-primary" href="contact.html#book" data-booking-open data-booking-topic="consultation">
               Book a free 20-minute call
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
+            <a class="btn btn-ghost" href="services.html">See the services</a>
           </div>
+          <ul class="hero-badges">
+            <li>Fixed scope, written before we start</li>
+            <li>Built in your accounts</li>
+            <li>You keep the code and the data</li>
+          </ul>
         </div>
 
         <div class="hero-visual" aria-hidden="true">
@@ -188,501 +190,55 @@
       </div>
     </section>
 
-    <!-- ======================= SERVICES ======================= -->
-    <section class="section" id="services" aria-labelledby="services-title">
+    <section class="section home-next" aria-labelledby="explore-title">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Services</p>
-          <h2 id="services-title">Fixed-scope, fixed-price AI &amp; analytics offers</h2>
-          <p class="section-lead">Every project has written acceptance criteria, runs in <strong>your own accounts</strong>, and includes documentation and handover, so you own the code and the data.</p>
+        <div class="section-head">
+          <p class="eyebrow">Explore</p>
+          <h2 id="explore-title">Where to look next</h2>
+          <p class="section-lead">Reports, a private assistant, dashboards, a phone app, or a website. Start with the page that matches what you need.</p>
         </div>
 
-        <div class="offer-grid">
-          <!-- Offer 1 -->
-          <article class="offer reveal" aria-labelledby="offer-1-title">
-            <div class="offer-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM7 11h10v2H7v-2Zm0 4h10v2H7v-2Zm0 4h6v2H7v-2Z"/></svg>
-            </div>
-            <p class="offer-tag">Offer 01 · NLP</p>
-            <h3 id="offer-1-title">AI Report &amp; Insight Automation</h3>
-            <p class="offer-desc">A pipeline that reads surveys, customer feedback, reviews, intake notes, or reports and produces consistent, plain-language summaries and insights in your own report format.</p>
-            <p class="offer-problem"><span>Solves:</span> Staff spend hours reading open-ended text and writing summaries by hand, and reports vary from person to person.</p>
-            <div class="tiers">
-              <div class="tier">
-                <p class="tier-name">Starter</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-01">Request a quote</a>
-                <p class="tier-time">1–2 weeks</p>
-                <ul>
-                  <li>One text source, one summary template</li>
-                  <li>Pilot pipeline with a prompt and style guide matched to your report voice</li>
-                  <li>Sample output review</li>
-                  <li>1 revision · docs + 30-min walkthrough</li>
-                </ul>
-              </div>
-              <div class="tier tier-featured">
-                <p class="tier-name">Standard</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-01">Request a quote</a>
-                <p class="tier-time">3–4 weeks</p>
-                <ul>
-                  <li>Up to 3 sources, up to 3 templates</li>
-                  <li>Scheduled daily or weekly runs</li>
-                  <li>Output delivered to email, Drive, or SharePoint</li>
-                  <li>Quality checks · 2 revisions · 1-hr training</li>
-                </ul>
-              </div>
-              <div class="tier">
-                <p class="tier-name">Plus</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-01">Request a quote</a>
-                <p class="tier-time">4–6 weeks</p>
-                <ul>
-                  <li>Up to 5 sources, plus theme and sentiment tagging</li>
-                  <li>Trend and theme extraction across time</li>
-                  <li>Simple review dashboard of themes</li>
-                  <li>30-day tuning · 2 training sessions</li>
-                </ul>
-              </div>
-            </div>
-            <p class="proof"><span class="proof-label">What you get</span> One consistent summary voice across every report, plus a documented pipeline your team can run on a schedule.</p>
-            <a class="btn btn-primary offer-cta" href="#book" data-booking-open data-booking-topic="offer-01">
-              Book a free 20-minute call
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </article>
-
-          <!-- Offer 2 -->
-          <article class="offer reveal" aria-labelledby="offer-2-title">
-            <div class="offer-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 5v2h10V9H7Zm0 4v2h7v-2H7Z"/></svg>
-            </div>
-            <p class="offer-tag">Offer 02 · LLM chatbot</p>
-            <h3 id="offer-2-title">Internal AI Assistant over Company Docs &amp; Data</h3>
-            <p class="offer-desc">A private chatbot that answers staff questions from your own documents, policies, procedures, and structured data, and cites where each answer came from. Built so your data stays in your environment.</p>
-            <p class="offer-problem"><span>Solves:</span> Knowledge is spread across PDFs, shared drives, and spreadsheets, so new hires and busy staff keep asking the same questions.</p>
-            <div class="tiers">
-              <div class="tier">
-                <p class="tier-name">Starter</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-02">Request a quote</a>
-                <p class="tier-time">2 weeks</p>
-                <ul>
-                  <li>Up to ~50 documents</li>
-                  <li>One interface (web chat or internal page)</li>
-                  <li>Answer citations</li>
-                  <li>Test set of 20 questions</li>
-                </ul>
-              </div>
-              <div class="tier tier-featured">
-                <p class="tier-name">Standard</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-02">Request a quote</a>
-                <p class="tier-time">3–4 weeks</p>
-                <ul>
-                  <li>Document library + 1 structured data source (SQL, CRM export, spreadsheets)</li>
-                  <li>Natural-language queries on structured data</li>
-                  <li>Test set of 50 questions</li>
-                  <li>Usage logging</li>
-                </ul>
-              </div>
-              <div class="tier">
-                <p class="tier-name">Plus</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-02">Request a quote</a>
-                <p class="tier-time">5–6 weeks</p>
-                <ul>
-                  <li>Multiple doc libraries + up to 3 data sources</li>
-                  <li>Role-based access</li>
-                  <li>Executive-summary generation from reports</li>
-                  <li>Monitoring · 30-day optimization</li>
-                </ul>
-              </div>
-            </div>
-            <p class="proof"><span class="proof-label">What you get</span> Answers that cite the source document, so your staff can check them, with each session kept in its own sandbox.</p>
-            <a class="btn btn-primary offer-cta" href="#book" data-booking-open data-booking-topic="offer-02">
-              Book a free 20-minute call
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </article>
-
-          <!-- Offer 3 -->
-          <article class="offer reveal" aria-labelledby="offer-3-title">
-            <div class="offer-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 20V10h4v10H4Zm6 0V4h4v16h-4Zm6 0v-7h4v7h-4ZM2 21h20v1H2v-1Z"/></svg>
-            </div>
-            <p class="offer-tag">Offer 03 · BI + ML</p>
-            <h3 id="offer-3-title">Dashboard + Forecasting Setup</h3>
-            <p class="offer-desc">A Tableau or Power BI dashboard connected to your data sources with scheduled refresh, plus a Python forecasting model where it helps (revenue, demand, staffing, budget).</p>
-            <p class="offer-problem"><span>Solves:</span> Owners and managers piece together KPIs from spreadsheets, and forecasts are manual or don't get made at all.</p>
-            <div class="tiers">
-              <div class="tier">
-                <p class="tier-name">Starter</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-03">Request a quote</a>
-                <p class="tier-time">1–2 weeks</p>
-                <ul>
-                  <li>Up to 2 data sources</li>
-                  <li>1 dashboard (up to 3 pages)</li>
-                  <li>KPI design workshop</li>
-                  <li>Scheduled refresh</li>
-                </ul>
-              </div>
-              <div class="tier tier-featured">
-                <p class="tier-name">Standard</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-03">Request a quote</a>
-                <p class="tier-time">3–4 weeks</p>
-                <ul>
-                  <li>Up to 4 data sources, up to 2 dashboards</li>
-                  <li>Data cleaning pipeline</li>
-                  <li>One forecasting model with an accuracy back-test</li>
-                  <li>2 revisions · 1-hr training</li>
-                </ul>
-              </div>
-              <div class="tier">
-                <p class="tier-name">Plus</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-03">Request a quote</a>
-                <p class="tier-time">5–6 weeks</p>
-                <ul>
-                  <li>Multiple sources, up to 4 dashboards</li>
-                  <li>Automated data pipeline</li>
-                  <li>Forecasting across multiple segments</li>
-                  <li>Automated forecast refresh · KPI threshold alerts</li>
-                </ul>
-              </div>
-            </div>
-            <p class="proof"><span class="proof-label">What you get</span> One place to see your KPIs and a forecast of what's next, refreshed on a schedule instead of rebuilt by hand.</p>
-            <a class="btn btn-primary offer-cta" href="#book" data-booking-open data-booking-topic="offer-03">
-              Book a free 20-minute call
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </article>
-
-          <!-- Offer 4 -->
-          <article class="offer reveal" id="website-to-app" aria-labelledby="offer-4-title">
-            <div class="offer-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 3v12h6V5H9Zm2 14.2h2V21h-2v-1.8Z"/></svg>
-            </div>
-            <p class="offer-tag">Offer 04</p>
-            <h3 id="offer-4-title">Website to App</h3>
-            <p class="offer-desc">We turn your website into an iPhone and Android app your customers keep on their phone, with booking or ordering, push notifications, and a built-in assistant that answers customer questions from your own information. Fixed price, built in 2–3 weeks, published under your business's name once the app stores approve.</p>
-            <div class="tiers">
-              <div class="tier">
-                <p class="tier-name">Starter</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-04">Request a quote</a>
-                <ul>
-                  <li>Your site rebuilt as an iPhone and Android app, with your branding and push notifications, submitted to both stores.</li>
-                </ul>
-              </div>
-              <div class="tier tier-featured">
-                <p class="tier-name">Standard</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-04">Request a quote</a>
-                <ul>
-                  <li>Everything in Starter, plus booking or ordering connected to the tools you already use, and the AI assistant.</li>
-                </ul>
-              </div>
-              <div class="tier">
-                <p class="tier-name">Pro</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-04">Request a quote</a>
-                <ul>
-                  <li>Everything in Standard, plus loyalty or rewards, custom features, and a simple dashboard of app usage.</li>
-                </ul>
-              </div>
-            </div>
-            <p class="offer-note">You own the app and its store accounts. Updates after launch are covered by our Care retainer. No website yet? We can also build your app straight from your social media page (Instagram, Facebook, etc.).</p>
-            <a class="btn btn-primary offer-cta" href="#book" data-booking-open data-booking-topic="offer-04">
-              Book a free 20-minute call
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </article>
-
-          <!-- Offer 5 -->
-          <article class="offer reveal" id="business-websites" aria-labelledby="offer-5-title">
-            <div class="offer-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-5v2h2v2H7v-2h2v-2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4h12v7H6V7Z"/></svg>
-            </div>
-            <p class="offer-tag">Offer 05</p>
-            <h3 id="offer-5-title">Business Websites</h3>
-            <p class="offer-desc">We build fast, modern custom websites for small businesses. Each site is mobile-friendly, built in 1–2 weeks, and ready to capture leads or bookings. You own it outright, in your own domain and hosting accounts.</p>
-            <div class="tiers">
-              <div class="tier">
-                <p class="tier-name">Starter</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-05">Request a quote</a>
-                <ul>
-                  <li>Modern 1–5 page mobile-friendly site with a contact or quote form and basic SEO, delivered in about 1 week.</li>
-                </ul>
-              </div>
-              <div class="tier tier-featured">
-                <p class="tier-name">Standard</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-05">Request a quote</a>
-                <ul>
-                  <li>6–10 page custom site with online booking or intake forms, analytics, and local SEO setup, delivered in 1–2 weeks.</li>
-                </ul>
-              </div>
-              <div class="tier">
-                <p class="tier-name">Pro</p>
-                <a class="tier-quote" href="#book" data-booking-open data-booking-topic="offer-05">Request a quote</a>
-                <ul>
-                  <li>Full custom site with a built-in AI Q&amp;A assistant, calendar or CRM integration, and interactive quote or client tools, delivered in about 2 weeks.</li>
-                </ul>
-              </div>
-            </div>
-            <p class="offer-note">You own the site, domain, and hosting accounts outright. Ongoing updates and edits after launch are covered by our Care retainer. Only have a social media page right now? We can turn your Instagram, Facebook, or LinkedIn page into a full website, and show you a mockup first.</p>
-            <a class="btn btn-primary offer-cta" href="#book" data-booking-open data-booking-topic="offer-05">
-              Book a free 20-minute call
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </article>
+        <div class="highlight-grid">
+          <a class="highlight reveal" href="services.html">
+            <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM7 11h10v2H7v-2Zm0 4h10v2H7v-2Zm0 4h6v2H7v-2Z"/></svg></span>
+            <h2>Services</h2>
+            <p>AI reports, a private assistant over your documents, dashboards and forecasts, a phone app, and a business website. Each one is scoped in writing.</p>
+            <span class="highlight-more">See the services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="highlight reveal" href="demos.html">
+            <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10H4Zm6 0V4h4v16h-4Zm6 0v-7h4v7h-4ZM2 21h20v1H2v-1Z"/></svg></span>
+            <h2>Live demos</h2>
+            <p>Try the report, the dashboard, the private assistant, and a website rebuilt as a phone app. All of it uses synthetic data.</p>
+            <span class="highlight-more">Launch the demos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="highlight reveal" href="about.html">
+            <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm-7 8.2c.6-3.2 3.4-5.2 7-5.2s6.4 2 7 5.2a1 1 0 0 1-1 .8H6a1 1 0 0 1-1-.8Z"/></svg></span>
+            <h2>About</h2>
+            <p>Lucid Path is led by Qaseem Wajd. A project starts with a discovery call, then a written scope, a build in your accounts, and a handover.</p>
+            <span class="highlight-more">How we work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="highlight reveal" href="industries.html">
+            <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 2 7v2h20V7L12 2ZM4 10h3v8H4v-8Zm6.5 0h3v8h-3v-8ZM17 10h3v8h-3v-8ZM2 19h20v3H2v-3Z"/></svg></span>
+            <h2>Industries</h2>
+            <p>Law firms, clinics, energy services, and government teams. The common thread is text and spreadsheets that take the week.</p>
+            <span class="highlight-more">See the industries <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="highlight reveal" href="contact.html">
+            <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm.6 2L12 12.3 19.4 7H4.6ZM19 8.6l-6.4 4.9a1 1 0 0 1-1.2 0L5 8.6V17h14V8.6Z"/></svg></span>
+            <h2>Contact</h2>
+            <p>Tell us which task takes the most time. Book a free 20-minute call, or email qaseem@lucidpathadvisory.com.</p>
+            <span class="highlight-more">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
         </div>
 
-        <!-- Retainers -->
-        <div class="retainers reveal" aria-labelledby="retainers-title">
-          <div class="retainers-head">
-            <h3 id="retainers-title">Monthly retainers: ongoing support &amp; improvement</h3>
-            <p>Offered after any completed project. Three-month minimum, cancel with 30 days' notice.</p>
-          </div>
-          <div class="retainer-grid">
-            <div class="retainer">
-              <p class="tier-name">Care</p>
-              <a class="tier-quote" href="#book" data-booking-open data-booking-topic="retainer">Request a quote</a>
-              <p class="retainer-hours">Up to 5 hrs</p>
-              <ul>
-                <li>Monitoring, bug fixes, prompt/model tuning, refresh checks</li>
-                <li>Response: 2 business days</li>
-              </ul>
-            </div>
-            <div class="retainer retainer-featured">
-              <p class="tier-name">Growth</p>
-              <a class="tier-quote" href="#book" data-booking-open data-booking-topic="retainer">Request a quote</a>
-              <p class="retainer-hours">Up to 12 hrs</p>
-              <ul>
-                <li>Everything in Care, plus small enhancements</li>
-                <li>One new template or view per month</li>
-                <li>Monthly check-in call</li>
-                <li>Response: next business day</li>
-              </ul>
-            </div>
-            <div class="retainer">
-              <p class="tier-name">Partner</p>
-              <a class="tier-quote" href="#book" data-booking-open data-booking-topic="retainer">Request a quote</a>
-              <p class="retainer-hours">Up to 25 hrs</p>
-              <ul>
-                <li>Everything in Growth, plus new automations</li>
-                <li>Additional dashboards or data sources</li>
-                <li>Monthly insights review with leadership</li>
-                <li>Response: same or next business day</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= DEMOS ======================= -->
-    <section class="section section-alt" id="demos" aria-labelledby="demos-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Live demos</p>
-          <h2 id="demos-title">See each offer working before you book a call</h2>
-          <p class="section-lead">Interactive demos of all four offers, built on synthetic sample data for fictional Houston businesses.</p>
-        </div>
-
-        <div class="demo-grid">
-          <article class="demo-card reveal" aria-labelledby="demo-nlp-title">
-            <figure class="demo-shot">
-              <!-- DEMO IMAGE SLOT (nlp): real screenshot from ai-report-demo/screenshots/01-clinic-summary.png -->
-              <picture>
-                <source srcset="assets/demos/nlp-clinic-summary.webp" type="image/webp">
-                <img src="assets/demos/nlp-clinic-summary.jpg" alt="Screenshot of the AI report automation demo showing an executive summary and KPI tiles for a synthetic clinic patient-survey dataset" width="1200" height="833" loading="lazy" decoding="async">
-              </picture>
-              <figcaption class="demo-shot-label">Synthetic data</figcaption>
-            </figure>
-            <div class="demo-body">
-              <p class="offer-tag">NLP</p>
-              <h3 id="demo-nlp-title">AI Report Automation <span class="demo-kind">(NLP)</span></h3>
-              <p>Upload or pick sample feedback and get an executive summary, top themes, sentiment trends, urgent flags, and a downloadable report.</p>
-              <div class="demo-actions">
-                <a class="btn btn-primary btn-sm" data-demo-link="nlp" href="https://lucidpath-demos.streamlit.app/report-automation" target="_blank" rel="noopener noreferrer">Launch demo</a>
-                <a class="btn btn-ghost btn-sm" href="#book" data-booking-open data-booking-topic="offer-01">Book a demo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="demo-card reveal" aria-labelledby="demo-ml-title">
-            <figure class="demo-shot">
-              <!-- DEMO IMAGE SLOT (ml): real screenshot from ml-demo/screenshots/08_kpi_dashboard.png
-                   (cropped to 16:10 from the top to match the card) -->
-              <picture>
-                <source srcset="assets/demos/ml-kpi-dashboard.webp" type="image/webp">
-                <img src="assets/demos/ml-kpi-dashboard.jpg" alt="Screenshot of the predictive ML demo's executive KPI dashboard with revenue, margin, and visits KPIs, a monthly revenue forecast chart, and revenue mix by service line" width="1200" height="750" loading="lazy" decoding="async">
-              </picture>
-              <figcaption class="demo-shot-label">Synthetic data</figcaption>
-            </figure>
-            <div class="demo-body">
-              <p class="offer-tag">Machine learning</p>
-              <h3 id="demo-ml-title">Predictive ML &amp; KPI Dashboard</h3>
-              <p>Compare several predictive models side by side on synthetic business data, see which one wins on a back-test, and explore KPI dashboards with forecasts.</p>
-              <div class="demo-actions">
-                <a class="btn btn-primary btn-sm" data-demo-link="ml" href="https://lucidpath-demos.streamlit.app/predictive-ml" target="_blank" rel="noopener noreferrer">Launch demo</a>
-                <a class="btn btn-ghost btn-sm" href="#book" data-booking-open data-booking-topic="offer-03">Book a demo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="demo-card reveal" aria-labelledby="demo-chat-title">
-            <figure class="demo-shot">
-              <!-- DEMO IMAGE SLOT (chatbot): real screenshot of the merged Lucid Path Advisory app, Private AI Assistant page -->
-              <picture>
-                <source srcset="assets/demos/chatbot-private-assistant.webp" type="image/webp">
-                <img src="assets/demos/chatbot-private-assistant.jpg" alt="Screenshot of the Private AI Assistant demo showing the sandbox panel: where data is stored, whether it is shared, and how it is erased" width="1200" height="750" loading="lazy" decoding="async">
-              </picture>
-              <figcaption class="demo-shot-label">Synthetic data</figcaption>
-            </figure>
-            <div class="demo-body">
-              <p class="offer-tag">LLM chatbot</p>
-              <h3 id="demo-chat-title">Private AI Assistant <span class="demo-kind">(sandboxed LLM chatbot)</span></h3>
-              <p>Ask questions of a sample company document library and get answers with citations to the source. Each visitor's session is sandboxed, so uploaded data isn't stored or shared with anyone else.</p>
-              <div class="demo-actions">
-                <a class="btn btn-primary btn-sm" data-demo-link="chatbot" href="https://lucidpath-demos.streamlit.app/private-assistant" target="_blank" rel="noopener noreferrer">Launch demo</a>
-                <a class="btn btn-ghost btn-sm" href="#book" data-booking-open data-booking-topic="offer-02">Book a demo</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="demo-card reveal" aria-labelledby="demo-app-title">
-            <figure class="demo-shot">
-              <!-- DEMO IMAGE SLOT (app): screenshot of demos/website-to-app/ — phone frame and push triggers -->
-              <picture>
-                <source srcset="assets/demos/website-to-app.webp" type="image/webp">
-                <img src="assets/demos/website-to-app.jpg" alt="Screenshot of the Website to App demo: a phone frame showing Bayou Oak Family Dental, a fictional Houston clinic, beside controls that trigger sample push notifications" width="1200" height="750" loading="lazy" decoding="async">
-              </picture>
-              <figcaption class="demo-shot-label">Synthetic data</figcaption>
-            </figure>
-            <div class="demo-body">
-              <p class="offer-tag">Offer 04</p>
-              <h3 id="demo-app-title">Website to App</h3>
-              <p>A fictional Houston clinic rebuilt as a phone app: home screen, appointment booking, a patient assistant, and push notifications you can trigger live.</p>
-              <div class="demo-actions">
-                <a class="btn btn-primary btn-sm" data-demo-link="app" href="demos/website-to-app/index.html" target="_blank" rel="noopener noreferrer">Launch demo</a>
-                <a class="btn btn-ghost btn-sm" href="#book" data-booking-open data-booking-topic="offer-04">Book a demo</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <p class="demo-repo reveal">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-          Report, dashboard, and assistant source: <a href="https://github.com/qwajd-data/ai-insights-demo" target="_blank" rel="noopener noreferrer">qwajd-data/ai-insights-demo<span class="sr-only"> (opens in a new tab)</span></a>. The Website to App demo is hosted on this site.
-        </p>
-        <p class="fine-print reveal">All demos use synthetic sample data for fictional businesses.</p>
-      </div>
-    </section>
-
-    <!-- ======================= FOUNDER ======================= -->
-    <section class="section" id="founder" aria-labelledby="founder-title">
-      <div class="container">
-        <div class="founder-card reveal">
-          <div class="founder-main">
-            <p class="eyebrow">About Lucid Path</p>
-            <h2 id="founder-title">Founded by Qaseem Wajd</h2>
-            <p class="founder-blurb">Lucid Path Advisory is led by Qaseem, a Houston data scientist who is currently a Data Scientist (Energy, Oil &amp; Gas) at Context Labs. Before that he built GenAI, NLP, and forecasting solutions at Pacific Consulting Group, Booz Allen Hamilton, and the Federal Reserve. That background shapes how we work with clients: fixed scope, clear documentation, and careful handling of your data.</p>
-            <div class="founder-links">
-              <a class="btn btn-ghost btn-sm" href="https://qwajd-data.github.io/">See Qaseem's career &amp; resume <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-              <a class="founder-social" href="https://www.linkedin.com/in/qaseem-wajd-2083a9164" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.4c0-3.13-1.67-4.58-3.9-4.58a3.36 3.36 0 0 0-3.05 1.68V8.5H10.1c.05.95 0 11.5 0 11.5h3.39v-6.42c0-.34.02-.69.13-.93.27-.69.9-1.4 1.95-1.4 1.38 0 1.93 1.05 1.93 2.59V20h3.38l-.44-6.6Z"/></svg><span>LinkedIn</span><span class="sr-only"> profile (opens in a new tab)</span></a>
-              <a class="founder-social" href="https://github.com/qwajd-data" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span><span class="sr-only"> profile (opens in a new tab)</span></a>
-            </div>
-          </div>
-          <div class="founder-process" aria-labelledby="process-title">
-            <h3 id="process-title">How we work with you</h3>
-            <ol class="process-steps">
-              <li><span class="step-n">1</span><div><strong>Discovery call</strong><p>You tell us which task eats your team's time. We tell you whether it's worth automating.</p></div></li>
-              <li><span class="step-n">2</span><div><strong>Written scope &amp; fixed price</strong><p>You get the deliverables, timeline, and acceptance criteria in writing before we start.</p></div></li>
-              <li><span class="step-n">3</span><div><strong>Build in your accounts</strong><p>We build and test on your data, in your own accounts, and review the output with you.</p></div></li>
-              <li><span class="step-n">4</span><div><strong>Handover &amp; support</strong><p>You get documentation and training, plus optional monthly support if you want it.</p></div></li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= INDUSTRIES ======================= -->
-    <section class="section section-alt" id="industries" aria-labelledby="industries-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Industries served</p>
-          <h2 id="industries-title">Built for teams that drown in text and spreadsheets</h2>
-        </div>
-
-        <div class="industry-grid">
-          <article class="industry reveal">
-            <div class="industry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 21h8"/><path d="M5 6.5h14"/><path d="M5 6.5 2.5 13h5L5 6.5Z"/><path d="M19 6.5 16.5 13h5L19 6.5Z"/><path d="M2.5 13a2.5 2.5 0 0 0 5 0"/><path d="M16.5 13a2.5 2.5 0 0 0 5 0"/><circle cx="12" cy="4.2" r="1.2"/></svg></div>
-            <h3>Law firms</h3>
-            <p class="ps"><span class="ps-k">Pain</span> Intake forms and case notes get summarized by hand, and staff hunt through templates and past matter summaries.</p>
-            <p class="ps ps-sol"><span class="ps-k">Solution</span> Consistent AI case summaries, a private assistant over internal templates and procedures, and dashboards for caseloads, billable hours, and intake sources.</p>
-          </article>
-          <article class="industry reveal">
-            <div class="industry-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3Z"/></svg></div>
-            <h3>Healthcare clinics</h3>
-            <p class="ps"><span class="ps-k">Pain</span> Patient feedback, reviews, and survey comments pile up, and front-desk staff answer the same intake and billing questions.</p>
-            <p class="ps ps-sol"><span class="ps-k">Solution</span> Monthly theme summaries from feedback, a staff assistant for intake, billing, and policy questions, and forecasts of patient volume and staffing.</p>
-          </article>
-          <article class="industry reveal">
-            <div class="industry-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c3 4 6 7.2 6 11a6 6 0 0 1-12 0c0-3.8 3-7 6-11Zm0 9c1.2 1.6 2.2 2.8 2.2 4.2a2.2 2.2 0 0 1-4.4 0c0-1.4 1-2.6 2.2-4.2Z"/></svg></div>
-            <h3>Energy services</h3>
-            <p class="ps"><span class="ps-k">Pain</span> Field reports, inspection notes, and HSE write-ups need standardizing, and procedures and equipment manuals are hard to search.</p>
-            <p class="ps ps-sol"><span class="ps-k">Solution</span> Standardized summaries of field and inspection reports, an assistant over procedures, manuals, and compliance docs, and forecasts of crew or equipment demand.</p>
-          </article>
-          <article class="industry reveal">
-            <div class="industry-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 2 7v2h20V7L12 2ZM4 10h3v8H4v-8Zm6.5 0h3v8h-3v-8ZM17 10h3v8h-3v-8ZM2 19h20v3H2v-3Z"/></svg></div>
-            <h3>Government</h3>
-            <p class="ps"><span class="ps-k">Pain</span> Long reports and fiscal projections take analyst time, and leaders need consistent KPI views across divisions.</p>
-            <p class="ps ps-sol"><span class="ps-k">Solution</span> GenAI summaries of long reports, automated forecasting across divisions, and real-time KPI dashboards, so leadership can review consistent numbers across departments.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= CONTACT ======================= -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact-card reveal">
-          <div class="contact-copy">
-            <p class="eyebrow">Contact</p>
-            <h2 id="contact-title">Which task takes your team the most time each week?</h2>
-            <p>Tell us about it and we'll tell you whether it's worth automating. Free consult, no pressure.</p>
-            <div class="hero-ctas">
-              <a class="btn btn-primary" href="#book" data-booking-open data-booking-topic="consultation">Book a free consult</a>
-              <a class="btn btn-ghost" href="#demos">See live demos</a>
-            </div>
-            <p class="booking-note contact-email-alt">Prefer email? Write <a href="mailto:qaseem@lucidpathadvisory.com">qaseem@lucidpathadvisory.com</a>.</p>
-          </div>
-          <ul class="contact-list">
-            <li>
-              <a href="mailto:qaseem@lucidpathadvisory.com">
-                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm.6 2L12 12.3 19.4 7H4.6ZM19 8.6l-6.4 4.9a1 1 0 0 1-1.2 0L5 8.6V17h14V8.6Z"/></svg></span>
-                <span><span class="contact-k">Email</span>qaseem@lucidpathadvisory.com</span>
-              </a>
-            </li>
-            <li>
-              <a data-config-href="LINKEDIN_URL" href="https://www.linkedin.com/in/qaseem-wajd-2083a9164" target="_blank" rel="noopener noreferrer">
-                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.4c0-3.13-1.67-4.58-3.9-4.58a3.36 3.36 0 0 0-3.05 1.68V8.5H10.1c.05.95 0 11.5 0 11.5h3.39v-6.42c0-.34.02-.69.13-.93.27-.69.9-1.4 1.95-1.4 1.38 0 1.93 1.05 1.93 2.59V20h3.38l-.44-6.6Z"/></svg></span>
-                <span><span class="contact-k">LinkedIn</span>linkedin.com/in/qaseem-wajd-2083a9164<span class="sr-only"> (opens in a new tab)</span></span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/qwajd-data" target="_blank" rel="noopener noreferrer">
-                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></span>
-                <span><span class="contact-k">GitHub</span>github.com/qwajd-data<span class="sr-only"> (opens in a new tab)</span></span>
-              </a>
-            </li>
-            <li class="contact-loc">
-              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg></span>
-              <span><span class="contact-k">Based in</span>Houston, TX · working remotely nationwide</span>
-            </li>
-          </ul>
-        </div>
-        <div class="book-strip reveal" id="book">
-          <p><strong>Pick a 20-minute slot</strong> Choose a weekday and Central Time, then leave a phone number for the call or text confirmation.</p>
-          <a class="btn btn-primary" href="#book" data-booking-open data-booking-topic="consultation">Open the booking calendar</a>
+        <div class="book-strip home-close reveal">
+          <p><strong>Which task takes your team the most time each week?</strong> Tell us about it and we'll tell you whether it's worth automating.</p>
+          <a class="btn btn-primary" href="contact.html#book" data-booking-open data-booking-topic="consultation">Book a free 20-minute call</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ======================= FOOTER ======================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -697,15 +253,16 @@
         </div>
       </div>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="#services">Services</a>
-        <a href="#demos">Demos</a>
-        <a href="#founder">About</a>
+        <a href="services.html">Services</a>
+        <a href="demos.html">Demos</a>
+        <a href="about.html">About</a>
+        <a href="industries.html">Industries</a>
         <a href="https://qwajd-data.github.io/">Qaseem Wajd · Personal site</a>
-        <a href="#contact">Contact</a>
-        <a href="#book" data-booking-open data-booking-topic="consultation">Book a consult</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html#book" data-booking-open data-booking-topic="consultation">Book a consult</a>
       </nav>
       <div class="footer-cta">
-        <a class="btn btn-primary btn-sm" href="#book" data-booking-open data-booking-topic="consultation">Book a free consult</a>
+        <a class="btn btn-primary btn-sm" href="contact.html#book" data-booking-open data-booking-topic="consultation">Book a free consult</a>
       </div>
       <ul class="social-list" aria-label="Social links">
         <li>
