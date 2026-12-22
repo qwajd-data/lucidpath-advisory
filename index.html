@@ -150,7 +150,7 @@
               Book a free 20-minute call
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn-ghost" href="#try-demos">Try the live demos</a>
+            <a class="btn btn-ghost" href="demos.html">Try the live demos</a>
           </div>
         </div>
 
@@ -164,156 +164,24 @@
       </div>
     </section>
 
-    <section class="section home-trust" id="try-demos" aria-labelledby="demos-proof-title">
+    <section class="section home-router" aria-labelledby="router-title">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Try it before you buy it</p>
-          <h2 id="demos-proof-title">Four live tools you can open yourself</h2>
-          <p class="section-lead">These are working demos on synthetic data for fictional Houston businesses. Launch any of them and judge the work directly, or open the <a href="demos.html">full demos page</a>.</p>
-        </div>
-
-        <div class="demo-grid home-demo-grid">
-          <article class="demo-card" id="report" aria-labelledby="home-demo-nlp-title">
-            <a class="demo-shot" href="https://lucidpath-demos.streamlit.app/report-automation" data-demo-link="nlp" target="_blank" rel="noopener noreferrer">
-              <picture>
-                <source srcset="assets/demos/nlp-clinic-summary.webp" type="image/webp">
-                <img src="assets/demos/nlp-clinic-summary.jpg" alt="Screenshot of the AI Report Automation demo showing an executive summary and KPI tiles for a synthetic clinic patient-survey dataset" width="1200" height="833" decoding="async">
-              </picture>
-              <span class="demo-shot-label">Synthetic data</span>
-            </a>
-            <div class="demo-body">
-              <p class="offer-tag">NLP</p>
-              <h3 id="home-demo-nlp-title">AI Report Automation</h3>
-              <p>Upload sample feedback and get an executive summary, themes, sentiment, and urgent flags.</p>
-              <div class="demo-actions">
-                <a class="btn btn-primary btn-sm" data-demo-link="nlp" href="https://lucidpath-demos.streamlit.app/report-automation" target="_blank" rel="noopener noreferrer">Launch demo</a>
-                <a class="btn btn-ghost btn-sm" href="demos.html#report">Details</a>
-              </div>
-            </div>
+        <h2 id="router-title" class="sr-only">Where to go next</h2>
+        <div class="router-grid">
+          <article class="router-card">
+            <h3>Try 4 live tools</h3>
+            <p>Test four working AI demos on synthetic data before you book a call.</p>
+            <a class="highlight-more" href="demos.html">Open the live demos <span aria-hidden="true">→</span></a>
           </article>
-
-          <article class="demo-card" id="dashboard" aria-labelledby="home-demo-ml-title">
-            <a class="demo-shot" href="https://lucidpath-demos.streamlit.app/predictive-ml" data-demo-link="ml" target="_blank" rel="noopener noreferrer">
-              <picture>
-                <source srcset="assets/demos/ml-kpi-dashboard.webp" type="image/webp">
-                <img src="assets/demos/ml-kpi-dashboard.jpg" alt="Screenshot of the KPI Dashboard demo with revenue, margin, and visits KPIs, a monthly revenue forecast chart, and revenue mix by service line" width="1200" height="750" decoding="async">
-              </picture>
-              <span class="demo-shot-label">Synthetic data</span>
-            </a>
-            <div class="demo-body">
-              <p class="offer-tag">Machine learning</p>
-              <h3 id="home-demo-ml-title">KPI Dashboard</h3>
-              <p>Compare predictive models on synthetic business data and explore KPI dashboards with forecasts.</p>
-              <div class="demo-actions">
-                <a class="btn btn-primary btn-sm" data-demo-link="ml" href="https://lucidpath-demos.streamlit.app/predictive-ml" target="_blank" rel="noopener noreferrer">Launch demo</a>
-                <a class="btn btn-ghost btn-sm" href="demos.html#dashboard">Details</a>
-              </div>
-            </div>
+          <article class="router-card">
+            <h3>Founded by Qaseem Wajd</h3>
+            <p>Data Scientist at Context Labs; formerly Federal Reserve and Booz Allen Hamilton; M.A. Howard, B.A. Morehouse, Security+.</p>
+            <a class="highlight-more" href="about.html">Verify credentials &amp; story <span aria-hidden="true">→</span></a>
           </article>
-
-          <article class="demo-card" id="assistant" aria-labelledby="home-demo-chat-title">
-            <a class="demo-shot" href="https://lucidpath-demos.streamlit.app/private-assistant" data-demo-link="chatbot" target="_blank" rel="noopener noreferrer">
-              <picture>
-                <source srcset="assets/demos/chatbot-private-assistant.webp" type="image/webp">
-                <img src="assets/demos/chatbot-private-assistant.jpg" alt="Screenshot of the Private AI Assistant demo showing the sandbox panel: where data is stored, whether it is shared, and how it is erased" width="1200" height="750" decoding="async">
-              </picture>
-              <span class="demo-shot-label">Synthetic data</span>
-            </a>
-            <div class="demo-body">
-              <p class="offer-tag">LLM chatbot</p>
-              <h3 id="home-demo-chat-title">Private AI Assistant</h3>
-              <p>Ask a sample document library questions and get answers with citations. Each session stays sandboxed.</p>
-              <div class="demo-actions">
-                <a class="btn btn-primary btn-sm" data-demo-link="chatbot" href="https://lucidpath-demos.streamlit.app/private-assistant" target="_blank" rel="noopener noreferrer">Launch demo</a>
-                <a class="btn btn-ghost btn-sm" href="demos.html#assistant">Details</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="demo-card" id="app" aria-labelledby="home-demo-app-title">
-            <a class="demo-shot" href="demos/website-to-app/index.html" data-demo-link="app" target="_blank" rel="noopener noreferrer">
-              <picture>
-                <source srcset="assets/demos/website-to-app.webp" type="image/webp">
-                <img src="assets/demos/website-to-app.jpg" alt="Screenshot of the Website-to-App demo: a phone frame showing Bayou Oak Family Dental, a fictional Houston clinic, beside controls that trigger sample push notifications" width="1200" height="750" decoding="async">
-              </picture>
-              <span class="demo-shot-label">Synthetic data</span>
-            </a>
-            <div class="demo-body">
-              <p class="offer-tag">Website to App</p>
-              <h3 id="home-demo-app-title">Website-to-App</h3>
-              <p>A fictional Houston clinic rebuilt as a phone app, with booking, an assistant, and live push notifications.</p>
-              <div class="demo-actions">
-                <a class="btn btn-primary btn-sm" data-demo-link="app" href="demos/website-to-app/index.html" target="_blank" rel="noopener noreferrer">Launch demo</a>
-                <a class="btn btn-ghost btn-sm" href="demos.html#app">Details</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <p class="fine-print">All four demos use synthetic sample data. Report, dashboard, and assistant source: <a href="https://github.com/qwajd-data/ai-insights-demo" target="_blank" rel="noopener noreferrer">qwajd-data/ai-insights-demo<span class="sr-only"> (opens in a new tab)</span></a>.</p>
-      </div>
-    </section>
-
-    <section class="section section-alt home-trust" aria-labelledby="founder-proof-title">
-      <div class="container">
-        <div class="founder-card">
-          <div class="founder-main">
-            <p class="eyebrow">Real person, real credentials</p>
-            <h2 id="founder-proof-title">Founded by Qaseem Wajd</h2>
-            <p class="founder-blurb">Houston-based Data Scientist at Context Labs. Previously Federal Reserve, Booz Allen Hamilton, and Pacific Consulting Group. Check the public record yourself before you book a call.</p>
-            <ul class="cred-list">
-              <li>Data Scientist, Context Labs · Houston, TX</li>
-              <li>Previously Federal Reserve, Booz Allen Hamilton, and Pacific Consulting Group</li>
-              <li>M.A. Applied Economics, Howard University</li>
-              <li>B.A. Finance, Morehouse College</li>
-              <li>CompTIA Security+ and Secret clearance</li>
-            </ul>
-            <div class="founder-links">
-              <a class="btn btn-ghost btn-sm" href="https://qwajd-data.github.io/" target="_blank" rel="noopener noreferrer">Personal site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-              <a class="founder-social" href="https://www.linkedin.com/in/qaseem-wajd-2083a9164" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.4c0-3.13-1.67-4.58-3.9-4.58a3.36 3.36 0 0 0-3.05 1.68V8.5H10.1c.05.95 0 11.5 0 11.5h3.39v-6.42c0-.34.02-.69.13-.93.27-.69.9-1.4 1.95-1.4 1.38 0 1.93 1.05 1.93 2.59V20h3.38l-.44-6.6Z"/></svg><span>LinkedIn</span><span class="sr-only"> profile (opens in a new tab)</span></a>
-              <a class="founder-social" href="https://github.com/qwajd-data" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span><span class="sr-only"> profile (opens in a new tab)</span></a>
-            </div>
-          </div>
-          <div class="founder-process">
-            <h3>Where to verify</h3>
-            <ol class="process-steps">
-              <li><span class="step-n">1</span><div><strong>Personal site</strong><p>Career, education, and resume on <a href="https://qwajd-data.github.io/" target="_blank" rel="noopener noreferrer">qwajd-data.github.io</a>.</p></div></li>
-              <li><span class="step-n">2</span><div><strong>LinkedIn</strong><p>Current role and prior employers on <a href="https://www.linkedin.com/in/qaseem-wajd-2083a9164" target="_blank" rel="noopener noreferrer">Qaseem’s LinkedIn profile</a>.</p></div></li>
-              <li><span class="step-n">3</span><div><strong>GitHub</strong><p>Public code, including the live demo source, at <a href="https://github.com/qwajd-data" target="_blank" rel="noopener noreferrer">github.com/qwajd-data</a>.</p></div></li>
-              <li><span class="step-n">4</span><div><strong>About this practice</strong><p>How a project runs, from the first call through handover, is on the <a href="about.html">About page</a>.</p></div></li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section home-trust" aria-labelledby="risk-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">How buyer risk is removed</p>
-          <h2 id="risk-title">You see the scope, the accounts, and the owner of the work</h2>
-          <p class="section-lead">The engagement is structured so you are not buying a black box, a junior handoff, or a tool you cannot leave.</p>
-        </div>
-        <div class="guarantee-grid">
-          <article class="guarantee">
-            <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM7 11h10v2H7v-2Zm0 4h10v2H7v-2Zm0 4h6v2H7v-2Z"/></svg></span>
-            <h3>Fixed scope in writing</h3>
-            <p>Deliverables, timeline, and acceptance criteria are written down before a single line of code is written.</p>
-          </article>
-          <article class="guarantee">
-            <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v3H2V7a2 2 0 0 1 2-2Zm-2 7h20v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5Zm4 2v2h4v-2H6Z"/></svg></span>
-            <h3>Built in your accounts</h3>
-            <p>The work is built directly inside your own cloud and AI accounts. It is never handed over as a black-box SaaS.</p>
-          </article>
-          <article class="guarantee">
-            <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1 14-3.5-3.5 1.4-1.4L11 13.2l4.6-4.6 1.4 1.4L11 16Z"/></svg></span>
-            <h3>You own the work</h3>
-            <p>You own 100% of the code, prompts, and data, with zero vendor lock-in.</p>
-          </article>
-          <article class="guarantee">
-            <span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm-7 8.2c.6-3.2 3.4-5.2 7-5.2s6.4 2 7 5.2a1 1 0 0 1-1 .8H6a1 1 0 0 1-1-.8Z"/></svg></span>
-            <h3>Direct work with the founder</h3>
-            <p>You work with Qaseem from the first call through handover. There is no junior handoff.</p>
+          <article class="router-card">
+            <h3>Built in your accounts, zero lock-in</h3>
+            <p>Written scope upfront, built in your own cloud and AI accounts, 100% code and data ownership, and direct founder delivery.</p>
+            <a class="highlight-more" href="services.html">See services &amp; how we work <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </div>
