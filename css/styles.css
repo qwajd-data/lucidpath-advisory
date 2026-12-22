@@ -949,13 +949,11 @@ body.modal-open {
 }
 
 /* Mobile-only homepage pieces stay hidden on desktop. */
-.hero-intake-mobile,
 .router-mobile,
 .home-intake-bar { display: none; }
 
 /* Compact mobile homepage and shared footer. Desktop stays unchanged. */
 @media (max-width: 768px) {
-  .hero-intake-mobile,
   .router-mobile,
   .home-intake-bar { display: block; }
 
@@ -979,12 +977,6 @@ body.modal-open {
     white-space: nowrap;
   }
   body:has(.home-router) .hero-ctas .btn svg { display: none; }
-  .hero-intake-mobile {
-    margin-top: .55rem;
-    font-size: .88rem;
-    font-weight: 600;
-  }
-  .hero-intake-mobile a { color: var(--accent); }
 
   .home-router { padding-top: .35rem; padding-bottom: .85rem; }
   .home-router .router-grid,
@@ -1040,14 +1032,24 @@ body.modal-open {
   .site-footer { padding: 1rem 0 .85rem; }
   .footer-inner {
     display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: .7rem .75rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    justify-items: start;
+    gap: .7rem;
+    width: min(100% - 2.5rem, var(--container));
+    max-width: 100%;
+    overflow: hidden;
   }
-  .footer-brand { grid-column: 1; }
-  .footer-inner > .social-list { grid-column: 2; }
+  .footer-brand,
+  .footer-nav,
+  .footer-inner > .social-list { grid-column: 1; width: 100%; }
+  .footer-inner > .social-list {
+    justify-content: flex-start;
+    justify-self: start;
+    padding: 0;
+    margin: 0;
+  }
   .footer-nav {
-    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: .28rem .8rem;
