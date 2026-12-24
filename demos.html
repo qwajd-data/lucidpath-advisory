@@ -6,7 +6,7 @@
   <script>document.documentElement.classList.remove("no-js");</script>
 
   <title>Live demos | Lucid Path Advisory</title>
-  <meta name="description" content="Interactive demos of Lucid Path Advisory's AI report automation, predictive dashboard, private assistant, and website-to-app work, using synthetic data for fictional Houston businesses.">
+  <meta name="description" content="Interactive demos of Lucid Path Advisory's report automation, private assistant, KPI dashboard, website-to-app, and business website work, using synthetic data for fictional Houston businesses.">
   <meta name="author" content="Qaseem Wajd">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://lucidpathadvisory.com/demos.html">
@@ -31,13 +31,14 @@
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/demos.css">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Live demos | Lucid Path Advisory",
-    "description": "Interactive demos of Lucid Path Advisory's AI report automation, predictive dashboard, private assistant, and website-to-app work, using synthetic data for fictional Houston businesses.",
+    "description": "Interactive demos of Lucid Path Advisory's report automation, private assistant, KPI dashboard, website-to-app, and business website work, using synthetic data for fictional Houston businesses.",
     "url": "https://lucidpathadvisory.com/demos.html",
     "isPartOf": { "@id": "https://lucidpathadvisory.com/#organization" },
     "about": { "@id": "https://lucidpathadvisory.com/#organization" },
@@ -114,82 +115,120 @@
         <div class="section-head reveal">
           <p class="eyebrow">Live demos</p>
           <h1 id="demos-title">See each offer working before you book a call</h1>
-          <p class="section-lead">Interactive demos of the report, dashboard, assistant, and website-to-app offers, built on synthetic sample data for fictional Houston businesses. The service descriptions live on the <a href="services.html">services page</a>.</p>
+          <p class="section-lead">Click through Starter, Standard, and Plus or Pro for each offer, using synthetic sample data for fictional Houston businesses. The service descriptions live on the <a href="services.html">services page</a>.</p>
         </div>
 
-        <div class="demo-grid">
+        <div class="demo-grid demo-grid-5">
           <article class="demo-card reveal" id="report" aria-labelledby="demo-nlp-title">
-            <figure class="demo-shot">
-              <picture>
-                <source srcset="assets/demos/nlp-clinic-summary.webp" type="image/webp">
-                <img src="assets/demos/nlp-clinic-summary.jpg" alt="Screenshot of the AI report automation demo showing an executive summary and KPI tiles for a synthetic clinic patient-survey dataset" width="1200" height="833" loading="lazy" decoding="async">
-              </picture>
-              <figcaption class="demo-shot-label">Synthetic data</figcaption>
+            <figure class="demo-shot demo-shot-mock" aria-hidden="true">
+              <div class="mock-browser">
+                <header></header>
+                <div>
+                  <strong>Executive brief</strong>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
             </figure>
             <div class="demo-body">
-              <p class="offer-tag">NLP</p>
-              <h2 id="demo-nlp-title">AI Report Automation <span class="demo-kind">(NLP)</span></h2>
-              <p>Upload or pick sample feedback and get an executive summary, top themes, sentiment trends, urgent flags, and a downloadable report.</p>
+              <p class="offer-tag">Offer 01 · NLP</p>
+              <h2 id="demo-nlp-title">AI Report Automation</h2>
+              <p>Pick sample notes, generate a brand-voice brief, and switch tiers to add sources, templates, scheduled delivery, and theme tracking.</p>
               <div class="demo-actions">
-                <a class="btn btn-primary btn-sm" data-demo-link="nlp" href="https://lucidpath-demos.streamlit.app/report-automation" target="_blank" rel="noopener noreferrer">Launch demo</a>
+                <a class="btn btn-primary btn-sm" href="demos/report-automation.html">Open interactive demo</a>
                 <a class="btn btn-ghost btn-sm" href="contact.html#book" data-booking-open data-booking-topic="offer-01">Book a demo</a>
               </div>
-            </div>
-          </article>
-
-          <article class="demo-card reveal" id="dashboard" aria-labelledby="demo-ml-title">
-            <figure class="demo-shot">
-              <picture>
-                <source srcset="assets/demos/ml-kpi-dashboard.webp" type="image/webp">
-                <img src="assets/demos/ml-kpi-dashboard.jpg" alt="Screenshot of the predictive ML demo's executive KPI dashboard with revenue, margin, and visits KPIs, a monthly revenue forecast chart, and revenue mix by service line" width="1200" height="750" loading="lazy" decoding="async">
-              </picture>
-              <figcaption class="demo-shot-label">Synthetic data</figcaption>
-            </figure>
-            <div class="demo-body">
-              <p class="offer-tag">Machine learning</p>
-              <h2 id="demo-ml-title">Predictive ML &amp; KPI Dashboard</h2>
-              <p>Compare several predictive models side by side on synthetic business data, see which one wins on a back-test, and explore KPI dashboards with forecasts.</p>
-              <div class="demo-actions">
-                <a class="btn btn-primary btn-sm" data-demo-link="ml" href="https://lucidpath-demos.streamlit.app/predictive-ml" target="_blank" rel="noopener noreferrer">Launch demo</a>
-                <a class="btn btn-ghost btn-sm" href="contact.html#book" data-booking-open data-booking-topic="offer-03">Book a demo</a>
-              </div>
+              <p class="hub-secondary">Also available: <a data-demo-link="nlp" href="https://lucidpath-demos.streamlit.app/report-automation">Streamlit sandbox</a></p>
             </div>
           </article>
 
           <article class="demo-card reveal" id="assistant" aria-labelledby="demo-chat-title">
-            <figure class="demo-shot">
-              <picture>
-                <source srcset="assets/demos/chatbot-private-assistant.webp" type="image/webp">
-                <img src="assets/demos/chatbot-private-assistant.jpg" alt="Screenshot of the Private AI Assistant demo showing the sandbox panel: where data is stored, whether it is shared, and how it is erased" width="1200" height="750" loading="lazy" decoding="async">
-              </picture>
-              <figcaption class="demo-shot-label">Synthetic data</figcaption>
+            <figure class="demo-shot demo-shot-mock" aria-hidden="true">
+              <div class="mock-browser">
+                <header></header>
+                <div>
+                  <strong>Cited answer</strong>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
             </figure>
             <div class="demo-body">
-              <p class="offer-tag">LLM chatbot</p>
-              <h2 id="demo-chat-title">Private AI Assistant <span class="demo-kind">(sandboxed LLM chatbot)</span></h2>
-              <p>Ask questions of a sample company document library and get answers with citations to the source. Each visitor's session is sandboxed, so uploaded data isn't stored or shared with anyone else.</p>
+              <p class="offer-tag">Offer 02 · LLM chatbot</p>
+              <h2 id="demo-chat-title">Private AI Assistant</h2>
+              <p>Ask a sample company library, open the cited document, and switch tiers to add account lookup, usage logs, and role-scoped answers.</p>
               <div class="demo-actions">
-                <a class="btn btn-primary btn-sm" data-demo-link="chatbot" href="https://lucidpath-demos.streamlit.app/private-assistant" target="_blank" rel="noopener noreferrer">Launch demo</a>
+                <a class="btn btn-primary btn-sm" href="demos/private-assistant.html">Open interactive demo</a>
                 <a class="btn btn-ghost btn-sm" href="contact.html#book" data-booking-open data-booking-topic="offer-02">Book a demo</a>
               </div>
+              <p class="hub-secondary">Also available: <a data-demo-link="chatbot" href="https://lucidpath-demos.streamlit.app/private-assistant">Streamlit sandbox</a></p>
+            </div>
+          </article>
+
+          <article class="demo-card reveal" id="dashboard" aria-labelledby="demo-ml-title">
+            <figure class="demo-shot demo-shot-mock" aria-hidden="true">
+              <div class="mock-browser">
+                <header></header>
+                <div>
+                  <strong>KPI dashboard</strong>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </figure>
+            <div class="demo-body">
+              <p class="offer-tag">Offer 03 · BI + ML</p>
+              <h2 id="demo-ml-title">Predictive ML &amp; KPI Dashboard</h2>
+              <p>Filter a three-tab KPI view, then switch tiers to open a 90-day forecast, back-test, segment dashboards, and live alert rules.</p>
+              <div class="demo-actions">
+                <a class="btn btn-primary btn-sm" href="demos/predictive-ml.html">Open interactive demo</a>
+                <a class="btn btn-ghost btn-sm" href="contact.html#book" data-booking-open data-booking-topic="offer-03">Book a demo</a>
+              </div>
+              <p class="hub-secondary">Also available: <a data-demo-link="ml" href="https://lucidpath-demos.streamlit.app/predictive-ml">Streamlit sandbox</a></p>
             </div>
           </article>
 
           <article class="demo-card reveal" id="app" aria-labelledby="demo-app-title">
-            <figure class="demo-shot">
-              <picture>
-                <source srcset="assets/demos/website-to-app.webp" type="image/webp">
-                <img src="assets/demos/website-to-app.jpg" alt="Screenshot of the Website to App demo: a phone frame showing Bayou Oak Family Dental, a fictional Houston clinic, beside controls that trigger sample push notifications" width="1200" height="750" loading="lazy" decoding="async">
-              </picture>
-              <figcaption class="demo-shot-label">Synthetic data</figcaption>
+            <figure class="demo-shot demo-shot-mock" aria-hidden="true">
+              <div class="mock-browser">
+                <header></header>
+                <div>
+                  <strong>Phone app preview</strong>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
             </figure>
             <div class="demo-body">
               <p class="offer-tag">Offer 04</p>
               <h2 id="demo-app-title">Website to App</h2>
-              <p>A fictional Houston clinic rebuilt as a phone app: home screen, appointment booking, a patient assistant, and push notifications you can trigger live.</p>
+              <p>Use a phone frame for a fictional wellness studio: home, services, a test push, then booking, concierge, and rewards as the tier changes.</p>
               <div class="demo-actions">
-                <a class="btn btn-primary btn-sm" data-demo-link="app" href="demos/website-to-app/index.html" target="_blank" rel="noopener noreferrer">Launch demo</a>
+                <a class="btn btn-primary btn-sm" href="demos/website-to-app.html">Open interactive demo</a>
                 <a class="btn btn-ghost btn-sm" href="contact.html#book" data-booking-open data-booking-topic="offer-04">Book a demo</a>
+              </div>
+              <p class="hub-secondary">Also available: <a href="demos/website-to-app/index.html">Bayou Oak phone demo</a></p>
+            </div>
+          </article>
+
+          <article class="demo-card reveal" id="websites" aria-labelledby="demo-web-title">
+            <figure class="demo-shot demo-shot-mock" aria-hidden="true">
+              <div class="mock-browser">
+                <header></header>
+                <div>
+                  <strong>Westheimer Climate</strong>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </figure>
+            <div class="demo-body">
+              <p class="offer-tag">Offer 05</p>
+              <h2 id="demo-web-title">Business Websites</h2>
+              <p>Click through a fictional shop site in a browser frame, toggle desktop and mobile, and switch tiers to add booking, metadata, and a quote calculator.</p>
+              <div class="demo-actions">
+                <a class="btn btn-primary btn-sm" href="demos/business-websites.html">Open interactive demo</a>
+                <a class="btn btn-ghost btn-sm" href="contact.html#book" data-booking-open data-booking-topic="offer-05">Book a demo</a>
               </div>
             </div>
           </article>
@@ -197,7 +236,7 @@
 
         <p class="demo-repo reveal">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-          Report, dashboard, and assistant source: <a href="https://github.com/qwajd-data/ai-insights-demo" target="_blank" rel="noopener noreferrer">qwajd-data/ai-insights-demo<span class="sr-only"> (opens in a new tab)</span></a>. The Website to App demo is hosted on this site.
+          Streamlit sandbox source: <a href="https://github.com/qwajd-data/ai-insights-demo" target="_blank" rel="noopener noreferrer">qwajd-data/ai-insights-demo<span class="sr-only"> (opens in a new tab)</span></a>.
         </p>
         <p class="fine-print reveal">All demos use synthetic sample data for fictional businesses.</p>
       </div>
