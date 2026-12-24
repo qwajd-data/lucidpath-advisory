@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a consult · Clearwater Tax &amp; Advisory</title>
+  <meta name="description" content="Request a consult with Clearwater Tax &amp; Advisory and see a planning fee range for returns, books, or a planning session.">
+  <meta name="theme-color" content="#1e3a34">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <script src="book.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <p class="sample-bar"><span>Sample client website built by Lucid Path Advisory · Fictional business &amp; synthetic data</span> <a href="../../demos.html">Back to demos</a></p>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="mark.svg" alt="" width="42" height="42">
+        <span>
+          <span class="brand-name">Clearwater</span>
+          <span class="brand-sub">Tax &amp; Advisory</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a class="nav-cta" href="book.html" aria-current="page">Book a consult</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="nav-backdrop"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Consults</p>
+        <h1>See a fee range, then request a time</h1>
+        <p>Use the estimate to plan the engagement, then pick a weekday and a consult window. The office confirms by phone or email.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container book-layout">
+        <section class="panel" aria-labelledby="calc-title">
+          <h2 id="calc-title">Instant estimate</h2>
+          <p class="fine">Move the controls to see a planning range for this engagement.</p>
+
+          <p class="label" id="kind-label">Engagement</p>
+          <div class="choice-row" role="group" aria-labelledby="kind-label">
+            <button type="button" class="choice" data-kind="individual" aria-pressed="true">Individual return</button>
+            <button type="button" class="choice" data-kind="business" aria-pressed="false">Business return</button>
+            <button type="button" class="choice" data-kind="books" aria-pressed="false">Monthly books</button>
+            <button type="button" class="choice" data-kind="planning" aria-pressed="false">Planning session</button>
+          </div>
+
+          <div class="range-row">
+            <label for="complexity"><span id="complexity-label">Return complexity</span>: <strong id="complexity-val">2</strong></label>
+            <input id="complexity" type="range" min="1" max="5" value="2">
+          </div>
+          <div class="range-row">
+            <label for="extras"><span id="extras-label">Extra schedules</span>: <strong id="extras-val">1</strong></label>
+            <input id="extras" type="range" min="0" max="4" value="1">
+          </div>
+
+          <div class="estimate-out" aria-live="polite">
+            <p class="label">Planning range</p>
+            <strong id="estimate-range">$0 – $0</strong>
+            <p class="fine" id="estimate-note"></p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="book-title">
+          <div id="book-form-view">
+            <h2 id="book-title">Request a consult</h2>
+            <p class="fine">Weekdays only. Friday windows end at 2:00 p.m.</p>
+
+            <form id="book-form" novalidate>
+              <div class="cal-nav">
+                <button type="button" id="cal-prev" aria-label="Previous month">‹</button>
+                <p id="cal-label">Month</p>
+                <button type="button" id="cal-next" aria-label="Next month">›</button>
+              </div>
+              <div class="cal-week" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div class="cal-grid" id="cal-grid" role="grid" aria-labelledby="cal-label"></div>
+              <p class="error" id="date-error"></p>
+
+              <p class="label" style="margin-top:.8rem">Time</p>
+              <p class="fine" id="slot-hint">Select a weekday to see consult times.</p>
+              <div class="slots" id="slot-list" role="listbox" aria-label="Available consult times"></div>
+              <p class="error" id="time-error"></p>
+
+              <div class="field">
+                <label for="book-service">Service</label>
+                <select id="book-service">
+                  <option>Individual return</option>
+                  <option>Business return</option>
+                  <option>Monthly books</option>
+                  <option>Planning session</option>
+                  <option>Notice letter</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="book-name">Full name</label>
+                <input id="book-name" name="name" autocomplete="name" required>
+                <p class="error" id="name-error"></p>
+              </div>
+              <div class="field">
+                <label for="book-email">Email</label>
+                <input id="book-email" name="email" type="email" autocomplete="email" required>
+                <p class="error" id="email-error"></p>
+              </div>
+              <div class="field">
+                <label for="book-phone">Phone</label>
+                <input id="book-phone" name="phone" type="tel" autocomplete="tel" placeholder="(713) 555-0148" required>
+                <p class="error" id="phone-error"></p>
+              </div>
+              <div class="field">
+                <label for="book-notes">What should we cover? <span class="fine">optional</span></label>
+                <textarea id="book-notes" name="notes" rows="3"></textarea>
+              </div>
+              <div class="hero-actions">
+                <button class="btn btn-primary" type="submit">Request this time</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="confirm" id="book-confirm" hidden>
+            <h3 tabindex="-1">Consult request received</h3>
+            <p>Thank you. The office has your preferred window and will confirm by phone or email.</p>
+            <dl>
+              <div><dt>When</dt><dd id="confirm-when"></dd></div>
+              <div><dt>Service</dt><dd id="confirm-service"></dd></div>
+              <div><dt>Name</dt><dd id="confirm-name"></dd></div>
+              <div><dt>Phone</dt><dd id="confirm-phone"></dd></div>
+            </dl>
+            <div class="hero-actions">
+              <button class="btn btn-ghost" type="button" id="book-again">Request another time</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Clearwater Tax &amp; Advisory</h2>
+        <p>Tax preparation, monthly books, and planning for Greater Houston households and owner-operators.</p>
+      </div>
+      <div>
+        <h2>Office</h2>
+        <p>1840 Clearwater Court, Suite 410<br>Houston, TX 77019<br>(713) 555-0184<br>hello@clearwatertax.example</p>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <p>Monday–Thursday, 8:30 a.m.–5:30 p.m.<br>Friday, 8:30 a.m.–3:00 p.m.<br>Closed Saturday and Sunday</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> Clearwater Tax &amp; Advisory. Fictional sample firm.</p>
+      <p><a href="../../demos.html">Sample site by Lucid Path Advisory</a></p>
+    </div>
+  </footer>
+</body>
+</html>
