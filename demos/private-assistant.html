@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove("no-js");</script>
+
+  <title>Private AI Assistant demo | Lucid Path Advisory</title>
+  <meta name="description" content="Interactive private assistant demo over a fictional company library, with citations, account lookup, and role-scoped answers on synthetic sample data.">
+  <meta name="author" content="Qaseem Wajd">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://lucidpathadvisory.com/demos/private-assistant.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucid Path Advisory">
+  <meta property="og:title" content="Private AI Assistant demo | Lucid Path Advisory">
+  <meta property="og:description" content="Interactive private assistant demo over a fictional company library, with citations, account lookup, and role-scoped answers on synthetic sample data.">
+  <meta property="og:url" content="https://lucidpathadvisory.com/demos/private-assistant.html">
+  <meta property="og:image" content="https://lucidpathadvisory.com/assets/img/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/demos.css">
+
+  <script src="../js/config.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/booking.js" defer></script>
+  <script src="../js/demo-shared.js" defer></script>
+  <script src="../js/demo-assistant.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Lucid Path Advisory, home">
+        <img class="brand-mark" src="../assets/img/logo-mark.svg" alt="" width="40" height="40" decoding="async">
+        <span class="brand-word">
+          <span class="brand-name">Lucid Path</span>
+          <span class="brand-sub">Advisory</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../services.html">Services</a></li>
+          <li><a href="../demos.html" aria-current="page">Demos</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../industries.html">Industries</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-book">
+            <a class="btn btn-primary btn-sm" href="../contact.html#book" data-booking-open data-booking-topic="consultation">Book a free consult</a>
+          </li>
+          <li class="nav-social">
+            <a href="https://www.linkedin.com/in/qaseem-wajd-2083a9164" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.4c0-3.13-1.67-4.58-3.9-4.58a3.36 3.36 0 0 0-3.05 1.68V8.5H10.1c.05.95 0 11.5 0 11.5h3.39v-6.42c0-.34.02-.69.13-.93.27-.69.9-1.4 1.95-1.4 1.38 0 1.93 1.05 1.93 2.59V20h3.38l-.44-6.6Z"/></svg><span>LinkedIn</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <a href="https://github.com/qwajd-data" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span><span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <ul class="social-list" aria-label="Social links">
+          <li>
+            <a class="icon-btn" href="mailto:qaseem@lucidpathadvisory.com" aria-label="Email Qaseem">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm.6 2L12 12.3 19.4 7H4.6ZM19 8.6l-6.4 4.9a1 1 0 0 1-1.2 0L5 8.6V17h14V8.6Z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="icon-btn" href="https://github.com/qwajd-data" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="icon-btn" data-config-href="LINKEDIN_URL" href="https://www.linkedin.com/in/qaseem-wajd-2083a9164" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.4c0-3.13-1.67-4.58-3.9-4.58a3.36 3.36 0 0 0-3.05 1.68V8.5H10.1c.05.95 0 11.5 0 11.5h3.39v-6.42c0-.34.02-.69.13-.93.27-.69.9-1.4 1.95-1.4 1.38 0 1.93 1.05 1.93 2.59V20h3.38l-.44-6.6Z"/></svg>
+            </a>
+          </li>
+        </ul>
+        <a class="btn btn-sm btn-primary header-cta" href="../contact.html#book" data-booking-open data-booking-topic="consultation">Book a free consult</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="demo-page">
+    <div class="container">
+      <a class="demo-back" href="../demos.html">← All demos</a>
+      <div class="section-head">
+        <div class="demo-kicker">
+          <p class="eyebrow">Offer 02 · Private AI Assistant</p>
+          <span class="sample-pill">Synthetic sample data</span>
+        </div>
+        <h1>Ask the company library and see the source</h1>
+        <p class="section-lead">Harborline Logistics is a fictional Houston company. Search a 50-document sample library, open citations, and switch tiers to add accounts, roles, and an executive summary.</p>
+      </div>
+
+      <div class="tier-bar">
+        <div class="tier-switch" role="tablist" aria-label="Offer tier">
+          <button type="button" role="tab" data-tier="starter" aria-selected="true">Starter</button>
+          <button type="button" role="tab" data-tier="standard" aria-selected="false">Standard</button>
+          <button type="button" role="tab" data-tier="plus" aria-selected="false">Plus</button>
+        </div>
+        <p class="unlock-bar" id="unlock-copy"></p>
+      </div>
+
+      <div class="workspace workspace-assist">
+        <section class="panel" aria-labelledby="chat-title">
+          <h2 id="chat-title">Private chat</h2>
+          <p class="panel-lead" id="lib-count">50 sample documents in view</p>
+          <div class="chip-row">
+            <button type="button" class="chip" data-prompt="What is the shift swap rule in the handbook?">Handbook rule</button>
+            <button type="button" class="chip" data-prompt="How does dispatcher onboarding work?">Onboarding SOP</button>
+            <button type="button" class="chip" data-prompt="What is on the hazmat compliance checklist?">Compliance checklist</button>
+            <button type="button" class="chip" data-min-tier="standard" data-prompt="Which accounts are overdue and what does the escalation policy say?">Overdue + policy</button>
+          </div>
+          <div class="chat-shell" style="margin-top:.8rem">
+            <div class="chat-thread" id="chat-thread" aria-live="polite"></div>
+            <form class="composer-row" id="ask-form">
+              <label class="sr-only" for="ask-input">Question</label>
+              <input class="demo-input" id="ask-input" maxlength="240" placeholder="Ask about a policy or account">
+              <button class="btn btn-primary btn-sm" type="submit">Ask</button>
+            </form>
+          </div>
+          <div class="doc-drawer" id="doc-drawer" hidden>
+            <h3 id="doc-title"></h3>
+            <p id="doc-body"></p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="lib-title">
+          <h2 id="lib-title">Library search</h2>
+          <div class="demo-field">
+            <label for="doc-search">Keyword search</label>
+            <input id="doc-search" class="demo-input" placeholder="Search handbook, SOP, checklist…">
+          </div>
+          <ul class="usage-log" id="doc-results"></ul>
+
+          <div data-min-tier="plus" style="margin-top:1rem">
+            <p class="demo-label">Role</p>
+            <div class="seg-row">
+              <button type="button" class="seg" data-role="executive" aria-pressed="true">Executive</button>
+              <button type="button" class="seg" data-role="operations" aria-pressed="false">Operations</button>
+              <button type="button" class="seg" data-role="finance" aria-pressed="false">Finance</button>
+            </div>
+            <p class="panel-lead" id="role-note"></p>
+            <button class="btn btn-ghost btn-sm" type="button" id="exec-summary">Generate executive summary</button>
+            <p class="excerpt" id="exec-output" hidden></p>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel" data-min-tier="standard" style="margin-top:1rem" aria-labelledby="crm-title">
+        <h2 id="crm-title">Connected data sources</h2>
+        <p class="panel-lead">Filter the sample tables, or ask a hybrid question. Status and days overdue are synthetic.</p>
+        <div class="seg-row" data-min-tier="plus">
+          <button type="button" class="seg" data-source-tab="invoices" aria-pressed="true">Invoices</button>
+          <button type="button" class="seg" data-source-tab="dispatch" aria-pressed="false">Dispatch</button>
+          <button type="button" class="seg" data-source-tab="inventory" aria-pressed="false">Inventory</button>
+        </div>
+        <div id="source-invoices">
+        <div class="chip-row">
+          <button type="button" class="chip is-on" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="overdue">Overdue</button>
+          <button type="button" class="chip" data-filter="watch">Watch</button>
+          <button type="button" class="chip" data-filter="current">Current</button>
+        </div>
+        <div class="table-wrap">
+          <table class="demo-table">
+            <thead><tr><th>Account</th><th>Name</th><th>Lane</th><th>Status</th></tr></thead>
+            <tbody id="crm-body"></tbody>
+          </table>
+        </div>
+        </div>
+        <div id="source-dispatch" hidden>
+          <div class="table-wrap">
+            <table class="demo-table">
+              <thead><tr><th>Job</th><th>Lane</th><th>Crew</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>DJ-204</td><td>Gulf</td><td>Night A</td><td>Rolling</td></tr>
+                <tr><td>DJ-211</td><td>East</td><td>Day B</td><td>Waiting on gate code</td></tr>
+                <tr><td>DJ-218</td><td>North</td><td>Day A</td><td>Delivered</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="source-inventory" hidden>
+          <div class="table-wrap">
+            <table class="demo-table">
+              <thead><tr><th>Item</th><th>Yard</th><th>On hand</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Spill kits</td><td>East</td><td>6</td><td>OK</td></tr>
+                <tr><td>Pallet wrap</td><td>Gulf</td><td>2</td><td>Reorder</td></tr>
+                <tr><td>Seal tags</td><td>North</td><td>40</td><td>OK</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <pre class="query-box" id="query-box" hidden></pre>
+        <h3 style="margin-top:1rem">Usage log</h3>
+        <ul class="usage-log" id="usage-log"></ul>
+      </section>
+
+      <p class="fine-print">Harborline Logistics is fictional. Documents, accounts, and usage events are synthetic sample data.</p>
+      <div class="book-strip">
+        <p><strong>Need this over your own documents?</strong> Book a free 20-minute call to scope the library and access rules.</p>
+        <a class="btn btn-primary" href="../contact.html#book" data-booking-open data-booking-topic="offer-02">Book a free consult</a>
+      </div>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="brand-mark" src="../assets/img/logo-mark.svg" alt="" width="40" height="40" decoding="async">
+        <div>
+          <p class="footer-name brand-word">
+            <span class="brand-name">Lucid Path</span>
+            <span class="brand-sub">Advisory</span>
+          </p>
+          <p class="footer-role">AI &amp; Data Advisory · Houston, TX</p>
+          <p class="footer-founder">Founded by Qaseem Wajd</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../services.html">Services</a>
+        <a href="../demos.html" aria-current="page">Demos</a>
+        <a href="../about.html">About</a>
+        <a href="../industries.html">Industries</a>
+        <a href="https://qwajd-data.github.io/">Qaseem Wajd · Personal site</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../contact.html#book" data-booking-open data-booking-topic="consultation">Book a consult</a>
+      </nav>
+      <div class="footer-cta">
+        <a class="btn btn-primary btn-sm" href="../contact.html#book" data-booking-open data-booking-topic="consultation">Book a free consult</a>
+      </div>
+      <ul class="social-list" aria-label="Social links">
+        <li>
+          <a class="icon-btn" href="mailto:qaseem@lucidpathadvisory.com" aria-label="Email Qaseem">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm.6 2L12 12.3 19.4 7H4.6ZM19 8.6l-6.4 4.9a1 1 0 0 1-1.2 0L5 8.6V17h14V8.6Z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="icon-btn" href="https://github.com/qwajd-data" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="icon-btn" data-config-href="LINKEDIN_URL" href="https://www.linkedin.com/in/qaseem-wajd-2083a9164" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.4c0-3.13-1.67-4.58-3.9-4.58a3.36 3.36 0 0 0-3.05 1.68V8.5H10.1c.05.95 0 11.5 0 11.5h3.39v-6.42c0-.34.02-.69.13-.93.27-.69.9-1.4 1.95-1.4 1.38 0 1.93 1.05 1.93 2.59V20h3.38l-.44-6.6Z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Lucid Path Advisory. All rights reserved.</p>
+      <p>Demos use synthetic sample data. Email <a href="mailto:qaseem@lucidpathadvisory.com">qaseem@lucidpathadvisory.com</a>.</p>
+    </div>
+  </footer>
+
+  <!-- ======================= BOOKING MODAL ======================= -->
+  <div class="booking-modal" id="booking-modal" hidden aria-hidden="true">
+    <div class="booking-backdrop" data-booking-close tabindex="-1"></div>
+    <div class="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+      <div class="booking-head">
+        <div>
+          <p class="eyebrow">Consultation</p>
+          <h2 id="booking-title">Book a 20-minute call</h2>
+          <p>Pick a weekday and time in Central Time, then share a phone number so we can confirm by call or text.</p>
+        </div>
+        <button class="booking-close" type="button" data-booking-close aria-label="Close booking calendar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="booking-body">
+        <p class="sr-only" id="booking-live" aria-live="polite"></p>
+
+        <div id="booking-form-view">
+          <form class="booking-layout" id="booking-form" novalidate>
+            <div class="booking-panel">
+              <h3>Choose a date</h3>
+              <p class="booking-tz">Times shown in CT (America/Chicago)</p>
+              <div class="booking-cal-nav">
+                <button type="button" id="booking-cal-prev" aria-label="Previous month">‹</button>
+                <p id="booking-cal-label">Month</p>
+                <button type="button" id="booking-cal-next" aria-label="Next month">›</button>
+              </div>
+              <div class="booking-cal-week" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div class="booking-cal-grid" id="booking-cal-grid" role="grid" aria-labelledby="booking-cal-label"></div>
+              <p class="booking-error" id="booking-date-error"></p>
+              <input type="hidden" id="booking-date" name="date">
+
+              <p class="booking-slots-hint" id="booking-slots-hint">Select a weekday to see 20-minute times.</p>
+              <div class="booking-slots" id="booking-slots" role="listbox" aria-label="Available 20-minute times, Central Time"></div>
+              <p class="booking-error" id="booking-time-error"></p>
+              <input type="hidden" id="booking-time" name="time">
+            </div>
+
+            <div class="booking-fields">
+              <div class="booking-honey" aria-hidden="true">
+                <label for="booking-honey">Company website</label>
+                <input type="text" id="booking-honey" name="_honey" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="booking-field">
+                <label for="booking-name">Full name</label>
+                <input id="booking-name" name="name" type="text" autocomplete="name" required>
+                <p class="booking-error" id="booking-name-error"></p>
+              </div>
+              <div class="booking-field">
+                <label for="booking-email">Work email</label>
+                <input id="booking-email" name="email" type="email" autocomplete="email" required>
+                <p class="booking-error" id="booking-email-error"></p>
+              </div>
+              <div class="booking-field">
+                <label for="booking-phone">Phone number</label>
+                <input id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(713) 555-0148" required>
+                <p class="booking-error" id="booking-phone-error"></p>
+              </div>
+              <div class="booking-field">
+                <label for="booking-company">Company / firm name <span class="optional">(optional)</span></label>
+                <input id="booking-company" name="company" type="text" autocomplete="organization">
+              </div>
+              <div class="booking-field">
+                <label for="booking-topic">Topic / service interest</label>
+                <select id="booking-topic" name="topic" required>
+                  <option value="consultation">Free 20-minute consultation</option>
+                  <option value="demo">Product demo</option>
+                  <option value="offer-01">Offer 01 · AI Report &amp; Insight Automation</option>
+                  <option value="offer-02">Offer 02 · Internal AI Assistant over Company Docs &amp; Data</option>
+                  <option value="offer-03">Offer 03 · Dashboard + Forecasting Setup</option>
+                  <option value="offer-04">Offer 04 · Website to App</option>
+                  <option value="offer-05">Offer 05 · Business Websites</option>
+                  <option value="retainer">Monthly retainer</option>
+                </select>
+                <p class="booking-error" id="booking-topic-error"></p>
+              </div>
+              <div class="booking-field">
+                <label for="booking-notes">Brief note <span class="optional">(optional)</span></label>
+                <textarea id="booking-notes" name="notes" rows="3" placeholder="What should we look at on the call?"></textarea>
+              </div>
+              <div class="booking-actions">
+                <button class="btn btn-primary" type="submit" id="booking-submit">Request this time</button>
+              </div>
+             
+            </div>
+          </form>
+        </div>
+
+        <div class="booking-confirm" id="booking-success-view" hidden>
+          <h2 tabindex="-1">Request received</h2>
+          <p>Thanks — we have your preferred slot. Save it now, and we’ll confirm by phone or email.</p>
+          <dl class="booking-summary">
+            <div><dt>When</dt><dd id="booking-success-when"></dd></div>
+            <div><dt>Phone</dt><dd id="booking-success-phone"></dd></div>
+            <div><dt>Topic</dt><dd id="booking-success-topic"></dd></div>
+          </dl>
+          <div class="booking-actions">
+            <a class="btn btn-primary" id="booking-gcal" href="#" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+            <button class="btn btn-ghost" type="button" id="booking-ics">Download .ics</button>
+            <button class="btn btn-ghost" type="button" id="booking-success-close">Close</button>
+          </div>
+        </div>
+
+        <div class="booking-fail" id="booking-error-view" hidden>
+          <h2 tabindex="-1">Couldn’t send the request online</h2>
+          <p>The booking service didn’t respond. Email the same details so the lead isn’t lost — the message is already filled in.</p>
+          <div class="booking-actions">
+            <a class="btn btn-primary" id="booking-fallback-mailto" href="mailto:qaseem@lucidpathadvisory.com">Email this booking request</a>
+            <button class="btn btn-ghost" type="button" id="booking-retry">Try sending again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

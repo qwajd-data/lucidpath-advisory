@@ -1,0 +1,278 @@
+/* Private AI Assistant demo. Fictional Harborline Logistics. Synthetic data only. */
+(function () {
+  "use strict";
+  var D = window.LPDemo;
+
+  var DOCS = [
+    { id: "handbook", title: "Employee Handbook", lib: "people", text: "Harborline staff follow a 24-hour notice rule for shift swaps. Overtime needs a dispatcher sign-off. This handbook is sample text for a fictional company." },
+    { id: "onboard", title: "Onboarding SOP", lib: "people", text: "New dispatchers shadow a lead for five shifts, then take a radio check. Badge access is requested on day one. Sample SOP only." },
+    { id: "comply", title: "Compliance Checklist", lib: "ops", text: "Before a hazmat lane opens, confirm placards, driver endorsement, and the spill kit. Escalate a missing kit to Operations the same day." },
+    { id: "escalate", title: "Escalation Policy", lib: "ops", text: "If an account is more than 14 days overdue, Operations notifies Finance and pauses new premium pickups until the account is reviewed." },
+    { id: "safety", title: "Yard Safety Brief", lib: "ops", text: "High-vis vests are required past the yellow line. Report a near miss before the end of the shift." },
+    { id: "invoice", title: "Invoice Handling Guide", lib: "finance", text: "Finance matches each invoice to a bill of lading. Disputed charges stay in review and are not sent to collections during the first 10 days." },
+    { id: "credit", title: "Credit Hold Rules", lib: "finance", text: "A credit hold starts after two missed cycles. Executives can lift a hold for a named account after Finance records the reason." },
+    { id: "privacy", title: "Data Handling Note", lib: "people", text: "Customer phone numbers stay in the dispatch system. Staff do not paste account lists into personal email." }
+  ];
+  for (var i = 9; i <= 50; i++) {
+    DOCS.push({
+      id: "doc-" + i,
+      title: "Harborline procedure " + i,
+      lib: i % 3 === 0 ? "finance" : i % 2 === 0 ? "ops" : "people",
+      text: "Sample procedure " + i + " for the fictional Harborline library. It covers a routine checklist item and points staff back to the handbook."
+    });
+  }
+
+  var ACCOUNTS = [
+    { id: "HL-104", name: "Bayou Packing", status: "current", days: 0, lane: "Gulf" },
+    { id: "HL-118", name: "Red Oak Foods", status: "overdue", days: 18, lane: "East" },
+    { id: "HL-122", name: "Northline Clinic Supply", status: "overdue", days: 21, lane: "North" },
+    { id: "HL-131", name: "Cedar Wharf", status: "watch", days: 9, lane: "Gulf" },
+    { id: "HL-140", name: "Market Street Grocers", status: "current", days: 0, lane: "East" },
+    { id: "HL-151", name: "Pine Yard Metals", status: "overdue", days: 16, lane: "North" }
+  ];
+
+  var ROLE_ACCESS = {
+    executive: { libs: ["people", "ops", "finance"], data: true, label: "Executive" },
+    operations: { libs: ["people", "ops"], data: true, label: "Operations" },
+    finance: { libs: ["people", "finance"], data: true, label: "Finance" }
+  };
+
+  var state = { role: "executive", filter: "all", log: [] };
+
+  function allowedDoc(doc, tier) {
+    if (tier !== "plus") return true;
+    return ROLE_ACCESS[state.role].libs.indexOf(doc.lib) !== -1;
+  }
+
+  function addLog(text) {
+    state.log.unshift(new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + " · " + text);
+    state.log = state.log.slice(0, 12);
+    var list = D.$("#usage-log");
+    if (!list) return;
+    list.replaceChildren();
+    state.log.forEach(function (item) {
+      var li = document.createElement("li");
+      li.textContent = item;
+      list.appendChild(li);
+    });
+  }
+
+  function addMsg(role, html) {
+    var thread = D.$("#chat-thread");
+    var row = document.createElement("div");
+    row.className = "msg " + (role === "user" ? "msg-user" : "msg-bot");
+    var bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.innerHTML = html;
+    row.appendChild(bubble);
+    thread.appendChild(row);
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function citeButton(doc) {
+    return '<button type="button" class="cite" data-doc="' + doc.id + '">' + doc.title + "</button>";
+  }
+
+  function openDoc(id) {
+    var doc = DOCS.filter(function (d) { return d.id === id; })[0];
+    if (!doc) return;
+    var drawer = D.$("#doc-drawer");
+    drawer.hidden = false;
+    D.$("#doc-title").textContent = doc.title;
+    D.$("#doc-body").textContent = doc.text;
+  }
+
+  function searchDocs(query, tier) {
+    var q = query.toLowerCase();
+    return DOCS.filter(function (doc) {
+      if (!allowedDoc(doc, tier)) return false;
+      return (doc.title + " " + doc.text).toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function renderTable() {
+    var body = D.$("#crm-body");
+    if (!body) return;
+    body.replaceChildren();
+    ACCOUNTS.filter(function (row) {
+      return state.filter === "all" || row.status === state.filter;
+    }).forEach(function (row) {
+      var tr = document.createElement("tr");
+      var tag = row.status === "overdue" ? "tag-overdue" : row.status === "watch" ? "tag-watch" : "tag-ok";
+      tr.innerHTML = "<td>" + row.id + "</td><td>" + row.name + "</td><td>" + row.lane + "</td><td><span class=\"tag-pill " + tag + "\">" + row.status + (row.days ? " · " + row.days + " days" : "") + "</span></td>";
+      body.appendChild(tr);
+    });
+  }
+
+  function answer(raw, tier) {
+    var q = raw.toLowerCase();
+    var wantsOverdue = /overdue|past due|collections|hold/.test(q);
+    var wantsPolicy = /escalat|policy|handbook|sop|checklist|onboard/.test(q);
+
+    if (tier === "plus" && wantsOverdue && ROLE_ACCESS[state.role].libs.indexOf("finance") === -1 && state.role === "operations") {
+      addMsg("bot", "Operations can see the dispatch side of an account, but invoice aging sits with Finance. Switch to Finance or Executive to open that source. Sample restriction for this fictional company.");
+      addLog("Restricted overdue lookup for Operations");
+      return;
+    }
+    if (tier === "plus" && /credit hold|lift a hold/.test(q) && state.role !== "executive" && state.role !== "finance") {
+      addMsg("bot", "Credit-hold rules are limited to Finance and Executive in this sample. Operations does not receive that document.");
+      addLog("Restricted credit-hold lookup");
+      return;
+    }
+
+    if ((tier === "standard" || tier === "plus") && wantsOverdue) {
+      var overdue = ACCOUNTS.filter(function (a) { return a.status === "overdue"; });
+      var policy = DOCS.filter(function (d) { return d.id === "escalate"; })[0];
+      D.$("#query-box").hidden = false;
+      D.$("#query-box").textContent = "SELECT account_id, name, days_overdue\nFROM sample_invoices\nWHERE status = 'overdue'\nORDER BY days_overdue DESC;";
+      state.filter = "overdue";
+      D.$all("[data-filter]").forEach(function (btn) {
+        btn.classList.toggle("is-on", btn.getAttribute("data-filter") === "overdue");
+      });
+      renderTable();
+      addMsg("bot", overdue.length + " sample accounts are overdue: " + overdue.map(function (a) { return a.name; }).join(", ") + ". The escalation policy says to notify Finance after 14 days and pause premium pickups. Source: " + citeButton(policy) + ".");
+      addLog("Hybrid question · overdue accounts + escalation policy");
+      return;
+    }
+
+    var hits = searchDocs(raw, tier);
+    if (!hits.length) {
+      var fallback = DOCS.filter(function (d) { return allowedDoc(d, tier); })[0];
+      addMsg("bot", "I could not match that in the sample library you can open. Try a handbook, SOP, or checklist question. Closest open document: " + citeButton(fallback) + ".");
+      addLog("No match for “" + raw + "”");
+      return;
+    }
+    var top = hits[0];
+    addMsg("bot", top.text + " Source: " + citeButton(top) + (hits[1] ? " · also " + citeButton(hits[1]) : "") + ".");
+    addLog("Answered from " + top.title);
+  }
+
+  function ask(text, tier) {
+    var q = String(text || "").trim();
+    if (!q) return;
+    addMsg("user", q.replace(/</g, "&lt;"));
+    D.$("#ask-input").value = "";
+    window.setTimeout(function () { answer(q, tier); }, 280);
+  }
+
+  function renderLibrary(tier) {
+    var list = D.$("#doc-results");
+    if (!list) return;
+    var q = (D.$("#doc-search").value || "").trim().toLowerCase();
+    list.replaceChildren();
+    DOCS.filter(function (doc) {
+      if (!allowedDoc(doc, tier)) return false;
+      if (!q) return ["handbook", "onboard", "comply", "escalate"].indexOf(doc.id) !== -1;
+      return (doc.title + " " + doc.text).toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 8).forEach(function (doc) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cite";
+      btn.setAttribute("data-doc", doc.id);
+      btn.textContent = doc.title;
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+    D.$("#lib-count").textContent = DOCS.filter(function (d) { return allowedDoc(d, tier); }).length + " sample documents in view";
+  }
+
+  function onTier(tier) {
+    renderLibrary(tier);
+    renderTable();
+    if (tier !== "plus") state.role = "executive";
+    var roleNote = D.$("#role-note");
+    if (roleNote) {
+      roleNote.textContent = "Signed in as " + ROLE_ACCESS[state.role].label + ". Libraries: " + ROLE_ACCESS[state.role].libs.join(", ") + ".";
+    }
+    var sourceAccess = {
+      executive: ["invoices", "dispatch", "inventory"],
+      operations: ["dispatch", "inventory"],
+      finance: ["invoices"]
+    };
+    var allowed = tier === "plus" ? sourceAccess[state.role] : ["invoices"];
+    D.$all("[data-source-tab]").forEach(function (btn) {
+      var name = btn.getAttribute("data-source-tab");
+      btn.hidden = allowed.indexOf(name) === -1;
+    });
+    var first = allowed[0];
+    ["invoices", "dispatch", "inventory"].forEach(function (key) {
+      var panel = D.$("#source-" + key);
+      if (panel) panel.hidden = key !== first;
+    });
+    D.$all("[data-source-tab]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-source-tab") === first ? "true" : "false");
+    });
+  }
+
+  function init() {
+    var tiers = D.initTiers({
+      unlock: {
+        starter: "<strong>Starter:</strong> private chat over a 50-document sample library, with citations and keyword search.",
+        standard: "<strong>Standard:</strong> adds a filterable accounts table, hybrid questions, the generated query, and a usage log.",
+        plus: "<strong>Plus:</strong> role-scoped libraries, restricted answers, invoices plus dispatch and inventory, and a one-click executive summary."
+      },
+      onChange: onTier
+    });
+
+    addMsg("bot", "Ask about the Harborline sample handbook, onboarding SOP, or compliance checklist. Every answer cites a document. This company is fictional.");
+    D.$("#ask-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      ask(D.$("#ask-input").value, tiers.get());
+    });
+    D.$all("[data-prompt]").forEach(function (btn) {
+      btn.addEventListener("click", function () { ask(btn.getAttribute("data-prompt"), tiers.get()); });
+    });
+    D.$("#doc-search").addEventListener("input", function () { renderLibrary(tiers.get()); });
+    document.addEventListener("click", function (event) {
+      var cite = event.target.closest("[data-doc]");
+      if (cite) openDoc(cite.getAttribute("data-doc"));
+    });
+    D.$all("[data-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.filter = btn.getAttribute("data-filter");
+        D.$all("[data-filter]").forEach(function (b) { b.classList.toggle("is-on", b === btn); });
+        renderTable();
+      });
+    });
+    D.$all("[data-role]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.role = btn.getAttribute("data-role");
+        D.$all("[data-role]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        onTier(tiers.get());
+        addLog("Role switched to " + ROLE_ACCESS[state.role].label);
+      });
+    });
+    D.$all("[data-source-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var name = btn.getAttribute("data-source-tab");
+        D.$all("[data-source-tab]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        ["invoices", "dispatch", "inventory"].forEach(function (key) {
+          var panel = D.$("#source-" + key);
+          if (panel) panel.hidden = key !== name;
+        });
+        addLog("Opened " + name + " source");
+      });
+    });
+    var summaryBtn = D.$("#exec-summary");
+    if (summaryBtn) {
+      summaryBtn.addEventListener("click", function () {
+        if (tiers.get() === "plus" && state.role !== "executive") {
+          D.$("#exec-output").hidden = false;
+          D.$("#exec-output").textContent = "Executive summaries are limited to the Executive role in this sample.";
+          return;
+        }
+        D.$("#exec-output").hidden = false;
+        D.$("#exec-output").textContent = "Harborline sample summary: three accounts are overdue past 14 days, the escalation policy asks Operations to pause premium pickups, and Finance still holds disputed invoices for the first 10 days. Synthetic figures for a fictional company.";
+        addLog("Executive summary generated");
+      });
+    }
+    onTier(tiers.get());
+  }
+
+  init();
+})();
