@@ -254,7 +254,7 @@ strong { font-weight: 600; color: var(--text); }
   line-height: 1.45;
   color: var(--text-soft);
 }
-.hero-intake a { font-weight: 600; }
+.hero-intake a { font-weight: 600; white-space: nowrap; }
 
 .hero-badges { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
 .hero-badges li {
@@ -1002,7 +1002,7 @@ body.modal-open {
   .home-hero .hero-lead { margin-top: 1.15rem; font-size: 1.02rem; }
   .home-hero .hero-ctas { margin-top: 1.7rem; gap: .9rem; }
   .home-hero .hero-ctas .btn { min-height: 48px; }
-  .home-hero .hero-intake { margin-top: .7rem; font-size: .88rem; }
+  .home-hero .hero-intake { margin-top: .7rem; font-size: .86rem; }
   .home-destinations { padding: 1.45rem 0 3rem; }
   .home-dest-grid { gap: 1.3rem; }
   .home-dest { padding: 1.55rem 1.35rem 1.4rem; }
