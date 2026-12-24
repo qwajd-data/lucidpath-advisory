@@ -247,6 +247,14 @@ strong { font-weight: 600; color: var(--text); }
 @media (max-width: 420px) {
   .hero-ctas .btn { flex: 1 1 auto; }
 }
+.hero-intake {
+  margin-top: .8rem;
+  max-width: 36rem;
+  font-size: .92rem;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+.hero-intake a { font-weight: 600; }
 
 .hero-badges { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
 .hero-badges li {
@@ -563,6 +571,7 @@ html:not(.no-js) .reveal.is-visible {
   html:not(.no-js) .hero-copy > *:nth-child(2) { animation-delay: .08s; }
   html:not(.no-js) .hero-copy > *:nth-child(3) { animation-delay: .14s; }
   html:not(.no-js) .hero-copy > *:nth-child(4) { animation-delay: .2s; }
+  html:not(.no-js) .hero-copy > *:nth-child(5) { animation-delay: .26s; }
   html:not(.no-js) .hero-visual,
   html:not(.no-js) .hero-visual-card { animation: rise .9s .2s cubic-bezier(.2, .7, .3, 1) both; }
 }
@@ -993,6 +1002,7 @@ body.modal-open {
   .home-hero .hero-lead { margin-top: 1.15rem; font-size: 1.02rem; }
   .home-hero .hero-ctas { margin-top: 1.7rem; gap: .9rem; }
   .home-hero .hero-ctas .btn { min-height: 48px; }
+  .home-hero .hero-intake { margin-top: .7rem; font-size: .88rem; }
   .home-destinations { padding: 1.45rem 0 3rem; }
   .home-dest-grid { gap: 1.3rem; }
   .home-dest { padding: 1.55rem 1.35rem 1.4rem; }
