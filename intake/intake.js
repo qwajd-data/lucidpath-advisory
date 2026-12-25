@@ -14,7 +14,15 @@
     chat: "M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 5v2h10V9H7Zm0 4v2h7v-2H7Z",
     bars: "M4 20V10h4v10H4Zm6 0V4h4v16h-4Zm6 0v-7h4v7h-4ZM2 21h20v1H2v-1Z",
     phone: "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 3v12h6V5H9Zm2 14.2h2V21h-2v-1.8Z",
-    site: "M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-5v2h2v2H7v-2h2v-2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4h12v7H6V7Z"
+    site: "M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-5v2h2v2H7v-2h2v-2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4h12v7H6V7Z",
+    shield: "M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1 14-3.5-3.5 1.4-1.4L11 13.2l4.6-4.6 1.4 1.4L11 16Z"
+  };
+
+  var SECURITY_TRACKS = {
+    founders: "Founders — AI App Security Check-Up",
+    lockdown: "Small Business — Full Security Lockdown",
+    opsec: "Personal OpSec",
+    monthly: "Monthly check-ups"
   };
 
   var SERVICES = [
@@ -288,6 +296,78 @@
           placeholder: "Optional. A URL, or a short note about the layout."
         }
       ]
+    },
+    {
+      id: "security-audit",
+      name: "Security Audit / Check-Up",
+      blurb: "AI app reviews, small-business lockdowns, personal OpSec, and monthly check-ups",
+      icon: ICONS.shield,
+      questions: [
+        {
+          id: "track",
+          label: "Which security track should we scope?",
+          type: "choice",
+          required: true,
+          options: [
+            "Founders — AI App Security Check-Up",
+            "Small Business — Full Security Lockdown",
+            "Personal OpSec",
+            "Monthly check-ups",
+            "More than one track"
+          ]
+        },
+        {
+          id: "timing",
+          label: "Is this a one-time review, or do you also want monthly re-checks as things change?",
+          type: "choice",
+          required: true,
+          options: [
+            "One-time audit or check-up",
+            "One-time review plus monthly check-ups",
+            "Monthly check-ups only",
+            "Not sure yet"
+          ]
+        },
+        {
+          id: "surface",
+          label: "What should we look at first?",
+          type: "choice-text",
+          required: true,
+          detailLabel: "Name the app, accounts, or systems",
+          detailPlaceholder: "App URL, email/admin tools, or the accounts that matter most",
+          detailError: "Name the app, accounts, or systems to review.",
+          options: [
+            "An AI-built app before launch or after an update",
+            "Small-business email, banking, payroll, and staff logins",
+            "Personal email, financial, and social accounts",
+            "A mix of the above"
+          ]
+        },
+        {
+          id: "concern",
+          label: "What is the main concern right now?",
+          type: "choice",
+          required: true,
+          options: [
+            "Exposed secrets, API keys, or open customer data",
+            "Auth, permissions, or leftover staff logins",
+            "Passwords, 2FA, backups, or SIM-swap risk",
+            "Public personal data or a recent scare",
+            "A general check before something ships"
+          ]
+        },
+        {
+          id: "access",
+          label: "Can you share read access, screenshots, or a walkthrough when we start?",
+          type: "choice",
+          required: true,
+          options: [
+            "Yes, we can share access or a walkthrough",
+            "We can share screenshots and a call",
+            "Need guidance on what to prepare"
+          ]
+        }
+      ]
     }
   ];
 
@@ -311,6 +391,7 @@
     maxStep: 1,
     serviceId: "",
     renderedServiceId: "",
+    trackHint: "",
     answers: {},
     submitting: false,
     summaryText: "",
@@ -463,7 +544,11 @@
     document.getElementById("questions-title").textContent = service.name;
     document.getElementById("questions-lead").textContent = "Five questions for " + service.name + ".";
     service.questions.forEach(function (question, index) {
-      questionFields.appendChild(renderQuestion(service, question, index, cached[question.id] || {}));
+      var saved = cached[question.id] || {};
+      if (service.id === "security-audit" && question.id === "track" && !saved.choice && state.trackHint) {
+        saved = { choice: state.trackHint, text: "" };
+      }
+      questionFields.appendChild(renderQuestion(service, question, index, saved));
     });
   }
 
@@ -596,7 +681,9 @@
       return;
     }
     note.hidden = false;
-    note.textContent = "Selected service: " + service.name + ". You can change it on the next step.";
+    note.textContent = service.id === "security-audit"
+      ? "Selected service: " + service.name + ". You can change it on the next step. Personal requests can use your name as the company."
+      : "Selected service: " + service.name + ". You can change it on the next step.";
   }
 
   function selectService(id) {
@@ -1006,6 +1093,16 @@
     }
   }
 
+  function initialTrackHint() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var requested = String(params.get("track") || "").trim().toLowerCase();
+      return SECURITY_TRACKS[requested] || "";
+    } catch (err) {
+      return "";
+    }
+  }
+
   form.addEventListener("input", function (event) {
     var group = event.target.closest(".choice-set");
     if (group) {
@@ -1079,6 +1176,7 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   var initial = initialServiceId();
+  state.trackHint = initialTrackHint();
   renderServiceCards(initial);
   if (initial) selectService(initial);
   showStep(1, false);
