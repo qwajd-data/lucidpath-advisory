@@ -7,6 +7,7 @@
   <meta name="description" content="Interactive demo: a fictional Houston clinic, Bayou Oak Family Dental, rebuilt as a phone app. Synthetic data only — booking, a patient assistant, and simulated push notifications. Not a real practice.">
   <meta name="theme-color" content="#f3f7f8">
   <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://lucidpathadvisory.com/demos/website-to-app/index.html">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,7 +31,7 @@
     <symbol id="i-info" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6a9.4 9.4 0 1 1 0 18.8 9.4 9.4 0 0 1 0-18.8Zm-1.1 8h2.2V17h-2.2v-6.4Zm1.1-3.6a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/></symbol>
   </svg>
 
-  <main class="layout" id="demo">
+  <main class="layout" id="demo" tabindex="-1">
     <div class="stage-phone">
       <div class="phone-col">
         <div class="device">
@@ -110,12 +111,12 @@
                             <span class="nowrap">(713) 555-0186</span>
                           </div>
                         </div>
-                        <div class="hours" id="hours">
+                        <dl class="hours" id="hours">
                           <div data-days="Mon Tue Wed Thu"><dt>Mon – Thu</dt><dd>7:30 AM – 5:00 PM</dd></div>
                           <div data-days="Fri"><dt>Friday</dt><dd>7:30 AM – 1:00 PM</dd></div>
                           <div data-days="Sat"><dt>Saturday</dt><dd>8:00 AM – 12:00 PM</dd></div>
                           <div data-days="Sun"><dt>Sunday</dt><dd class="shut">Closed</dd></div>
-                        </div>
+                        </dl>
                       </article>
 
                       <article class="preview" aria-label="Push notification preview">
@@ -183,10 +184,10 @@
                       </div>
                     </div>
 
-                    <form class="book-form" id="book-form" novalidate autocomplete="off">
+                    <form class="book-form" id="book-form" novalidate>
                       <div class="field" id="field-svc">
                         <label for="svc">Service</label>
-                        <select id="svc" name="service">
+                        <select id="svc" name="service" aria-describedby="err-svc">
                           <option value="">Choose a service</option>
                           <option>Cleaning &amp; exam</option>
                           <option>New patient exam</option>
@@ -201,12 +202,12 @@
                       <div class="split">
                         <div class="field" id="field-date">
                           <label for="date">Preferred date</label>
-                          <input id="date" name="date" type="date" required>
+                          <input id="date" name="date" type="date" required aria-required="true" aria-describedby="err-date">
                           <p class="err" id="err-date"></p>
                         </div>
                         <div class="field" id="field-time">
                           <label for="time">Preferred time</label>
-                          <select id="time" name="time" disabled>
+                          <select id="time" name="time" disabled aria-describedby="err-time">
                             <option value="">Pick a date first</option>
                           </select>
                           <p class="err" id="err-time"></p>
@@ -214,17 +215,17 @@
                       </div>
                       <div class="field" id="field-name">
                         <label for="pname">Patient name</label>
-                        <input id="pname" name="name" type="text" maxlength="80" autocomplete="off" placeholder="Alex Nguyen">
+                        <input id="pname" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Alex Nguyen" aria-describedby="err-name">
                         <p class="err" id="err-name"></p>
                       </div>
                       <div class="field" id="field-phone">
                         <label for="phone">Mobile</label>
-                        <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="(713) 555-0100">
+                        <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="(713) 555-0100" aria-describedby="err-phone">
                         <p class="err" id="err-phone"></p>
                       </div>
                       <div class="field" id="field-email">
                         <label for="email">Email</label>
-                        <input id="email" name="email" type="email" maxlength="120" autocomplete="off" placeholder="you@example.com">
+                        <input id="email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com" aria-describedby="err-email">
                         <p class="err" id="err-email"></p>
                       </div>
                       <div class="field" id="field-note">
@@ -317,7 +318,7 @@
     <div class="copy">
       <div class="intro">
         <div class="intro-bar">
-          <a class="brand" href="../../index.html">
+          <a class="brand" href="../../index.html" aria-label="Lucid Path Advisory, home">
             <img src="../../assets/img/logo-mark.svg" alt="" width="36" height="36">
             <span>
               <span class="brand-name">Lucid Path</span>
@@ -356,7 +357,7 @@
             <span class="trigger-t">Clinic notice</span>
           </button>
         </div>
-        <p class="push-log" id="push-log">Watch the phone. The banner drops in, then the alert stays under Alerts.</p>
+        <p class="push-log" id="push-log" aria-live="polite">Watch the phone. The banner drops in, then the alert stays under Alerts.</p>
 
         <div class="cta-row">
           <a class="btn" href="mailto:qaseem@lucidpathadvisory.com?subject=Lucid%20Path%20app%20call">

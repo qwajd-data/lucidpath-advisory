@@ -175,6 +175,7 @@
 }
 
 .step-title:focus { outline: none; }
+.step-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .step-lead {
   margin-top: .4rem;

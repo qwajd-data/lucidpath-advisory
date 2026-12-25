@@ -5,22 +5,40 @@
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector("#site-nav");
   var backdrop = document.querySelector(".nav-backdrop");
+  var mobileNav = window.matchMedia("(max-width: 900px)");
+  var lastNavFocus = null;
+
+  function navFocusable() {
+    if (!toggle || !nav) return [];
+    return [toggle].concat(Array.prototype.slice.call(nav.querySelectorAll("a[href], button:not([disabled])")));
+  }
 
   function setNav(open) {
     if (!toggle || !nav) return;
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     nav.classList.toggle("is-open", open);
-    if (backdrop) backdrop.classList.toggle("is-open", open);
+    if (backdrop) {
+      backdrop.classList.toggle("is-open", open);
+      backdrop.hidden = !open;
+    }
     document.body.classList.toggle("nav-open", open);
+    if (mobileNav.matches && !open) nav.setAttribute("inert", "");
+    else nav.removeAttribute("inert");
     if (open) {
       var header = document.querySelector(".site-header");
       var top = header ? Math.ceil(header.getBoundingClientRect().bottom) + 12 : 96;
       nav.style.paddingTop = top + "px";
+      lastNavFocus = document.activeElement;
+      var first = nav.querySelector("a[href]");
+      if (first) first.focus();
+    } else if (lastNavFocus && typeof lastNavFocus.focus === "function") {
+      lastNavFocus.focus();
     }
   }
 
   if (toggle && nav) {
+    if (mobileNav.matches) nav.setAttribute("inert", "");
     toggle.addEventListener("click", function () {
       setNav(toggle.getAttribute("aria-expanded") !== "true");
     });
@@ -29,7 +47,36 @@
       if (event.target.closest("a")) setNav(false);
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") setNav(false);
+      if (!nav.classList.contains("is-open")) return;
+      if (event.key === "Escape") {
+        setNav(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      var nodes = navFocusable();
+      if (!nodes.length) return;
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    mobileNav.addEventListener("change", function () {
+      setNav(false);
+      if (mobileNav.matches) nav.setAttribute("inert", "");
+      else nav.removeAttribute("inert");
+    });
+  }
+
+  var skip = document.querySelector(".skip-link");
+  var main = document.getElementById("main");
+  if (skip && main) {
+    skip.addEventListener("click", function () {
+      window.setTimeout(function () { main.focus(); }, 0);
     });
   }
 
@@ -77,13 +124,16 @@
     var panel = document.createElement("section");
     panel.className = "qa-panel";
     panel.id = "qa-panel";
-    panel.setAttribute("aria-label", "Clearwater office assistant");
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-labelledby", "qa-title");
+    panel.hidden = true;
     panel.innerHTML =
       "<div class='qa-head'>" +
-        "<div><h2>Ask the office</h2><p>Hours, services, areas, and scheduling.</p></div>" +
+        "<div><h2 id='qa-title'>Ask the office</h2><p>Hours, services, areas, and scheduling.</p></div>" +
         "<button type='button' class='qa-close' aria-label='Close assistant'>×</button>" +
       "</div>" +
-      "<div class='qa-log' id='qa-log' aria-live='polite'></div>" +
+      "<div class='qa-log' id='qa-log' role='log' aria-live='polite' aria-relevant='additions'></div>" +
       "<div class='qa-suggest'>" +
         "<button type='button' data-q='What are your hours?'>Hours</button>" +
         "<button type='button' data-q='What services do you offer?'>Services</button>" +
@@ -102,6 +152,7 @@
     var log = panel.querySelector("#qa-log");
     var form = panel.querySelector("#qa-form");
     var input = panel.querySelector("#qa-input");
+    var lastFocus = null;
 
     function add(text, who) {
       var msg = document.createElement("p");
@@ -111,14 +162,26 @@
       log.scrollTop = log.scrollHeight;
     }
 
+    function focusable() {
+      return Array.prototype.slice.call(
+        panel.querySelectorAll("button, input, [href], textarea, select")
+      ).filter(function (el) { return !el.disabled; });
+    }
+
     function setOpen(open) {
       panel.classList.toggle("is-open", open);
+      panel.hidden = !open;
       launch.setAttribute("aria-expanded", open ? "true" : "false");
       if (open) {
+        lastFocus = document.activeElement;
         if (!log.childElementCount) {
           add("Hi — I can answer from the office notes: hours, services, service areas, documents, and booking.", "bot");
         }
         input.focus();
+      } else if (lastFocus && typeof lastFocus.focus === "function") {
+        lastFocus.focus();
+      } else {
+        launch.focus();
       }
     }
 
@@ -143,7 +206,24 @@
       input.value = "";
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && panel.classList.contains("is-open")) setOpen(false);
+      if (!panel.classList.contains("is-open")) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      var nodes = focusable();
+      if (!nodes.length) return;
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     });
   }
 
