@@ -93,7 +93,7 @@
   </header>
 
   
-  <main id="main" class="demo-page">
+  <main id="main" class="demo-page" tabindex="-1">
     <div class="container">
       <a class="demo-back" href="../demos.html">← All demos</a>
       <div class="section-head">
@@ -125,15 +125,15 @@
             <button type="button" class="chip" data-min-tier="standard" data-prompt="Which accounts are overdue and what does the escalation policy say?">Overdue + policy</button>
           </div>
           <div class="chat-shell" style="margin-top:.8rem">
-            <div class="chat-thread" id="chat-thread" aria-live="polite"></div>
+            <div class="chat-thread" id="chat-thread" role="log" aria-live="polite" aria-relevant="additions" aria-label="Assistant conversation"></div>
             <form class="composer-row" id="ask-form">
               <label class="sr-only" for="ask-input">Question</label>
               <input class="demo-input" id="ask-input" maxlength="240" placeholder="Ask about a policy or account">
               <button class="btn btn-primary btn-sm" type="submit">Ask</button>
             </form>
           </div>
-          <div class="doc-drawer" id="doc-drawer" hidden>
-            <h3 id="doc-title"></h3>
+          <div class="doc-drawer" id="doc-drawer" hidden role="region" aria-labelledby="doc-title">
+            <h3 id="doc-title" tabindex="-1"></h3>
             <p id="doc-body"></p>
           </div>
         </section>
@@ -144,18 +144,18 @@
             <label for="doc-search">Keyword search</label>
             <input id="doc-search" class="demo-input" placeholder="Search handbook, SOP, checklist…">
           </div>
-          <ul class="usage-log" id="doc-results"></ul>
+          <ul class="usage-log" id="doc-results" aria-live="polite"></ul>
 
           <div data-min-tier="plus" style="margin-top:1rem">
-            <p class="demo-label">Role</p>
-            <div class="seg-row">
+            <p class="demo-label" id="role-label">Role</p>
+            <div class="seg-row" role="group" aria-labelledby="role-label">
               <button type="button" class="seg" data-role="executive" aria-pressed="true">Executive</button>
               <button type="button" class="seg" data-role="operations" aria-pressed="false">Operations</button>
               <button type="button" class="seg" data-role="finance" aria-pressed="false">Finance</button>
             </div>
             <p class="panel-lead" id="role-note"></p>
             <button class="btn btn-ghost btn-sm" type="button" id="exec-summary">Generate executive summary</button>
-            <p class="excerpt" id="exec-output" hidden></p>
+            <p class="excerpt" id="exec-output" hidden aria-live="polite"></p>
           </div>
         </section>
       </div>
@@ -169,15 +169,16 @@
           <button type="button" class="seg" data-source-tab="inventory" aria-pressed="false">Inventory</button>
         </div>
         <div id="source-invoices">
-        <div class="chip-row">
-          <button type="button" class="chip is-on" data-filter="all">All</button>
-          <button type="button" class="chip" data-filter="overdue">Overdue</button>
-          <button type="button" class="chip" data-filter="watch">Watch</button>
-          <button type="button" class="chip" data-filter="current">Current</button>
+        <div class="chip-row" role="group" aria-label="Filter sample accounts">
+          <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="overdue" aria-pressed="false">Overdue</button>
+          <button type="button" class="chip" data-filter="watch" aria-pressed="false">Watch</button>
+          <button type="button" class="chip" data-filter="current" aria-pressed="false">Current</button>
         </div>
         <div class="table-wrap">
           <table class="demo-table">
-            <thead><tr><th>Account</th><th>Name</th><th>Lane</th><th>Status</th></tr></thead>
+            <caption class="sr-only">Sample Harborline accounts</caption>
+            <thead><tr><th scope="col">Account</th><th scope="col">Name</th><th scope="col">Lane</th><th scope="col">Status</th></tr></thead>
             <tbody id="crm-body"></tbody>
           </table>
         </div>
@@ -185,7 +186,8 @@
         <div id="source-dispatch" hidden>
           <div class="table-wrap">
             <table class="demo-table">
-              <thead><tr><th>Job</th><th>Lane</th><th>Crew</th><th>Status</th></tr></thead>
+              <caption class="sr-only">Sample dispatch jobs</caption>
+              <thead><tr><th scope="col">Job</th><th scope="col">Lane</th><th scope="col">Crew</th><th scope="col">Status</th></tr></thead>
               <tbody>
                 <tr><td>DJ-204</td><td>Gulf</td><td>Night A</td><td>Rolling</td></tr>
                 <tr><td>DJ-211</td><td>East</td><td>Day B</td><td>Waiting on gate code</td></tr>
@@ -197,7 +199,8 @@
         <div id="source-inventory" hidden>
           <div class="table-wrap">
             <table class="demo-table">
-              <thead><tr><th>Item</th><th>Yard</th><th>On hand</th><th>Status</th></tr></thead>
+              <caption class="sr-only">Sample inventory</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col">Yard</th><th scope="col">On hand</th><th scope="col">Status</th></tr></thead>
               <tbody>
                 <tr><td>Spill kits</td><td>East</td><td>6</td><td>OK</td></tr>
                 <tr><td>Pallet wrap</td><td>Gulf</td><td>2</td><td>Reorder</td></tr>
@@ -208,7 +211,7 @@
         </div>
         <pre class="query-box" id="query-box" hidden></pre>
         <h3 style="margin-top:1rem">Usage log</h3>
-        <ul class="usage-log" id="usage-log"></ul>
+        <ul class="usage-log" id="usage-log" aria-live="polite"></ul>
       </section>
 
       <p class="fine-print">Harborline Logistics is fictional. Documents, accounts, and usage events are synthetic sample data.</p>
@@ -239,6 +242,8 @@
         <a href="../industries.html">Industries</a>
         <a href="https://qwajd-data.github.io/">Qaseem Wajd · Personal site</a>
         <a href="../contact.html">Contact</a>
+        <a href="../intake/">Project intake</a>
+        <a href="../accessibility.html">Accessibility</a>
         <a href="../contact.html#book" data-booking-open data-booking-topic="consultation">Book a consult</a>
       </nav>
       <div class="footer-cta">
@@ -299,13 +304,13 @@
               <div class="booking-cal-week" aria-hidden="true">
                 <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
               </div>
-              <div class="booking-cal-grid" id="booking-cal-grid" role="grid" aria-labelledby="booking-cal-label"></div>
-              <p class="booking-error" id="booking-date-error"></p>
+              <div class="booking-cal-grid" id="booking-cal-grid" role="group" aria-labelledby="booking-cal-label"></div>
+              <p class="booking-error" id="booking-date-error" role="status"></p>
               <input type="hidden" id="booking-date" name="date">
 
               <p class="booking-slots-hint" id="booking-slots-hint">Select a weekday to see 20-minute times.</p>
-              <div class="booking-slots" id="booking-slots" role="listbox" aria-label="Available 20-minute times, Central Time"></div>
-              <p class="booking-error" id="booking-time-error"></p>
+              <div class="booking-slots" id="booking-slots" role="group" aria-label="Available 20-minute times, Central Time"></div>
+              <p class="booking-error" id="booking-time-error" role="status"></p>
               <input type="hidden" id="booking-time" name="time">
             </div>
 
@@ -315,27 +320,27 @@
                 <input type="text" id="booking-honey" name="_honey" tabindex="-1" autocomplete="off">
               </div>
               <div class="booking-field">
-                <label for="booking-name">Full name</label>
-                <input id="booking-name" name="name" type="text" autocomplete="name" required>
-                <p class="booking-error" id="booking-name-error"></p>
+                <label for="booking-name">Full name <span class="req">Required</span></label>
+                <input id="booking-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="booking-name-error">
+                <p class="booking-error" id="booking-name-error" role="status"></p>
               </div>
               <div class="booking-field">
-                <label for="booking-email">Work email</label>
-                <input id="booking-email" name="email" type="email" autocomplete="email" required>
-                <p class="booking-error" id="booking-email-error"></p>
+                <label for="booking-email">Work email <span class="req">Required</span></label>
+                <input id="booking-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="booking-email-error">
+                <p class="booking-error" id="booking-email-error" role="status"></p>
               </div>
               <div class="booking-field">
-                <label for="booking-phone">Phone number</label>
-                <input id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(713) 555-0148" required>
-                <p class="booking-error" id="booking-phone-error"></p>
+                <label for="booking-phone">Phone number <span class="req">Required</span></label>
+                <input id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(713) 555-0148" required aria-required="true" aria-describedby="booking-phone-error">
+                <p class="booking-error" id="booking-phone-error" role="status"></p>
               </div>
               <div class="booking-field">
                 <label for="booking-company">Company / firm name <span class="optional">(optional)</span></label>
                 <input id="booking-company" name="company" type="text" autocomplete="organization">
               </div>
               <div class="booking-field">
-                <label for="booking-topic">Topic / service interest</label>
-                <select id="booking-topic" name="topic" required>
+                <label for="booking-topic">Topic / service interest <span class="req">Required</span></label>
+                <select id="booking-topic" name="topic" required aria-required="true" aria-describedby="booking-topic-error">
                   <option value="consultation">Free 20-minute consultation</option>
                   <option value="demo">Product demo</option>
                   <option value="offer-01">Offer 01 · AI Report &amp; Insight Automation</option>
@@ -345,7 +350,7 @@
                   <option value="offer-05">Offer 05 · Business Websites</option>
                   <option value="retainer">Monthly retainer</option>
                 </select>
-                <p class="booking-error" id="booking-topic-error"></p>
+                <p class="booking-error" id="booking-topic-error" role="status"></p>
               </div>
               <div class="booking-field">
                 <label for="booking-notes">Brief note <span class="optional">(optional)</span></label>
@@ -360,7 +365,7 @@
         </div>
 
         <div class="booking-confirm" id="booking-success-view" hidden>
-          <h2 tabindex="-1">Request received</h2>
+          <h2 id="booking-success-title" tabindex="-1">Request received</h2>
           <p>Thanks — we have your preferred slot. Save it now, and we’ll confirm by phone or email.</p>
           <dl class="booking-summary">
             <div><dt>When</dt><dd id="booking-success-when"></dd></div>
@@ -375,7 +380,7 @@
         </div>
 
         <div class="booking-fail" id="booking-error-view" hidden>
-          <h2 tabindex="-1">Couldn’t send the request online</h2>
+          <h2 id="booking-error-title" tabindex="-1">Couldn’t send the request online</h2>
           <p>The booking service didn’t respond. Email the same details so the lead isn’t lost — the message is already filled in.</p>
           <div class="booking-actions">
             <a class="btn btn-primary" id="booking-fallback-mailto" href="mailto:qaseem@lucidpathadvisory.com">Email this booking request</a>

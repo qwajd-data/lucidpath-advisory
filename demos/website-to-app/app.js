@@ -372,7 +372,10 @@
     err.textContent = msg || "";
     field.classList.toggle("invalid", Boolean(msg));
     var input = field.querySelector("input, select, textarea");
-    if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (input) {
+      input.setAttribute("aria-invalid", msg ? "true" : "false");
+      if (err && err.id) input.setAttribute("aria-describedby", err.id);
+    }
   }
 
   function clearErrors() {
@@ -811,9 +814,24 @@
       if (event.target.id === "dialog") closeDialog();
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !document.getElementById("dialog").hidden) {
+      var dialog = document.getElementById("dialog");
+      if (dialog.hidden) return;
+      if (event.key === "Escape") {
         event.preventDefault();
         closeDialog();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      var nodes = Array.prototype.slice.call(dialog.querySelectorAll("button, [href], input, select, textarea"));
+      if (!nodes.length) return;
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     });
     document.addEventListener("click", function (event) {

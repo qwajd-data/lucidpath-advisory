@@ -647,7 +647,7 @@
         btn.removeAttribute("aria-current");
         if (i < state.step) status = "completed";
       }
-      btn.setAttribute("aria-label", "Step " + i + " of 4, " + STEP_LABELS[i - 1] + ", " + status);
+      btn.setAttribute("aria-label", i + " " + STEP_LABELS[i - 1] + ", step " + i + " of 4, " + status);
     }
   }
 

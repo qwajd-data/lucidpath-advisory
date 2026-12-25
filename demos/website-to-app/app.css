@@ -66,7 +66,10 @@ ul { padding: 0; list-style: none; }
   padding: 8px 12px; border-radius: 8px; background: var(--accent-ink); color: #fff;
   font-weight: 600; text-decoration: none;
 }
-.skip:focus { top: 12px; }
+.skip:focus,
+.skip:focus-visible { top: 12px; }
+main:focus { outline: none; }
+main:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -214,8 +217,12 @@ h1 {
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 22px 0 26px; font-size: 14px; font-weight: 650;
   color: #14211c; pointer-events: none;
+  background: rgba(244, 239, 230, 0.94);
 }
-.tone-light .statusbar { color: #fff; }
+.tone-light .statusbar {
+  color: #fff;
+  background: rgba(16, 40, 31, 0.72);
+}
 .status-icons { display: flex; align-items: center; gap: 5px; }
 .status-icons svg { width: 16px; height: 12px; fill: currentColor; }
 .home-ind {

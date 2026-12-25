@@ -223,7 +223,10 @@
   function setFieldError(id, message) {
     var field = document.getElementById(id);
     var err = document.getElementById(id + "-error");
-    if (field) field.setAttribute("aria-invalid", message ? "true" : "false");
+    if (field) {
+      field.setAttribute("aria-invalid", message ? "true" : "false");
+      if (err && err.id) field.setAttribute("aria-describedby", err.id);
+    }
     if (err) err.textContent = message || "";
   }
 
@@ -331,6 +334,7 @@
       btn.className = "booking-slot";
       btn.setAttribute("data-time", label);
       btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", label + " Central Time");
       btn.textContent = label;
       slotsEl.appendChild(btn);
     });
@@ -360,6 +364,7 @@
       var on = btn.getAttribute("data-time") === label;
       btn.classList.toggle("is-selected", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", label + " Central Time");
     });
     setFieldError("booking-time", "");
     announce("Selected " + label + " " + TZ_LABEL);

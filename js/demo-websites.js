@@ -31,6 +31,7 @@
       repair: "Repair", install: "Install", areas: "Areas", book: "Book"
     };
     var html = "<strong>Westheimer Climate</strong>";
+    D.$("#site-nav-mini").setAttribute("aria-label", "Sample site");
     pages.forEach(function (page) {
       html += '<button type="button" data-site-page="' + page + '"' + (page === state.page ? ' aria-current="page"' : "") + ">" + labels[page] + "</button>";
     });
@@ -38,7 +39,7 @@
   }
 
   function pageHtml(tier) {
-    var quote = '<form id="quote-form" class="field-grid"><div class="demo-field"><label for="q-name">Name</label><input id="q-name" required></div><div class="demo-field"><label for="q-need">What do you need?</label><select id="q-need"><option>AC repair</option><option>Heating check</option><option>New system consult</option></select></div><button class="btn btn-primary btn-sm" type="submit">Send sample quote request</button><p id="quote-done" hidden>Sample request saved in this browser. The company is fictional.</p></form>';
+    var quote = '<form id="quote-form" class="field-grid"><div class="demo-field"><label for="q-name">Name <span class="req">Required</span></label><input id="q-name" name="name" autocomplete="name" required aria-required="true"></div><div class="demo-field"><label for="q-need">What do you need?</label><select id="q-need"><option>AC repair</option><option>Heating check</option><option>New system consult</option></select></div><button class="btn btn-primary btn-sm" type="submit">Send sample quote request</button><p id="quote-done" hidden role="status">Sample request saved in this browser. The company is fictional.</p></form>';
     if (state.page === "home") {
       return "<h2>Same-week heating and cooling in Houston</h2><p>Westheimer Climate Co. is a fictional shop used for this sample site.</p><div class=\"site-cards\"><button type=\"button\" data-site-page=\"services\">See services</button><button type=\"button\" data-site-page=\"contact\">Request a quote</button></div>";
     }
@@ -51,7 +52,7 @@
     if (state.page === "about") return "<h2>About the shop</h2><p>A fictional neighborhood HVAC team used only in this demo. No real license or address is claimed.</p>";
     if (state.page === "areas") return "<h2>Service areas</h2><p>Sample coverage: Montrose, Heights, and West University. These neighborhoods are named only as demo geography.</p>";
     if (state.page === "book") {
-      return "<h2>Book a visit</h2><p>Intake stays in this browser.</p><form id=\"book-form\" class=\"field-grid\"><div class=\"demo-field\"><label for=\"b-day\">Day</label><select id=\"b-day\"><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div class=\"demo-field\"><label for=\"b-window\">Window</label><select id=\"b-window\"><option>Morning</option><option>Afternoon</option></select></div><button class=\"btn btn-primary btn-sm\" type=\"submit\">Save sample booking</button><p id=\"book-done\" hidden>Sample booking saved. Calendar sync is a preview on Pro.</p></form>";
+      return "<h2>Book a visit</h2><p>Intake stays in this browser.</p><form id=\"book-form\" class=\"field-grid\"><div class=\"demo-field\"><label for=\"b-day\">Day</label><select id=\"b-day\"><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div class=\"demo-field\"><label for=\"b-window\">Window</label><select id=\"b-window\"><option>Morning</option><option>Afternoon</option></select></div><button class=\"btn btn-primary btn-sm\" type=\"submit\">Save sample booking</button><p id=\"book-done\" hidden role=\"status\">Sample booking saved. Calendar sync is a preview on Pro.</p></form>";
     }
     return "<h2>Contact and quote</h2><p>Tell the sample shop what failed.</p>" + quote;
   }
@@ -60,7 +61,7 @@
     nav(tier);
     var html = pageHtml(tier);
     if (tier === "pro") {
-      html += '<div class="qa-widget"><strong>Ask the site</strong><p id="site-qa">Ask about hours or a repair visit.</p><input id="site-qa-input" placeholder="Ask a question" aria-label="Ask the sample site"></div>';
+      html += '<div class="qa-widget"><strong>Ask the site</strong><p id="site-qa" aria-live="polite">Ask about hours or a repair visit.</p><label class="sr-only" for="site-qa-input">Ask the sample site</label><input id="site-qa-input" placeholder="Ask a question"></div>';
     }
     D.$("#site-page").innerHTML = html;
     D.$("#browser-url").textContent = "westheimer-climate.example/" + (state.page === "home" ? "" : state.page);

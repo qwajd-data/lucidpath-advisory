@@ -93,7 +93,7 @@
   </header>
 
   
-  <main id="main" class="demo-page">
+  <main id="main" class="demo-page" tabindex="-1">
     <div class="container">
       <a class="demo-back" href="../demos.html">← All demos</a>
       <div class="section-head">
@@ -136,18 +136,18 @@
             </div>
           </div>
           <div class="tab-row" role="tablist" aria-label="Dashboard pages">
-            <button type="button" class="tab-btn" data-dash-tab="overview" aria-selected="true">Overview</button>
-            <button type="button" class="tab-btn" data-dash-tab="pipeline" aria-selected="false">Revenue &amp; Pipeline</button>
-            <button type="button" class="tab-btn" data-dash-tab="ops" aria-selected="false">Operations</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-overview" data-dash-tab="overview" aria-selected="true" aria-controls="dash-panel">Overview</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-pipeline" data-dash-tab="pipeline" aria-selected="false" aria-controls="dash-panel" tabindex="-1">Revenue &amp; Pipeline</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-ops" data-dash-tab="ops" aria-selected="false" aria-controls="dash-panel" tabindex="-1">Operations</button>
           </div>
-          <div class="kpi-grid" style="margin-top:1rem">
+          <div class="kpi-grid" id="dash-panel" role="tabpanel" aria-labelledby="tab-overview" style="margin-top:1rem">
             <article class="kpi"><p class="kpi-k">Jobs closed</p><p class="kpi-v" id="kpi-jobs">—</p><p class="kpi-s">Sample week</p></article>
             <article class="kpi"><p class="kpi-k">Revenue index</p><p class="kpi-v" id="kpi-rev">—</p><p class="kpi-s">Synthetic index</p></article>
             <article class="kpi"><p class="kpi-k">Utilization</p><p class="kpi-v" id="kpi-util">—</p><p class="kpi-s">Crew hours</p></article>
             <article class="kpi"><p class="kpi-k">Open pipeline</p><p class="kpi-v" id="kpi-pipe">—</p><p class="kpi-s">Sample jobs</p></article>
           </div>
           <div class="chart-wrap"><svg id="kpi-chart" viewBox="0 0 640 220"></svg></div>
-          <p class="panel-lead" id="refresh-status">Sources: sample warehouse + dispatch export. Last refresh 6:00 AM CT. Next run tomorrow 6:00 AM CT.</p>
+          <p class="panel-lead" id="refresh-status" aria-live="polite">Sources: sample warehouse + dispatch export. Last refresh 6:00 AM CT. Next run tomorrow 6:00 AM CT.</p>
           <button class="btn btn-ghost btn-sm" type="button" id="refresh-btn">Refresh now</button>
         </section>
       </div>
@@ -166,7 +166,8 @@
           <p class="panel-lead">Holdout error (MAPE): <strong id="backtest-mape">—</strong></p>
           <div class="table-wrap">
             <table class="demo-table">
-              <thead><tr><th>Slice</th><th>Actual</th><th>Predicted</th></tr></thead>
+              <caption class="sr-only">Holdout actual versus predicted values</caption>
+              <thead><tr><th scope="col">Slice</th><th scope="col">Actual</th><th scope="col">Predicted</th></tr></thead>
               <tbody id="backtest-body"></tbody>
             </table>
           </div>
@@ -192,7 +193,7 @@
           <label for="pipe-threshold">Pipeline alert below <strong id="pipe-threshold-val">20</strong> jobs</label>
           <input id="pipe-threshold" type="range" min="10" max="28" value="20">
         </div>
-        <ul class="alert-list" id="alert-list"></ul>
+        <ul class="alert-list" id="alert-list" aria-live="polite"></ul>
       </section>
 
       <p class="fine-print">Lone Star Field Services is fictional. KPI, forecast, and alert values are synthetic sample data.</p>
@@ -223,6 +224,8 @@
         <a href="../industries.html">Industries</a>
         <a href="https://qwajd-data.github.io/">Qaseem Wajd · Personal site</a>
         <a href="../contact.html">Contact</a>
+        <a href="../intake/">Project intake</a>
+        <a href="../accessibility.html">Accessibility</a>
         <a href="../contact.html#book" data-booking-open data-booking-topic="consultation">Book a consult</a>
       </nav>
       <div class="footer-cta">
@@ -283,13 +286,13 @@
               <div class="booking-cal-week" aria-hidden="true">
                 <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
               </div>
-              <div class="booking-cal-grid" id="booking-cal-grid" role="grid" aria-labelledby="booking-cal-label"></div>
-              <p class="booking-error" id="booking-date-error"></p>
+              <div class="booking-cal-grid" id="booking-cal-grid" role="group" aria-labelledby="booking-cal-label"></div>
+              <p class="booking-error" id="booking-date-error" role="status"></p>
               <input type="hidden" id="booking-date" name="date">
 
               <p class="booking-slots-hint" id="booking-slots-hint">Select a weekday to see 20-minute times.</p>
-              <div class="booking-slots" id="booking-slots" role="listbox" aria-label="Available 20-minute times, Central Time"></div>
-              <p class="booking-error" id="booking-time-error"></p>
+              <div class="booking-slots" id="booking-slots" role="group" aria-label="Available 20-minute times, Central Time"></div>
+              <p class="booking-error" id="booking-time-error" role="status"></p>
               <input type="hidden" id="booking-time" name="time">
             </div>
 
@@ -299,27 +302,27 @@
                 <input type="text" id="booking-honey" name="_honey" tabindex="-1" autocomplete="off">
               </div>
               <div class="booking-field">
-                <label for="booking-name">Full name</label>
-                <input id="booking-name" name="name" type="text" autocomplete="name" required>
-                <p class="booking-error" id="booking-name-error"></p>
+                <label for="booking-name">Full name <span class="req">Required</span></label>
+                <input id="booking-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="booking-name-error">
+                <p class="booking-error" id="booking-name-error" role="status"></p>
               </div>
               <div class="booking-field">
-                <label for="booking-email">Work email</label>
-                <input id="booking-email" name="email" type="email" autocomplete="email" required>
-                <p class="booking-error" id="booking-email-error"></p>
+                <label for="booking-email">Work email <span class="req">Required</span></label>
+                <input id="booking-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="booking-email-error">
+                <p class="booking-error" id="booking-email-error" role="status"></p>
               </div>
               <div class="booking-field">
-                <label for="booking-phone">Phone number</label>
-                <input id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(713) 555-0148" required>
-                <p class="booking-error" id="booking-phone-error"></p>
+                <label for="booking-phone">Phone number <span class="req">Required</span></label>
+                <input id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(713) 555-0148" required aria-required="true" aria-describedby="booking-phone-error">
+                <p class="booking-error" id="booking-phone-error" role="status"></p>
               </div>
               <div class="booking-field">
                 <label for="booking-company">Company / firm name <span class="optional">(optional)</span></label>
                 <input id="booking-company" name="company" type="text" autocomplete="organization">
               </div>
               <div class="booking-field">
-                <label for="booking-topic">Topic / service interest</label>
-                <select id="booking-topic" name="topic" required>
+                <label for="booking-topic">Topic / service interest <span class="req">Required</span></label>
+                <select id="booking-topic" name="topic" required aria-required="true" aria-describedby="booking-topic-error">
                   <option value="consultation">Free 20-minute consultation</option>
                   <option value="demo">Product demo</option>
                   <option value="offer-01">Offer 01 · AI Report &amp; Insight Automation</option>
@@ -329,7 +332,7 @@
                   <option value="offer-05">Offer 05 · Business Websites</option>
                   <option value="retainer">Monthly retainer</option>
                 </select>
-                <p class="booking-error" id="booking-topic-error"></p>
+                <p class="booking-error" id="booking-topic-error" role="status"></p>
               </div>
               <div class="booking-field">
                 <label for="booking-notes">Brief note <span class="optional">(optional)</span></label>
@@ -344,7 +347,7 @@
         </div>
 
         <div class="booking-confirm" id="booking-success-view" hidden>
-          <h2 tabindex="-1">Request received</h2>
+          <h2 id="booking-success-title" tabindex="-1">Request received</h2>
           <p>Thanks — we have your preferred slot. Save it now, and we’ll confirm by phone or email.</p>
           <dl class="booking-summary">
             <div><dt>When</dt><dd id="booking-success-when"></dd></div>
@@ -359,7 +362,7 @@
         </div>
 
         <div class="booking-fail" id="booking-error-view" hidden>
-          <h2 tabindex="-1">Couldn’t send the request online</h2>
+          <h2 id="booking-error-title" tabindex="-1">Couldn’t send the request online</h2>
           <p>The booking service didn’t respond. Email the same details so the lead isn’t lost — the message is already filled in.</p>
           <div class="booking-actions">
             <a class="btn btn-primary" id="booking-fallback-mailto" href="mailto:qaseem@lucidpathadvisory.com">Email this booking request</a>

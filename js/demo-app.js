@@ -33,8 +33,12 @@
     tabs.forEach(function (name) {
       var btn = document.createElement("button");
       btn.type = "button";
+      btn.id = "app-tab-" + name;
+      btn.setAttribute("role", "tab");
       btn.setAttribute("data-app-tab", name);
       btn.setAttribute("aria-selected", name === state.tab ? "true" : "false");
+      btn.setAttribute("aria-controls", "phone-body");
+      btn.tabIndex = name === state.tab ? 0 : -1;
       btn.textContent = name.charAt(0).toUpperCase() + name.slice(1);
       bar.appendChild(btn);
     });
@@ -43,12 +47,14 @@
 
   function renderScreen() {
     var body = D.$("#phone-body");
+    body.setAttribute("role", "tabpanel");
+    body.setAttribute("aria-labelledby", "app-tab-" + state.tab);
     if (state.tab === "home") {
       body.innerHTML = '<div class="app-hero"><p>Montrose · sample studio</p><h2>Lumen &amp; Leaf</h2><p>Skin, massage, and quiet recovery rooms.</p></div><div class="app-sheet"><article class="app-card"><h3>Today</h3><p>Open 9:00 AM – 7:00 PM. Walk-ins waitlisted after 4:00 PM.</p></article><article class="app-card"><h3>Member note</h3><p>This studio is fictional. The app is a browser demo.</p></article></div>';
     } else if (state.tab === "services") {
       body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif;padding-top:.4rem">Services</h2><button type="button" class="app-svc" data-pick="Glow facial"><strong>Glow facial</strong><span>50 minutes · sample menu</span></button><button type="button" class="app-svc" data-pick="Restorative massage"><strong>Restorative massage</strong><span>60 minutes</span></button><button type="button" class="app-svc" data-pick="Scalp ritual"><strong>Scalp ritual</strong><span>40 minutes</span></button></div>';
     } else if (state.tab === "book") {
-      body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif">Book</h2><p style="font-size:.8rem;color:#57534e">Pick a service, day, and time. Saved on this phone only.</p><div class="slot-grid" id="svc-slots"></div><p style="margin-top:.6rem;font-size:.75rem;font-weight:700">Day</p><div class="slot-grid" id="day-slots"></div><p style="margin-top:.6rem;font-size:.75rem;font-weight:700">Time</p><div class="slot-grid" id="time-slots"></div><button type="button" class="app-btn" id="confirm-book">Confirm booking</button><p id="book-confirm" style="margin-top:.5rem;font-size:.8rem"></p></div>';
+      body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif">Book</h2><p style="font-size:.8rem;color:#57534e">Pick a service, day, and time. Saved on this phone only.</p><p id="svc-slots-label" style="margin-top:.6rem;font-size:.75rem;font-weight:700">Service</p><div class="slot-grid" id="svc-slots" role="group" aria-labelledby="svc-slots-label"></div><p id="day-slots-label" style="margin-top:.6rem;font-size:.75rem;font-weight:700">Day</p><div class="slot-grid" id="day-slots" role="group" aria-labelledby="day-slots-label"></div><p id="time-slots-label" style="margin-top:.6rem;font-size:.75rem;font-weight:700">Time</p><div class="slot-grid" id="time-slots" role="group" aria-labelledby="time-slots-label"></div><button type="button" class="app-btn" id="confirm-book">Confirm booking</button><p id="book-confirm" role="status" style="margin-top:.5rem;font-size:.8rem"></p></div>';
       fillSlots();
     } else if (state.tab === "ask") {
       body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif">Concierge</h2><p style="font-size:.8rem;color:#57534e">Answers from the sample studio notes.</p><div class="slot-grid"><button type="button" data-ask="hours">Hours</button><button type="button" data-ask="parking">Parking</button><button type="button" data-ask="cancel">Cancel</button></div><p id="ask-answer" style="margin-top:.7rem;font-size:.82rem;color:#44403c">Ask a sample question.</p></div>';
@@ -66,6 +72,7 @@
       b.type = "button";
       b.textContent = name;
       b.className = state.service === name ? "is-on" : "";
+      b.setAttribute("aria-pressed", state.service === name ? "true" : "false");
       b.addEventListener("click", function () { state.service = name; fillSlots(); });
       svc.appendChild(b);
     });
@@ -75,6 +82,7 @@
       b.type = "button";
       b.textContent = name;
       b.className = state.day === name ? "is-on" : "";
+      b.setAttribute("aria-pressed", state.day === name ? "true" : "false");
       b.addEventListener("click", function () { state.day = name; fillSlots(); });
       days.appendChild(b);
     });
@@ -84,12 +92,15 @@
       b.type = "button";
       b.textContent = name;
       b.className = state.slot === name ? "is-on" : "";
+      b.setAttribute("aria-pressed", state.slot === name ? "true" : "false");
       b.addEventListener("click", function () { state.slot = name; fillSlots(); });
       times.appendChild(b);
     });
     D.$("#confirm-book").addEventListener("click", function () {
       state.booked = true;
-      D.$("#book-confirm").textContent = "Saved: " + state.service + " · " + state.day + " · " + state.slot + ". Nothing was sent to a server.";
+      var confirm = D.$("#book-confirm");
+      confirm.setAttribute("role", "status");
+      confirm.textContent = "Saved: " + state.service + " · " + state.day + " · " + state.slot + ". Nothing was sent to a server.";
       setPush("Booking saved", state.service + " on " + state.day + " at " + state.slot + ".");
     });
   }
@@ -119,6 +130,19 @@
       state.tab = btn.getAttribute("data-app-tab");
       renderTabs(tiers.get());
     });
+    D.$("#phone-tabs").addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      var tabs = D.$all("[data-app-tab]");
+      var i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      event.preventDefault();
+      var dir = event.key === "ArrowRight" ? 1 : tabs.length - 1;
+      var next = tabs[(i + dir) % tabs.length];
+      state.tab = next.getAttribute("data-app-tab");
+      renderTabs(tiers.get());
+      var focused = D.$("#app-tab-" + state.tab);
+      if (focused) focused.focus();
+    });
     D.$("#phone-body").addEventListener("click", function (event) {
       var pick = event.target.closest("[data-pick]");
       if (pick) {
@@ -135,7 +159,9 @@
           parking: "Use the small lot behind the fictional Montrose building. Do not navigate there.",
           cancel: "Sample policy: change a visit up to 12 hours ahead in the Book tab."
         };
-        D.$("#ask-answer").textContent = map[ask.getAttribute("data-ask")];
+        var answer = D.$("#ask-answer");
+        answer.setAttribute("aria-live", "polite");
+        answer.textContent = map[ask.getAttribute("data-ask")];
       }
       if (event.target.id === "redeem-btn") {
         state.points = Math.max(0, state.points - 80);

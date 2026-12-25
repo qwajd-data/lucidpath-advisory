@@ -117,6 +117,7 @@
     svg.setAttribute("viewBox", "0 0 " + w + " " + h);
     svg.setAttribute("role", "img");
     svg.innerHTML = html;
+    if (opts.label) svg.setAttribute("aria-label", opts.label);
   }
 
   function barChart(svg, labels, values, color) {
@@ -135,6 +136,28 @@
     svg.setAttribute("viewBox", "0 0 " + w + " " + h);
     svg.setAttribute("role", "img");
     svg.innerHTML = html;
+  }
+
+  function chartTable(host, caption, headers, rows) {
+    if (!host) return;
+    var wrap = host.parentElement && host.parentElement.querySelector(".chart-data");
+    if (!wrap) {
+      wrap = document.createElement("details");
+      wrap.className = "chart-data";
+      host.insertAdjacentElement("afterend", wrap);
+    }
+    var html = "<summary>Show chart data as a table</summary><div class=\"table-wrap\"><table class=\"demo-table\"><caption>" + caption + "</caption><thead><tr>";
+    headers.forEach(function (h) { html += "<th scope=\"col\">" + h + "</th>"; });
+    html += "</tr></thead><tbody>";
+    rows.forEach(function (row) {
+      html += "<tr>";
+      row.forEach(function (cell, i) {
+        html += (i === 0 ? "<th scope=\"row\">" : "<td>") + cell + (i === 0 ? "</th>" : "</td>");
+      });
+      html += "</tr>";
+    });
+    html += "</tbody></table></div>";
+    wrap.innerHTML = html;
   }
 
   function copyText(text, btn) {
@@ -169,6 +192,7 @@
     lineChart: lineChart,
     barChart: barChart,
     copyText: copyText,
+    chartTable: chartTable,
     tierRank: tierRank
   };
 })(window);

@@ -80,6 +80,7 @@
     drawer.hidden = false;
     D.$("#doc-title").textContent = doc.title;
     D.$("#doc-body").textContent = doc.text;
+    D.$("#doc-title").focus();
   }
 
   function searchDocs(query, tier) {
@@ -231,7 +232,10 @@
     D.$all("[data-filter]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.filter = btn.getAttribute("data-filter");
-        D.$all("[data-filter]").forEach(function (b) { b.classList.toggle("is-on", b === btn); });
+        D.$all("[data-filter]").forEach(function (b) {
+          b.classList.toggle("is-on", b === btn);
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
         renderTable();
       });
     });

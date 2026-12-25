@@ -134,6 +134,8 @@
       status.hidden = true;
       btn.disabled = false;
       state.generating = false;
+      var live = D.$("#report-output");
+      if (live) live.setAttribute("aria-live", "polite");
     }, 700);
   }
 
@@ -157,6 +159,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "theme-item" + (state.theme === theme.id ? " is-on" : "");
+      btn.setAttribute("aria-pressed", state.theme === theme.id ? "true" : "false");
       btn.innerHTML = "<strong>" + theme.label + "</strong><span>" + theme.sentiment + " · sample tag</span>";
       btn.addEventListener("click", function () {
         state.theme = theme.id;
@@ -169,9 +172,12 @@
     var svg = D.$("#theme-chart");
     D.lineChart(svg, [
       { values: active.weeks, color: "#0f766e" },
-      { values: THEMES[2].weeks, color: "#94a3b8" }
-    ]);
+      { values: THEMES[2].weeks, color: "#475569" }
+    ], { label: "Sample weekly mentions for " + active.label });
     svg.setAttribute("aria-label", "Sample weekly mentions for " + active.label);
+    D.chartTable(svg, "Sample weekly mentions", ["Week", active.label, "Nurse communication"], active.weeks.map(function (v, i) {
+      return ["Week " + (i + 1), String(v), String(THEMES[2].weeks[i])];
+    }));
   }
 
   function onTier(tier) {
@@ -207,6 +213,7 @@
         state.sentiment = btn.getAttribute("data-sentiment");
         D.$all("[data-sentiment]").forEach(function (b) {
           b.classList.toggle("is-on", b === btn);
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         });
         renderThemes();
       });

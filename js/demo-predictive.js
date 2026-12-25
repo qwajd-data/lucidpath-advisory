@@ -75,15 +75,25 @@
     D.$("#kpi-util").textContent = util[util.length - 1] + "%";
     D.$("#kpi-pipe").textContent = pipe[pipe.length - 1];
     var svg = D.$("#kpi-chart");
+    var weeks = state.range === "4w" ? ["W5", "W6", "W7", "W8"] : ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"];
     if (state.tab === "overview") {
-      D.lineChart(svg, [{ values: rev, color: "#0f766e" }, { values: jobs, color: "#94a3b8" }]);
+      D.lineChart(svg, [{ values: rev, color: "#0f766e" }, { values: jobs, color: "#475569" }], { label: "Sample revenue index and completed jobs" });
       svg.setAttribute("aria-label", "Sample revenue index and completed jobs");
+      D.chartTable(svg, "Sample revenue index and completed jobs", ["Week", "Revenue index", "Jobs closed"], weeks.map(function (w, i) {
+        return [w, String(rev[i]), String(jobs[i])];
+      }));
     } else if (state.tab === "pipeline") {
-      D.barChart(svg, state.range === "4w" ? ["W5", "W6", "W7", "W8"] : ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"], pipe, "#0f766e");
+      D.barChart(svg, weeks, pipe, "#0f766e");
       svg.setAttribute("aria-label", "Sample pipeline count by week");
+      D.chartTable(svg, "Sample pipeline count by week", ["Week", "Open pipeline"], weeks.map(function (w, i) {
+        return [w, String(pipe[i])];
+      }));
     } else {
-      D.lineChart(svg, [{ values: util, color: "#0f766e" }]);
+      D.lineChart(svg, [{ values: util, color: "#0f766e" }], { label: "Sample crew utilization" });
       svg.setAttribute("aria-label", "Sample crew utilization");
+      D.chartTable(svg, "Sample crew utilization", ["Week", "Utilization"], weeks.map(function (w, i) {
+        return [w, util[i] + "%"];
+      }));
     }
   }
 
@@ -103,8 +113,13 @@
     D.lineChart(svg, [
       { values: actualLine, color: "#0f766e" },
       { values: forecastLine, color: "#d97706" }
-    ], { bandHigh: high, bandLow: low });
+    ], { bandHigh: high, bandLow: low, label: "Sample 90-day forecast for " + state.target });
     svg.setAttribute("aria-label", "Sample 90-day forecast for " + state.target);
+    D.chartTable(svg, "Sample 90-day forecast for " + state.target, ["Point", "Historical", "Forecast"], hist.map(function (v, i) {
+      return ["H" + (i + 1), String(v), "—"];
+    }).concat(pred.map(function (v, i) {
+      return ["F" + (i + 1), "—", String(v)];
+    })));
     D.$("#backtest-mape").textContent = pack.mape;
     var body = D.$("#backtest-body");
     body.replaceChildren();
@@ -149,8 +164,12 @@
   function setTab(name) {
     state.tab = name;
     D.$all("[data-dash-tab]").forEach(function (btn) {
-      btn.setAttribute("aria-selected", btn.getAttribute("data-dash-tab") === name ? "true" : "false");
+      var on = btn.getAttribute("data-dash-tab") === name;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
     });
+    var panel = D.$("#dash-panel");
+    if (panel) panel.setAttribute("aria-labelledby", "tab-" + name);
     renderKpis();
   }
 
@@ -180,6 +199,20 @@
     D.$all("[data-dash-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () { setTab(btn.getAttribute("data-dash-tab")); });
     });
+    var tablist = D.$(".tab-row");
+    if (tablist) {
+      tablist.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        var tabs = D.$all("[data-dash-tab]");
+        var i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        event.preventDefault();
+        var dir = event.key === "ArrowRight" ? 1 : tabs.length - 1;
+        var next = tabs[(i + dir) % tabs.length];
+        setTab(next.getAttribute("data-dash-tab"));
+        next.focus();
+      });
+    }
     D.$("#range").addEventListener("change", function () {
       state.range = D.$("#range").value;
       renderKpis();

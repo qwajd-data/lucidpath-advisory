@@ -60,35 +60,75 @@
   /* ---- Mobile nav ---- */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
+  var mobileNav = window.matchMedia("(max-width: 959.98px)");
+  function navFocusable() {
+    if (!toggle || !nav) return [];
+    return [toggle].concat(Array.prototype.slice.call(nav.querySelectorAll("a[href], button:not([disabled])")));
+  }
+  function setNavInert(closedOnMobile) {
+    if (!nav) return;
+    if (closedOnMobile) nav.setAttribute("inert", "");
+    else nav.removeAttribute("inert");
+  }
   function closeNav() {
     if (!toggle || !nav) return;
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
     nav.classList.remove("is-open");
     document.body.classList.remove("nav-open");
+    setNavInert(mobileNav.matches);
+  }
+  function openNav() {
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Close menu");
+    nav.classList.add("is-open");
+    document.body.classList.add("nav-open");
+    setNavInert(false);
+    var first = nav.querySelector("a[href]");
+    if (first) first.focus();
   }
   if (toggle && nav) {
+    setNavInert(mobileNav.matches);
     toggle.addEventListener("click", function () {
       var open = toggle.getAttribute("aria-expanded") === "true";
-      if (open) {
-        closeNav();
-      } else {
-        toggle.setAttribute("aria-expanded", "true");
-        toggle.setAttribute("aria-label", "Close menu");
-        nav.classList.add("is-open");
-        document.body.classList.add("nav-open");
-      }
+      if (open) closeNav();
+      else openNav();
     });
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a")) closeNav();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      if (!nav.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
         closeNav();
         toggle.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      var nodes = navFocusable();
+      if (!nodes.length) return;
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     });
-    window.matchMedia("(min-width: 960px)").addEventListener("change", closeNav);
+    mobileNav.addEventListener("change", function () {
+      closeNav();
+      setNavInert(mobileNav.matches);
+    });
+  }
+
+  var skip = document.querySelector(".skip-link");
+  var main = document.getElementById("main");
+  if (skip && main) {
+    skip.addEventListener("click", function () {
+      window.setTimeout(function () { main.focus(); }, 0);
+    });
   }
 
   /* ---- Header shadow on scroll ---- */

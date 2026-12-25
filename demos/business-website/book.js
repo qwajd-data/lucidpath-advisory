@@ -143,7 +143,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = String(i);
-      btn.setAttribute("aria-label", date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }));
+      btn.setAttribute("aria-label", date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + (isOpenDay(date) ? "" : ", unavailable"));
       if (!isOpenDay(date)) {
         btn.disabled = true;
       } else {
@@ -180,6 +180,9 @@
   function setError(id, message) {
     var el = document.getElementById(id);
     if (el) el.textContent = message || "";
+    var fieldId = { "name-error": "book-name", "email-error": "book-email", "phone-error": "book-phone" }[id];
+    var field = fieldId ? document.getElementById(fieldId) : null;
+    if (field) field.setAttribute("aria-invalid", message ? "true" : "false");
   }
 
   function validEmail(value) {
@@ -255,7 +258,18 @@
       if (!validPhone(phone)) { setError("phone-error", "Enter a 10-digit phone number."); ok = false; }
       if (!state.date) { setError("date-error", "Choose a weekday."); ok = false; }
       if (!state.time) { setError("time-error", "Choose a time."); ok = false; }
-      if (!ok) return;
+      if (!ok) {
+        var firstInvalid = document.querySelector("#book-form [aria-invalid='true']");
+        if (firstInvalid) firstInvalid.focus();
+        else if (!state.date) {
+          var dayBtn = document.querySelector("#cal-grid [data-date]");
+          if (dayBtn) dayBtn.focus();
+        } else {
+          var slotBtn = document.querySelector("#slot-list [data-time]");
+          if (slotBtn) slotBtn.focus();
+        }
+        return;
+      }
 
       var when = parseISO(state.date).toLocaleDateString("en-US", {
         weekday: "long", month: "long", day: "numeric"

@@ -93,7 +93,7 @@
   </header>
 
   
-  <main id="main" class="demo-page">
+  <main id="main" class="demo-page" tabindex="-1">
     <div class="container">
       <a class="demo-back" href="../demos.html">← All demos</a>
       <div class="section-head">
@@ -102,7 +102,7 @@
           <span class="sample-pill">Synthetic sample data</span>
         </div>
         <h1>Click through a sample shop site as the scope grows</h1>
-        <p class="section-lead">Westheimer Climate Co. is a fictional Houston HVAC shop. Switch Desktop or Mobile, move between pages, and send a sample quote. Higher tiers add booking, metadata, and a calculator.</p>
+        <p class="section-lead">Westheimer Climate Co. is a fictional Houston HVAC shop. Switch Desktop or Mobile, move between pages, and send a sample quote. Higher tiers add booking, metadata, and a calculator. The sample is built to WCAG 2.1 AA.</p>
         <p class="section-lead"><a href="business-website/index.html">Open full standalone mockup</a></p>
       </div>
 
@@ -142,7 +142,7 @@
               <dt>Schema</dt><dd>LocalBusiness · fictional HVAC shop · Houston</dd>
             </dl>
             <h3 style="margin-top:1rem">Analytics event feed</h3>
-            <ul class="event-feed" id="event-feed"><li>Open a page in the preview to log a sample event.</li></ul>
+            <ul class="event-feed" id="event-feed" aria-live="polite"><li>Open a page in the preview to log a sample event.</li></ul>
           </section>
 
           <section class="panel" data-min-tier="pro" style="margin-top:1rem">
@@ -160,7 +160,7 @@
               <label for="calc-close">Sample close rate: <strong id="calc-close-val">30%</strong></label>
               <input id="calc-close" type="range" min="10" max="60" value="30">
             </div>
-            <p class="excerpt" id="calc-out"></p>
+            <p class="excerpt" id="calc-out" aria-live="polite"></p>
           </section>
         </div>
       </div>
@@ -193,6 +193,8 @@
         <a href="../industries.html">Industries</a>
         <a href="https://qwajd-data.github.io/">Qaseem Wajd · Personal site</a>
         <a href="../contact.html">Contact</a>
+        <a href="../intake/">Project intake</a>
+        <a href="../accessibility.html">Accessibility</a>
         <a href="../contact.html#book" data-booking-open data-booking-topic="consultation">Book a consult</a>
       </nav>
       <div class="footer-cta">
@@ -253,13 +255,13 @@
               <div class="booking-cal-week" aria-hidden="true">
                 <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
               </div>
-              <div class="booking-cal-grid" id="booking-cal-grid" role="grid" aria-labelledby="booking-cal-label"></div>
-              <p class="booking-error" id="booking-date-error"></p>
+              <div class="booking-cal-grid" id="booking-cal-grid" role="group" aria-labelledby="booking-cal-label"></div>
+              <p class="booking-error" id="booking-date-error" role="status"></p>
               <input type="hidden" id="booking-date" name="date">
 
               <p class="booking-slots-hint" id="booking-slots-hint">Select a weekday to see 20-minute times.</p>
-              <div class="booking-slots" id="booking-slots" role="listbox" aria-label="Available 20-minute times, Central Time"></div>
-              <p class="booking-error" id="booking-time-error"></p>
+              <div class="booking-slots" id="booking-slots" role="group" aria-label="Available 20-minute times, Central Time"></div>
+              <p class="booking-error" id="booking-time-error" role="status"></p>
               <input type="hidden" id="booking-time" name="time">
             </div>
 
@@ -269,27 +271,27 @@
                 <input type="text" id="booking-honey" name="_honey" tabindex="-1" autocomplete="off">
               </div>
               <div class="booking-field">
-                <label for="booking-name">Full name</label>
-                <input id="booking-name" name="name" type="text" autocomplete="name" required>
-                <p class="booking-error" id="booking-name-error"></p>
+                <label for="booking-name">Full name <span class="req">Required</span></label>
+                <input id="booking-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="booking-name-error">
+                <p class="booking-error" id="booking-name-error" role="status"></p>
               </div>
               <div class="booking-field">
-                <label for="booking-email">Work email</label>
-                <input id="booking-email" name="email" type="email" autocomplete="email" required>
-                <p class="booking-error" id="booking-email-error"></p>
+                <label for="booking-email">Work email <span class="req">Required</span></label>
+                <input id="booking-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="booking-email-error">
+                <p class="booking-error" id="booking-email-error" role="status"></p>
               </div>
               <div class="booking-field">
-                <label for="booking-phone">Phone number</label>
-                <input id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(713) 555-0148" required>
-                <p class="booking-error" id="booking-phone-error"></p>
+                <label for="booking-phone">Phone number <span class="req">Required</span></label>
+                <input id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(713) 555-0148" required aria-required="true" aria-describedby="booking-phone-error">
+                <p class="booking-error" id="booking-phone-error" role="status"></p>
               </div>
               <div class="booking-field">
                 <label for="booking-company">Company / firm name <span class="optional">(optional)</span></label>
                 <input id="booking-company" name="company" type="text" autocomplete="organization">
               </div>
               <div class="booking-field">
-                <label for="booking-topic">Topic / service interest</label>
-                <select id="booking-topic" name="topic" required>
+                <label for="booking-topic">Topic / service interest <span class="req">Required</span></label>
+                <select id="booking-topic" name="topic" required aria-required="true" aria-describedby="booking-topic-error">
                   <option value="consultation">Free 20-minute consultation</option>
                   <option value="demo">Product demo</option>
                   <option value="offer-01">Offer 01 · AI Report &amp; Insight Automation</option>
@@ -299,7 +301,7 @@
                   <option value="offer-05">Offer 05 · Business Websites</option>
                   <option value="retainer">Monthly retainer</option>
                 </select>
-                <p class="booking-error" id="booking-topic-error"></p>
+                <p class="booking-error" id="booking-topic-error" role="status"></p>
               </div>
               <div class="booking-field">
                 <label for="booking-notes">Brief note <span class="optional">(optional)</span></label>
@@ -314,7 +316,7 @@
         </div>
 
         <div class="booking-confirm" id="booking-success-view" hidden>
-          <h2 tabindex="-1">Request received</h2>
+          <h2 id="booking-success-title" tabindex="-1">Request received</h2>
           <p>Thanks — we have your preferred slot. Save it now, and we’ll confirm by phone or email.</p>
           <dl class="booking-summary">
             <div><dt>When</dt><dd id="booking-success-when"></dd></div>
@@ -329,7 +331,7 @@
         </div>
 
         <div class="booking-fail" id="booking-error-view" hidden>
-          <h2 tabindex="-1">Couldn’t send the request online</h2>
+          <h2 id="booking-error-title" tabindex="-1">Couldn’t send the request online</h2>
           <p>The booking service didn’t respond. Email the same details so the lead isn’t lost — the message is already filled in.</p>
           <div class="booking-actions">
             <a class="btn btn-primary" id="booking-fallback-mailto" href="mailto:qaseem@lucidpathadvisory.com">Email this booking request</a>

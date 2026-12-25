@@ -6,6 +6,7 @@
   <title>Book a consult · Clearwater Tax &amp; Advisory</title>
   <meta name="description" content="Request a consult with Clearwater Tax &amp; Advisory and see a planning fee range for returns, books, or a planning session.">
   <meta name="theme-color" content="#1e3a34">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +29,7 @@
         </span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul>
@@ -40,9 +41,9 @@
       </nav>
     </div>
   </header>
-  <div class="nav-backdrop"></div>
+  <div class="nav-backdrop" hidden></div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="container">
         <p class="eyebrow">Consults</p>
@@ -95,17 +96,17 @@
               <div class="cal-week" aria-hidden="true">
                 <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
               </div>
-              <div class="cal-grid" id="cal-grid" role="grid" aria-labelledby="cal-label"></div>
-              <p class="error" id="date-error"></p>
+              <div class="cal-grid" id="cal-grid" role="group" aria-labelledby="cal-label"></div>
+              <p class="error" id="date-error" role="status"></p>
 
-              <p class="label" style="margin-top:.8rem">Time</p>
+              <p class="label" id="time-label" style="margin-top:.8rem">Time <span class="req">Required</span></p>
               <p class="fine" id="slot-hint">Select a weekday to see consult times.</p>
-              <div class="slots" id="slot-list" role="listbox" aria-label="Available consult times"></div>
-              <p class="error" id="time-error"></p>
+              <div class="slots" id="slot-list" role="group" aria-labelledby="time-label"></div>
+              <p class="error" id="time-error" role="status"></p>
 
               <div class="field">
                 <label for="book-service">Service</label>
-                <select id="book-service">
+                <select id="book-service" autocomplete="off">
                   <option>Individual return</option>
                   <option>Business return</option>
                   <option>Monthly books</option>
@@ -114,19 +115,19 @@
                 </select>
               </div>
               <div class="field">
-                <label for="book-name">Full name</label>
-                <input id="book-name" name="name" autocomplete="name" required>
-                <p class="error" id="name-error"></p>
+                <label for="book-name">Full name <span class="req">Required</span></label>
+                <input id="book-name" name="name" autocomplete="name" required aria-required="true" aria-describedby="name-error">
+                <p class="error" id="name-error" role="status"></p>
               </div>
               <div class="field">
-                <label for="book-email">Email</label>
-                <input id="book-email" name="email" type="email" autocomplete="email" required>
-                <p class="error" id="email-error"></p>
+                <label for="book-email">Email <span class="req">Required</span></label>
+                <input id="book-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="email-error">
+                <p class="error" id="email-error" role="status"></p>
               </div>
               <div class="field">
-                <label for="book-phone">Phone</label>
-                <input id="book-phone" name="phone" type="tel" autocomplete="tel" placeholder="(713) 555-0148" required>
-                <p class="error" id="phone-error"></p>
+                <label for="book-phone">Phone <span class="req">Required</span></label>
+                <input id="book-phone" name="phone" type="tel" autocomplete="tel" placeholder="(713) 555-0148" required aria-required="true" aria-describedby="phone-error">
+                <p class="error" id="phone-error" role="status"></p>
               </div>
               <div class="field">
                 <label for="book-notes">What should we cover? <span class="fine">optional</span></label>
@@ -139,7 +140,7 @@
           </div>
 
           <div class="confirm" id="book-confirm" hidden>
-            <h3 tabindex="-1">Consult request received</h3>
+            <h3 id="book-confirm-title" tabindex="-1">Consult request received</h3>
             <p>Thank you. The office has your preferred window and will confirm by phone or email.</p>
             <dl>
               <div><dt>When</dt><dd id="confirm-when"></dd></div>
