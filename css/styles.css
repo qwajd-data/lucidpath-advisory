@@ -227,7 +227,10 @@ main:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 }
 @media (min-width: 960px) and (max-width: 1180px) {
   .header-actions .social-list { display: none; }
-  .site-nav a { padding: .45rem .55rem; font-size: .9rem; }
+  .site-nav a { padding: .45rem .5rem; font-size: .88rem; }
+}
+@media (min-width: 1181px) {
+  .site-nav a { padding: .45rem .62rem; font-size: .92rem; }
 }
 
 /* ---------- Hero ---------- */

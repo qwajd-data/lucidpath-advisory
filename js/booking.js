@@ -23,6 +23,11 @@
     "offer-03": "Offer 03 · Dashboard + Forecasting Setup",
     "offer-04": "Offer 04 · Website to App",
     "offer-05": "Offer 05 · Business Websites",
+    "security-audit": "Security Audit / Check-Up",
+    "security-founders": "Founders · AI App Security Check-Up",
+    "security-lockdown": "Small Business · Full Security Lockdown",
+    "security-opsec": "Personal OpSec",
+    "security-monthly": "Monthly security check-up",
     retainer: "Monthly retainer"
   };
 
