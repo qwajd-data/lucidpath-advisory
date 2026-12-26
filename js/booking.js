@@ -23,10 +23,10 @@
     "offer-03": "Dashboard + Forecasting Setup",
     "offer-04": "Website to App",
     "offer-05": "Business Websites",
-    "security-audit": "Security Audit / Check-Up",
-    "security-founders": "Founders · AI App Security Check-Up",
-    "security-lockdown": "Small Business · Full Security Lockdown",
-    "security-opsec": "Personal OpSec",
+    "security-audit": "Security Audit & Roadmap",
+    "security-founders": "Founders · AI App Security Audit",
+    "security-lockdown": "Small Business · Security Audit & Roadmap",
+    "security-opsec": "Personal OpSec Audit & Action Plan",
     "security-monthly": "Monthly security check-up",
     retainer: "Monthly retainer"
   };

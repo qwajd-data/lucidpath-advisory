@@ -6,7 +6,7 @@
 }
 
 .security-page .security-hero h1 {
-  max-width: 18ch;
+  max-width: 16ch;
 }
 
 .security-page .security-hero .hero-lead {
@@ -59,6 +59,34 @@
   font-size: 1.35rem;
   line-height: 1.25;
   letter-spacing: -.01em;
+}
+
+.security-process {
+  max-width: 46rem;
+}
+
+.security-faq {
+  margin-top: 2.25rem;
+  max-width: 46rem;
+}
+
+.security-faq h3 {
+  font-size: 1.2rem;
+}
+
+.security-faq dl {
+  margin-top: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.security-faq dt {
+  font-weight: 700;
+}
+
+.security-faq dd {
+  margin: .3rem 0 0;
+  color: var(--text-soft);
 }
 
 .security-monthly {
