@@ -262,7 +262,7 @@
     var tiers = D.initTiers({
       packages: {
         starter: {
-          timeline: "Starter · 1–2 weeks",
+          timeline: "Starter · 3–5 days",
           items: [
             "Up to 2 data sources",
             "1 dashboard with up to 3 pages",
@@ -271,7 +271,7 @@
           ]
         },
         standard: {
-          timeline: "Standard · 3–4 weeks",
+          timeline: "Standard · 1.5–2 weeks",
           items: [
             "Up to 4 data sources and up to 2 dashboards",
             "Data cleaning pipeline",
@@ -280,7 +280,7 @@
           ]
         },
         pro: {
-          timeline: "Pro · 5–6 weeks",
+          timeline: "Pro · 2.5–3 weeks",
           items: [
             "Multiple sources and up to 4 dashboards",
             "Automated data pipeline",

@@ -213,7 +213,7 @@
     var tiers = D.initTiers({
       packages: {
         starter: {
-          timeline: "Starter · 2 weeks",
+          timeline: "Starter · 1 week",
           items: [
             "Up to about 50 documents",
             "One interface, as a web chat or an internal page",
@@ -222,7 +222,7 @@
           ]
         },
         standard: {
-          timeline: "Standard · 3–4 weeks",
+          timeline: "Standard · 1.5–2 weeks",
           items: [
             "Document library plus 1 structured data source, such as SQL, a CRM export, or spreadsheets",
             "Natural-language queries on structured data",
@@ -231,7 +231,7 @@
           ]
         },
         pro: {
-          timeline: "Pro · 5–6 weeks",
+          timeline: "Pro · 2.5–3 weeks",
           items: [
             "Multiple document libraries plus up to 3 data sources",
             "Role-based access",
