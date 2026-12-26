@@ -4,6 +4,10 @@
 
   var RANK = { starter: 1, standard: 2, plus: 3, pro: 3 };
 
+  function normalizeTier(name) {
+    return name === "plus" ? "pro" : name;
+  }
+
   function $(sel, root) {
     return (root || document).querySelector(sel);
   }
@@ -19,36 +23,50 @@
     var buttons = $all("[data-tier]");
     var unlock = $("#unlock-copy");
     var current = options.defaultTier || "starter";
-    var hash = (location.hash || "").replace(/^#/, "").toLowerCase();
+    var hash = normalizeTier((location.hash || "").replace(/^#/, "").toLowerCase());
     if (buttons.some(function (b) { return b.getAttribute("data-tier") === hash; })) {
       current = hash;
     }
 
     function apply(tier, writeHash) {
-      current = tier;
+      current = normalizeTier(tier);
       buttons.forEach(function (btn) {
-        var on = btn.getAttribute("data-tier") === tier;
+        var on = btn.getAttribute("data-tier") === current;
         btn.setAttribute("aria-selected", on ? "true" : "false");
         btn.tabIndex = on ? 0 : -1;
       });
       $all("[data-min-tier]").forEach(function (el) {
-        var need = el.getAttribute("data-min-tier");
-        el.hidden = tierRank(tier) < tierRank(need);
+        var need = normalizeTier(el.getAttribute("data-min-tier"));
+        el.hidden = tierRank(current) < tierRank(need);
       });
       $all("[data-max-tier]").forEach(function (el) {
-        var max = el.getAttribute("data-max-tier");
-        el.hidden = tierRank(tier) > tierRank(max);
+        var max = normalizeTier(el.getAttribute("data-max-tier"));
+        el.hidden = tierRank(current) > tierRank(max);
       });
       $all("[data-only-tier]").forEach(function (el) {
-        el.hidden = el.getAttribute("data-only-tier") !== tier;
+        el.hidden = normalizeTier(el.getAttribute("data-only-tier")) !== current;
       });
       if (unlock && options.unlock) {
-        unlock.innerHTML = options.unlock[tier] || "";
+        unlock.innerHTML = options.unlock[current] || options.unlock[tier] || "";
       }
-      if (writeHash && location.hash !== "#" + tier) {
-        history.replaceState(null, "", "#" + tier);
+      var timeEl = $("#package-time");
+      var listEl = $("#package-list");
+      var pack = options.packages && (options.packages[current] || options.packages[tier]);
+      if (pack) {
+        if (timeEl) timeEl.textContent = pack.timeline || "";
+        if (listEl) {
+          listEl.replaceChildren();
+          (pack.items || []).forEach(function (item) {
+            var li = document.createElement("li");
+            li.textContent = item;
+            listEl.appendChild(li);
+          });
+        }
       }
-      if (typeof options.onChange === "function") options.onChange(tier);
+      if (writeHash && location.hash !== "#" + current) {
+        history.replaceState(null, "", "#" + current);
+      }
+      if (typeof options.onChange === "function") options.onChange(current);
     }
 
     buttons.forEach(function (btn) {

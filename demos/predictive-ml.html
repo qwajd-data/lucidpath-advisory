@@ -6,7 +6,7 @@
   <script>document.documentElement.classList.remove("no-js");</script>
 
   <title>Predictive ML and KPI dashboard demo | Lucid Path Advisory</title>
-  <meta name="description" content="Interactive KPI dashboard and 90-day forecast demo for a fictional Houston contractor, with tier switching on synthetic sample data.">
+  <meta name="description" content="Interactive KPI dashboard and forecast demo for a fictional Houston contractor. Switch Starter, Standard, and Pro on synthetic sample data.">
   <meta name="author" content="Qaseem Wajd">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://lucidpathadvisory.com/demos/predictive-ml.html">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lucid Path Advisory">
   <meta property="og:title" content="Predictive ML and KPI dashboard demo | Lucid Path Advisory">
-  <meta property="og:description" content="Interactive KPI dashboard and 90-day forecast demo for a fictional Houston contractor, with tier switching on synthetic sample data.">
+  <meta property="og:description" content="Interactive KPI dashboard and forecast demo for a fictional Houston contractor. Switch Starter, Standard, and Pro on synthetic sample data.">
   <meta property="og:url" content="https://lucidpathadvisory.com/demos/predictive-ml.html">
   <meta property="og:image" content="https://lucidpathadvisory.com/assets/img/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
@@ -106,17 +106,21 @@
       </div>
 
       <div class="tier-bar">
-        <div class="tier-switch" role="tablist" aria-label="Demo scope">
-          <button type="button" role="tab" data-tier="starter" aria-selected="true">KPIs</button>
-          <button type="button" role="tab" data-tier="standard" aria-selected="false">Forecast</button>
-          <button type="button" role="tab" data-tier="plus" aria-selected="false">Alerts</button>
+        <div class="tier-switch" role="tablist" aria-label="Package">
+          <button type="button" role="tab" data-tier="starter" aria-selected="true">Starter</button>
+          <button type="button" role="tab" data-tier="standard" aria-selected="false">Standard</button>
+          <button type="button" role="tab" data-tier="pro" aria-selected="false">Pro</button>
         </div>
+        <p class="package-time" id="package-time"></p>
+        <ul class="package-list" id="package-list"></ul>
         <p class="unlock-bar" id="unlock-copy"></p>
       </div>
 
-      <div class="seg-row" data-min-tier="standard" style="margin-bottom:1rem">
-        <button type="button" class="seg" data-view="kpi" aria-pressed="true">KPI dashboard</button>
-        <button type="button" class="seg" data-view="forecast" aria-pressed="false">90-day forecast</button>
+      <div class="seg-row" id="dash-switch" data-min-tier="standard" style="margin-bottom:1rem" role="group" aria-label="Dashboards">
+        <button type="button" class="seg" data-view="kpi" aria-pressed="true">Dashboard 1 · KPIs</button>
+        <button type="button" class="seg" data-view="forecast" aria-pressed="false">Dashboard 2 · Forecast</button>
+        <button type="button" class="seg" data-view="segments" data-min-tier="pro" aria-pressed="false">Dashboard 3 · Segments</button>
+        <button type="button" class="seg" data-view="alerts" data-min-tier="pro" aria-pressed="false">Dashboard 4 · Alerts</button>
       </div>
 
       <div id="view-kpi">
@@ -147,7 +151,9 @@
             <article class="kpi"><p class="kpi-k">Open pipeline</p><p class="kpi-v" id="kpi-pipe">—</p><p class="kpi-s">Sample jobs</p></article>
           </div>
           <div class="chart-wrap"><svg id="kpi-chart" viewBox="0 0 640 220"></svg></div>
-          <p class="panel-lead" id="refresh-status" aria-live="polite">Sources: sample warehouse + dispatch export. Last refresh 6:00 AM CT. Next run tomorrow 6:00 AM CT.</p>
+          <p class="panel-lead" id="source-status">Sources: sample warehouse and dispatch export.</p>
+          <p class="panel-lead" id="pipeline-status" hidden></p>
+          <p class="panel-lead" id="refresh-status" aria-live="polite">Scheduled refresh: last run 6:00 AM CT. Next run tomorrow 6:00 AM CT.</p>
           <button class="btn btn-ghost btn-sm" type="button" id="refresh-btn">Refresh now</button>
         </section>
       </div>
@@ -155,10 +161,17 @@
       <div id="view-forecast" hidden>
         <section class="panel">
           <h2>90-day forecast</h2>
+          <p class="panel-lead" id="forecast-lead">One forecasting model with an accuracy back-test on a holdout slice.</p>
           <div class="seg-row">
             <button type="button" class="seg" data-target="revenue" aria-pressed="true">Revenue</button>
             <button type="button" class="seg" data-target="demand" aria-pressed="false">Demand</button>
             <button type="button" class="seg" data-target="churn" aria-pressed="false">Churn</button>
+          </div>
+          <div class="seg-row" data-min-tier="pro" id="forecast-seg-row">
+            <button type="button" class="seg" data-forecast-seg="all" aria-pressed="true">All segments</button>
+            <button type="button" class="seg" data-forecast-seg="north" aria-pressed="false">North</button>
+            <button type="button" class="seg" data-forecast-seg="gulf" aria-pressed="false">Gulf</button>
+            <button type="button" class="seg" data-forecast-seg="hvac" aria-pressed="false">HVAC</button>
           </div>
           <div class="chart-wrap"><svg id="forecast-chart" viewBox="0 0 640 220"></svg></div>
           <p class="chart-legend"><span><i class="swatch" style="background:#0f766e"></i>Historical actuals</span><span><i class="swatch" style="background:#d97706"></i>Forecast</span><span>Band = sample confidence range</span></p>
@@ -174,27 +187,42 @@
         </section>
       </div>
 
-      <section class="panel" data-min-tier="plus" style="margin-top:1rem">
-        <h2>Segment dashboards and alert rules</h2>
-        <p class="panel-lead">Toggle a region, service line, or client tier. Then move a threshold and watch the sample alerts update.</p>
-        <div class="seg-row">
-          <button type="button" class="seg" data-plus-seg="north" aria-pressed="false">Region · North</button>
-          <button type="button" class="seg" data-plus-seg="gulf" aria-pressed="false">Region · Gulf</button>
-          <button type="button" class="seg" data-plus-seg="hvac" aria-pressed="false">Service · HVAC</button>
-          <button type="button" class="seg" data-plus-seg="plumbing" aria-pressed="false">Service · Plumbing</button>
-          <button type="button" class="seg" data-plus-seg="core" aria-pressed="false">Client · Core</button>
-          <button type="button" class="seg" data-plus-seg="plus" aria-pressed="false">Client · Priority</button>
-        </div>
-        <div class="range-row">
-          <label for="util-threshold">Utilization alert below <strong id="util-threshold-val">74%</strong></label>
-          <input id="util-threshold" type="range" min="65" max="85" value="74">
-        </div>
-        <div class="range-row">
-          <label for="pipe-threshold">Pipeline alert below <strong id="pipe-threshold-val">20</strong> jobs</label>
-          <input id="pipe-threshold" type="range" min="10" max="28" value="20">
-        </div>
-        <ul class="alert-list" id="alert-list" aria-live="polite"></ul>
-      </section>
+      <div id="view-segments" hidden>
+        <section class="panel">
+          <h2>Segment dashboards</h2>
+          <p class="panel-lead">Pro forecasts across regions, service lines, and client tiers. Pick a segment to update the sample KPIs.</p>
+          <div class="seg-row">
+            <button type="button" class="seg" data-plus-seg="north" aria-pressed="false">Region · North</button>
+            <button type="button" class="seg" data-plus-seg="gulf" aria-pressed="false">Region · Gulf</button>
+            <button type="button" class="seg" data-plus-seg="hvac" aria-pressed="false">Service · HVAC</button>
+            <button type="button" class="seg" data-plus-seg="plumbing" aria-pressed="false">Service · Plumbing</button>
+            <button type="button" class="seg" data-plus-seg="core" aria-pressed="false">Client · Core</button>
+            <button type="button" class="seg" data-plus-seg="priority" aria-pressed="false">Client · Priority</button>
+          </div>
+          <div class="kpi-grid" style="margin-top:1rem">
+            <article class="kpi"><p class="kpi-k">Jobs closed</p><p class="kpi-v" id="seg-jobs">—</p><p class="kpi-s">Selected segment</p></article>
+            <article class="kpi"><p class="kpi-k">Revenue index</p><p class="kpi-v" id="seg-rev">—</p><p class="kpi-s">Synthetic index</p></article>
+            <article class="kpi"><p class="kpi-k">Utilization</p><p class="kpi-v" id="seg-util">—</p><p class="kpi-s">Crew hours</p></article>
+            <article class="kpi"><p class="kpi-k">Open pipeline</p><p class="kpi-v" id="seg-pipe">—</p><p class="kpi-s">Sample jobs</p></article>
+          </div>
+        </section>
+      </div>
+
+      <div id="view-alerts" hidden>
+        <section class="panel">
+          <h2>KPI threshold alerts</h2>
+          <p class="panel-lead">Move a threshold and watch the sample alerts update. Pro refreshes the forecast automatically and raises these alerts when a KPI crosses the rule.</p>
+          <div class="range-row">
+            <label for="util-threshold">Utilization alert below <strong id="util-threshold-val">74%</strong></label>
+            <input id="util-threshold" type="range" min="65" max="85" value="74">
+          </div>
+          <div class="range-row">
+            <label for="pipe-threshold">Pipeline alert below <strong id="pipe-threshold-val">20</strong> jobs</label>
+            <input id="pipe-threshold" type="range" min="10" max="28" value="20">
+          </div>
+          <ul class="alert-list" id="alert-list" aria-live="polite"></ul>
+        </section>
+      </div>
 
       <p class="fine-print">Lone Star Field Services is fictional. KPI, forecast, and alert values are synthetic sample data.</p>
       <div class="book-strip">

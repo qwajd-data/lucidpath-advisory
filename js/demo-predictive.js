@@ -47,6 +47,7 @@
       pipe: [8, 8, 7, 9, 10, 9, 10, 11]
     }
   };
+  DATA.priority = DATA.plus;
 
   var FORECAST = {
     revenue: { hist: [84, 86, 88, 87, 91, 94, 92, 97], pred: [99, 101, 100, 104, 106, 107], actual: [98, 100, 102, 103, 105, 108], mape: "4.1%" },
@@ -54,7 +55,7 @@
     churn: { hist: [6.4, 6.1, 6.3, 5.9, 5.8, 5.6, 5.7, 5.4], pred: [5.3, 5.2, 5.1, 5.0, 4.9, 4.8], actual: [5.4, 5.1, 5.2, 4.9, 5.0, 4.7], mape: "5.0%" }
   };
 
-  var state = { tab: "overview", range: "8w", segment: "all", view: "kpi", target: "revenue", dash: "region" };
+  var state = { tab: "overview", range: "8w", segment: "all", view: "kpi", target: "revenue", forecastSeg: "all", dash: "region" };
 
   function slice(values) {
     return state.range === "4w" ? values.slice(-4) : values;
@@ -97,8 +98,19 @@
     }
   }
 
+  function scaleForecast(pack) {
+    var factor = { all: 1, north: 0.34, gulf: 0.4, hvac: 0.51 }[state.forecastSeg] || 1;
+    function scale(values) { return values.map(function (v) { return Math.round(v * factor * 10) / 10; }); }
+    return {
+      hist: scale(pack.hist),
+      pred: scale(pack.pred),
+      actual: scale(pack.actual),
+      mape: pack.mape
+    };
+  }
+
   function renderForecast() {
-    var pack = FORECAST[state.target];
+    var pack = scaleForecast(FORECAST[state.target]);
     var hist = pack.hist;
     var pred = pack.pred;
     var last = hist[hist.length - 1];
@@ -114,7 +126,7 @@
       { values: actualLine, color: "#0f766e" },
       { values: forecastLine, color: "#d97706" }
     ], { bandHigh: high, bandLow: low, label: "Sample 90-day forecast for " + state.target });
-    svg.setAttribute("aria-label", "Sample 90-day forecast for " + state.target);
+    svg.setAttribute("aria-label", "Sample 90-day forecast for " + state.target + (state.forecastSeg === "all" ? "" : " · " + state.forecastSeg));
     D.chartTable(svg, "Sample 90-day forecast for " + state.target, ["Point", "Historical", "Forecast"], hist.map(function (v, i) {
       return ["H" + (i + 1), String(v), "—"];
     }).concat(pred.map(function (v, i) {
@@ -173,25 +185,114 @@
     renderKpis();
   }
 
-  function onTier(tier) {
-    if (tier === "starter") state.view = "kpi";
-    D.$("#view-kpi").hidden = state.view !== "kpi";
-    D.$("#view-forecast").hidden = state.view !== "forecast" || tier === "starter";
-    D.$all("[data-view]").forEach(function (btn) {
-      btn.hidden = tier === "starter" && btn.getAttribute("data-view") !== "kpi";
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-view") === state.view ? "true" : "false");
+  function renderSegmentKpis() {
+    var d = current();
+    if (D.$("#seg-jobs")) D.$("#seg-jobs").textContent = d.jobs[d.jobs.length - 1];
+    if (D.$("#seg-rev")) D.$("#seg-rev").textContent = d.revenue[d.revenue.length - 1];
+    if (D.$("#seg-util")) D.$("#seg-util").textContent = d.util[d.util.length - 1] + "%";
+    if (D.$("#seg-pipe")) D.$("#seg-pipe").textContent = d.pipe[d.pipe.length - 1];
+  }
+
+  function showView(tier) {
+    var allowed = { starter: ["kpi"], standard: ["kpi", "forecast"], pro: ["kpi", "forecast", "segments", "alerts"] }[tier] || ["kpi"];
+    if (allowed.indexOf(state.view) === -1) state.view = "kpi";
+    ["kpi", "forecast", "segments", "alerts"].forEach(function (name) {
+      var panel = D.$("#view-" + name);
+      if (panel) panel.hidden = state.view !== name;
     });
+    D.$all("[data-view]").forEach(function (btn) {
+      var name = btn.getAttribute("data-view");
+      if (btn.hasAttribute("data-min-tier")) {
+        btn.hidden = D.tierRank(tier) < D.tierRank(btn.getAttribute("data-min-tier"));
+      } else {
+        btn.hidden = allowed.indexOf(name) === -1;
+      }
+      btn.setAttribute("aria-pressed", name === state.view ? "true" : "false");
+    });
+  }
+
+  function renderPipeline(tier) {
+    var sources = D.$("#source-status");
+    var pipeline = D.$("#pipeline-status");
+    var refresh = D.$("#refresh-status");
+    if (tier === "starter") {
+      if (sources) sources.textContent = "Sources: sample warehouse and dispatch export.";
+      if (pipeline) pipeline.hidden = true;
+      if (refresh) refresh.textContent = "Scheduled refresh: last run 6:00 AM CT. Next run tomorrow 6:00 AM CT.";
+    } else if (tier === "standard") {
+      if (sources) sources.textContent = "Sources: sample warehouse, dispatch export, CRM extract, and weekly spreadsheet.";
+      if (pipeline) {
+        pipeline.hidden = false;
+        pipeline.textContent = "Data cleaning pipeline: missing weeks filled, region names standardized, and duplicate jobs removed.";
+      }
+      if (refresh) refresh.textContent = "Scheduled refresh: last run 6:00 AM CT. Next run tomorrow 6:00 AM CT.";
+    } else {
+      if (sources) sources.textContent = "Sources: warehouse, dispatch, CRM, spreadsheet, and field checklist extracts.";
+      if (pipeline) {
+        pipeline.hidden = false;
+        pipeline.textContent = "Automated data pipeline last completed at 6:00 AM CT. Forecast refresh is scheduled with the KPI run.";
+      }
+      if (refresh) refresh.textContent = "Automated refresh: last run 6:00 AM CT. Next run tomorrow 6:00 AM CT.";
+    }
+  }
+
+  function onTier(tier) {
+    if (tier === "starter") {
+      state.view = "kpi";
+      state.forecastSeg = "all";
+    }
+    if (tier !== "pro") state.forecastSeg = "all";
+    showView(tier);
+    renderPipeline(tier);
     renderKpis();
     if (tier !== "starter") renderForecast();
-    if (tier === "plus") renderAlerts();
+    if (tier === "pro") {
+      renderSegmentKpis();
+      renderAlerts();
+    }
+    var lead = D.$("#forecast-lead");
+    if (lead) {
+      lead.textContent = tier === "pro"
+        ? "Forecasting across multiple segments, with an accuracy back-test and automated refresh."
+        : "One forecasting model with an accuracy back-test on a holdout slice.";
+    }
   }
 
   function init() {
     var tiers = D.initTiers({
+      packages: {
+        starter: {
+          timeline: "Starter · 1–2 weeks",
+          items: [
+            "Up to 2 data sources",
+            "1 dashboard with up to 3 pages",
+            "KPI design workshop",
+            "Scheduled refresh"
+          ]
+        },
+        standard: {
+          timeline: "Standard · 3–4 weeks",
+          items: [
+            "Up to 4 data sources and up to 2 dashboards",
+            "Data cleaning pipeline",
+            "One forecasting model with an accuracy back-test",
+            "2 revisions and 1-hour training"
+          ]
+        },
+        pro: {
+          timeline: "Pro · 5–6 weeks",
+          items: [
+            "Multiple sources and up to 4 dashboards",
+            "Automated data pipeline",
+            "Forecasting across multiple segments",
+            "Automated forecast refresh and KPI threshold alerts"
+          ]
+        }
+      },
       unlock: {
-        starter: "<strong>KPIs:</strong> a three-tab KPI dashboard from two sample sources, with date and segment filters.",
-        standard: "<strong>Forecast:</strong> adds a 90-day forecast for revenue, demand, or churn, with a back-test panel.",
-        plus: "<strong>Alerts:</strong> segment dashboards and live KPI threshold alerts you can retune with a slider."
+        starter: "This sample is one KPI dashboard with three pages, two sources, and a scheduled refresh.",
+        standard: "This sample adds a second dashboard, a cleaning pipeline, and one back-tested forecast.",
+        pro: "This sample opens four dashboards, segment forecasts, automated refresh, and KPI threshold alerts."
       },
       onChange: onTier
     });
@@ -220,16 +321,27 @@
     D.$("#segment").addEventListener("change", function () {
       state.segment = D.$("#segment").value;
       renderKpis();
-      if (tiers.get() === "plus") renderAlerts();
+      if (tiers.get() === "pro") {
+        renderAlerts();
+        renderSegmentKpis();
+      }
     });
     D.$all("[data-view]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.view = btn.getAttribute("data-view");
-        D.$("#view-kpi").hidden = state.view !== "kpi";
-        D.$("#view-forecast").hidden = state.view !== "forecast";
-        D.$all("[data-view]").forEach(function (b) {
+        showView(tiers.get());
+        if (state.view === "forecast") renderForecast();
+        if (state.view === "segments") renderSegmentKpis();
+        if (state.view === "alerts") renderAlerts();
+      });
+    });
+    D.$all("[data-forecast-seg]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.forecastSeg = btn.getAttribute("data-forecast-seg");
+        D.$all("[data-forecast-seg]").forEach(function (b) {
           b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         });
+        renderForecast();
       });
     });
     D.$all("[data-target]").forEach(function (btn) {
@@ -245,6 +357,7 @@
       btn.addEventListener("click", function () {
         state.segment = btn.getAttribute("data-plus-seg");
         D.$("#segment").value = ["all", "north", "gulf"].indexOf(state.segment) !== -1 ? state.segment : "all";
+        renderSegmentKpis();
         D.$all("[data-plus-seg]").forEach(function (b) {
           b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         });
@@ -257,7 +370,10 @@
       if (el) el.addEventListener("input", renderAlerts);
     });
     D.$("#refresh-btn").addEventListener("click", function () {
-      D.$("#refresh-status").textContent = "Refreshed just now from the sample warehouse and dispatch export. Next scheduled run: tomorrow 6:00 AM CT.";
+      var tier = tiers.get();
+      D.$("#refresh-status").textContent = tier === "pro"
+        ? "Automated refresh just ran across the sample sources. Next scheduled run: tomorrow 6:00 AM CT."
+        : "Refreshed just now from the sample sources. Next scheduled run: tomorrow 6:00 AM CT.";
     });
     setTab("overview");
     onTier(tiers.get());

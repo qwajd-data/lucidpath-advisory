@@ -228,7 +228,7 @@
         },
         {
           id: "stores",
-          label: "Do you already have Apple Developer ($99/yr) and Google Play ($25) accounts under your business?",
+          label: "Do you already have Apple Developer and Google Play accounts under your business?",
           type: "choice",
           required: true,
           options: ["Yes, both", "One of them", "Neither yet — need guidance"]

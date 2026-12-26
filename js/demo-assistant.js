@@ -40,7 +40,7 @@
   var state = { role: "executive", filter: "all", log: [] };
 
   function allowedDoc(doc, tier) {
-    if (tier !== "plus") return true;
+    if (tier !== "pro") return true;
     return ROLE_ACCESS[state.role].libs.indexOf(doc.lib) !== -1;
   }
 
@@ -110,18 +110,18 @@
     var wantsOverdue = /overdue|past due|collections|hold/.test(q);
     var wantsPolicy = /escalat|policy|handbook|sop|checklist|onboard/.test(q);
 
-    if (tier === "plus" && wantsOverdue && ROLE_ACCESS[state.role].libs.indexOf("finance") === -1 && state.role === "operations") {
+    if (tier === "pro" && wantsOverdue && ROLE_ACCESS[state.role].libs.indexOf("finance") === -1 && state.role === "operations") {
       addMsg("bot", "Operations can see the dispatch side of an account, but invoice aging sits with Finance. Switch to Finance or Executive to open that source. Sample restriction for this fictional company.");
       addLog("Restricted overdue lookup for Operations");
       return;
     }
-    if (tier === "plus" && /credit hold|lift a hold/.test(q) && state.role !== "executive" && state.role !== "finance") {
+    if (tier === "pro" && /credit hold|lift a hold/.test(q) && state.role !== "executive" && state.role !== "finance") {
       addMsg("bot", "Credit-hold rules are limited to Finance and Executive in this sample. Operations does not receive that document.");
       addLog("Restricted credit-hold lookup");
       return;
     }
 
-    if ((tier === "standard" || tier === "plus") && wantsOverdue) {
+    if ((tier === "standard" || tier === "pro") && wantsOverdue) {
       var overdue = ACCOUNTS.filter(function (a) { return a.status === "overdue"; });
       var policy = DOCS.filter(function (d) { return d.id === "escalate"; })[0];
       D.$("#query-box").hidden = false;
@@ -175,13 +175,16 @@
       li.appendChild(btn);
       list.appendChild(li);
     });
-    D.$("#lib-count").textContent = DOCS.filter(function (d) { return allowedDoc(d, tier); }).length + " sample documents in view";
+    var visible = DOCS.filter(function (d) { return allowedDoc(d, tier); }).length;
+    D.$("#lib-count").textContent = tier === "pro"
+      ? "3 sample libraries · " + visible + " documents in view for this role"
+      : visible + " sample documents in view";
   }
 
   function onTier(tier) {
     renderLibrary(tier);
     renderTable();
-    if (tier !== "plus") state.role = "executive";
+    if (tier !== "pro") state.role = "executive";
     var roleNote = D.$("#role-note");
     if (roleNote) {
       roleNote.textContent = "Signed in as " + ROLE_ACCESS[state.role].label + ". Libraries: " + ROLE_ACCESS[state.role].libs.join(", ") + ".";
@@ -191,7 +194,7 @@
       operations: ["dispatch", "inventory"],
       finance: ["invoices"]
     };
-    var allowed = tier === "plus" ? sourceAccess[state.role] : ["invoices"];
+    var allowed = tier === "pro" ? sourceAccess[state.role] : ["invoices"];
     D.$all("[data-source-tab]").forEach(function (btn) {
       var name = btn.getAttribute("data-source-tab");
       btn.hidden = allowed.indexOf(name) === -1;
@@ -208,10 +211,39 @@
 
   function init() {
     var tiers = D.initTiers({
+      packages: {
+        starter: {
+          timeline: "Starter · 2 weeks",
+          items: [
+            "Up to about 50 documents",
+            "One interface, as a web chat or an internal page",
+            "Answer citations",
+            "Test set of 20 questions"
+          ]
+        },
+        standard: {
+          timeline: "Standard · 3–4 weeks",
+          items: [
+            "Document library plus 1 structured data source, such as SQL, a CRM export, or spreadsheets",
+            "Natural-language queries on structured data",
+            "Test set of 50 questions",
+            "Usage logging"
+          ]
+        },
+        pro: {
+          timeline: "Pro · 5–6 weeks",
+          items: [
+            "Multiple document libraries plus up to 3 data sources",
+            "Role-based access",
+            "Executive-summary generation from reports",
+            "Monitoring and 30-day optimization"
+          ]
+        }
+      },
       unlock: {
-        starter: "<strong>Chat:</strong> private chat over a 50-document sample library, with citations and keyword search.",
-        standard: "<strong>Accounts:</strong> adds a filterable accounts table, hybrid questions, the generated query, and a usage log.",
-        plus: "<strong>Roles:</strong> role-scoped libraries, restricted answers, invoices plus dispatch and inventory, and a one-click executive summary."
+        starter: "This sample is a private chat over 50 documents, with citations and a 20-question test set.",
+        standard: "This sample adds one structured data source, natural-language account questions, a 50-question test set, and a usage log.",
+        pro: "This sample adds role-based libraries, up to three data sources, an executive summary, and monitoring."
       },
       onChange: onTier
     });
@@ -265,7 +297,7 @@
     var summaryBtn = D.$("#exec-summary");
     if (summaryBtn) {
       summaryBtn.addEventListener("click", function () {
-        if (tiers.get() === "plus" && state.role !== "executive") {
+        if (tiers.get() === "pro" && state.role !== "executive") {
           D.$("#exec-output").hidden = false;
           D.$("#exec-output").textContent = "Executive summaries are limited to the Executive role in this sample.";
           return;
