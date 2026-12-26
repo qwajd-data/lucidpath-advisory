@@ -316,7 +316,7 @@ main:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .offer h2, .offer h3 { margin-top: 0; font-size: 1.3rem; line-height: 1.25; letter-spacing: -.01em; }
 .offer-desc { margin-top: .8rem; color: var(--text-soft); }
 .offer-problem { margin-top: .75rem; font-size: .95rem; color: var(--text-soft); }
-.offer-problem span { font-weight: 600; color: var(--amber); margin-right: .25rem; }
+.offer-problem span { font-weight: 600; color: var(--text); margin-right: .25rem; }
 
 .retainer ul { margin-top: .7rem; display: grid; gap: .4rem; }
 .retainer li { position: relative; padding-left: 1.25rem; font-size: .9rem; color: var(--text-soft); line-height: 1.5; }
