@@ -6,7 +6,7 @@
   <script>document.documentElement.classList.remove("no-js");</script>
 
   <title>Business Websites demo | Lucid Path Advisory</title>
-  <meta name="description" content="Interactive website preview for a fictional Houston HVAC shop. Switch Starter, Standard, and Pro, toggle desktop and mobile, and try the sample quote form.">
+  <meta name="description" content="Interactive website preview for a fictional Houston HVAC shop. Toggle desktop and mobile, and try the sample quote form.">
   <meta name="author" content="Qaseem Wajd">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://lucidpathadvisory.com/demos/business-websites.html">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lucid Path Advisory">
   <meta property="og:title" content="Business Websites demo | Lucid Path Advisory">
-  <meta property="og:description" content="Interactive website preview for a fictional Houston HVAC shop. Switch Starter, Standard, and Pro, toggle desktop and mobile, and try the sample quote form.">
+  <meta property="og:description" content="Interactive website preview for a fictional Houston HVAC shop. Toggle desktop and mobile, and try the sample quote form.">
   <meta property="og:url" content="https://lucidpathadvisory.com/demos/business-websites.html">
   <meta property="og:image" content="https://lucidpathadvisory.com/assets/img/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
@@ -99,19 +99,18 @@
       <a class="demo-back" href="../demos.html">← All demos</a>
       <div class="section-head">
         <div class="demo-kicker">
-          <p class="eyebrow">Offer 05 · Business Websites</p>
           <span class="sample-pill">Synthetic sample data</span>
         </div>
         <h1>Click through a sample shop site as the scope grows</h1>
-        <p class="section-lead">Westheimer Climate Co. is a fictional Houston HVAC shop. Switch Desktop or Mobile, move between pages, and send a sample quote. Higher tiers add booking, metadata, and a calculator. The sample is built to WCAG 2.1 AA.</p>
+        <p class="section-lead">Westheimer Climate Co. is a fictional Houston HVAC shop. Switch Desktop or Mobile, move between pages, and send a sample quote.</p>
         <p class="section-lead"><a href="business-website/index.html">Open full standalone mockup</a></p>
       </div>
 
       <div class="tier-bar">
-        <div class="tier-switch" role="tablist" aria-label="Offer tier">
-          <button type="button" role="tab" data-tier="starter" aria-selected="true">Starter</button>
-          <button type="button" role="tab" data-tier="standard" aria-selected="false">Standard</button>
-          <button type="button" role="tab" data-tier="pro" aria-selected="false">Pro</button>
+        <div class="tier-switch" role="tablist" aria-label="Demo scope">
+          <button type="button" role="tab" data-tier="starter" aria-selected="true">Pages</button>
+          <button type="button" role="tab" data-tier="standard" aria-selected="false">Booking</button>
+          <button type="button" role="tab" data-tier="pro" aria-selected="false">Tools</button>
         </div>
         <p class="unlock-bar" id="unlock-copy"></p>
       </div>
@@ -232,9 +231,8 @@
     <div class="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-title">
       <div class="booking-head">
         <div>
-          <p class="eyebrow">Consultation</p>
           <h2 id="booking-title">Book a 20-minute call</h2>
-          <p>Pick a weekday and time in Central Time, then share a phone number so we can confirm by call or text.</p>
+          <p>Weekdays, Central Time. We confirm by call or text.</p>
         </div>
         <button class="booking-close" type="button" data-booking-close aria-label="Close booking calendar">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -248,7 +246,7 @@
           <form class="booking-layout" id="booking-form" novalidate>
             <div class="booking-panel">
               <h3>Choose a date</h3>
-              <p class="booking-tz">Times shown in CT (America/Chicago)</p>
+              <p class="booking-tz">Central Time</p>
               <div class="booking-cal-nav">
                 <button type="button" id="booking-cal-prev" aria-label="Previous month">‹</button>
                 <p id="booking-cal-label">Month</p>
@@ -273,17 +271,17 @@
                 <input type="text" id="booking-honey" name="_honey" tabindex="-1" autocomplete="off">
               </div>
               <div class="booking-field">
-                <label for="booking-name">Full name <span class="req">Required</span></label>
+                <label for="booking-name">Full name <span class="req">(required)</span></label>
                 <input id="booking-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="booking-name-error">
                 <p class="booking-error" id="booking-name-error" role="status"></p>
               </div>
               <div class="booking-field">
-                <label for="booking-email">Work email <span class="req">Required</span></label>
+                <label for="booking-email">Work email <span class="req">(required)</span></label>
                 <input id="booking-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="booking-email-error">
                 <p class="booking-error" id="booking-email-error" role="status"></p>
               </div>
               <div class="booking-field">
-                <label for="booking-phone">Phone number <span class="req">Required</span></label>
+                <label for="booking-phone">Phone number <span class="req">(required)</span></label>
                 <input id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(713) 555-0148" required aria-required="true" aria-describedby="booking-phone-error">
                 <p class="booking-error" id="booking-phone-error" role="status"></p>
               </div>
@@ -292,15 +290,15 @@
                 <input id="booking-company" name="company" type="text" autocomplete="organization">
               </div>
               <div class="booking-field">
-                <label for="booking-topic">Topic / service interest <span class="req">Required</span></label>
+                <label for="booking-topic">Topic / service interest <span class="req">(required)</span></label>
                 <select id="booking-topic" name="topic" required aria-required="true" aria-describedby="booking-topic-error">
                   <option value="consultation">Free 20-minute consultation</option>
                   <option value="demo">Product demo</option>
-                  <option value="offer-01">Offer 01 · AI Report &amp; Insight Automation</option>
-                  <option value="offer-02">Offer 02 · Internal AI Assistant over Company Docs &amp; Data</option>
-                  <option value="offer-03">Offer 03 · Dashboard + Forecasting Setup</option>
-                  <option value="offer-04">Offer 04 · Website to App</option>
-                  <option value="offer-05">Offer 05 · Business Websites</option>
+                  <option value="offer-01">AI Report &amp; Insight Automation</option>
+                  <option value="offer-02">Internal AI Assistant</option>
+                  <option value="offer-03">Dashboard + Forecasting Setup</option>
+                  <option value="offer-04">Website to App</option>
+                  <option value="offer-05">Business Websites</option>
                   <option value="security-audit">Security Audit / Check-Up</option>
                   <option value="security-founders">Founders · AI App Security Check-Up</option>
                   <option value="security-lockdown">Small Business · Full Security Lockdown</option>

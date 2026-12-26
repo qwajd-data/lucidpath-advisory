@@ -1,9 +1,7 @@
 /* Intake page. Visual tokens, type, and buttons come from css/styles.css. */
 
 .intake-page {
-  background:
-    radial-gradient(46% 32% at 50% -6%, rgba(45, 212, 191, .12), transparent 70%),
-    #ffffff;
+  background: #ffffff;
 }
 
 .intake-page fieldset {
@@ -50,10 +48,10 @@
 .intake-main { padding: 1.6rem 0 2.5rem; }
 
 .intake-intro h1 {
-  margin-top: .75rem;
+  margin-top: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.05rem, 4.6vw, 3.05rem);
+  font-size: clamp(1.7rem, 3.4vw, 2.25rem);
   line-height: 1.12;
   letter-spacing: -.02em;
   font-variation-settings: "opsz" 144, "SOFT" 30;
@@ -68,12 +66,13 @@
 }
 
 .intake-card {
-  margin-top: 1.45rem;
-  padding: 1.15rem 1rem 1.25rem;
-  border-radius: var(--radius-lg);
-  background: #ffffff;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
+  margin-top: 1.25rem;
+  padding: 1.15rem 0 1.25rem;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border);
+  box-shadow: none;
   scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
@@ -158,10 +157,10 @@
 .progress button[aria-current="step"] { color: var(--accent-ink); }
 
 .progress button[aria-current="step"] .progress-index {
-  background: linear-gradient(135deg, #5eead4, #14b8a6);
+  background: var(--accent);
   border-color: transparent;
-  color: var(--accent-ink);
-  box-shadow: 0 0 0 4px var(--accent-soft);
+  color: #ffffff;
+  box-shadow: none;
 }
 
 .step-title {
@@ -215,10 +214,10 @@
 
 .req,
 .opt {
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .req { color: var(--accent); }
@@ -342,7 +341,7 @@
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
-.service-card.is-selected { box-shadow: var(--shadow-glow); }
+.service-card.is-selected { box-shadow: none; }
 
 .choice:focus-within,
 .service-card:focus-within {
@@ -458,15 +457,15 @@
 }
 
 .confirm-mark {
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   margin-bottom: .9rem;
   display: grid;
   place-items: center;
-  border-radius: 16px;
-  color: var(--accent-ink);
-  background: linear-gradient(135deg, #5eead4, #14b8a6);
-  box-shadow: 0 10px 24px -12px rgba(13, 148, 136, .85);
+  border-radius: var(--radius);
+  color: #ffffff;
+  background: var(--accent);
+  box-shadow: none;
 }
 
 .confirm-mark svg { width: 26px; height: 26px; }
@@ -533,7 +532,7 @@
 
 @media (min-width: 720px) {
   .intake-main { padding: 2.6rem 0 3.25rem; }
-  .intake-card { margin-top: 1.7rem; padding: 1.6rem 1.6rem 1.45rem; }
+  .intake-card { margin-top: 1.4rem; padding: 1.35rem 0 1.25rem; }
   .field-grid.two { grid-template-columns: 1fr 1fr; }
 }
 

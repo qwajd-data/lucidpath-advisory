@@ -40,9 +40,7 @@ body {
   font-size: 1.02rem;
   line-height: 1.65;
   color: var(--ink);
-  background:
-    radial-gradient(1200px 480px at 10% -10%, rgba(196, 165, 116, 0.18), transparent 55%),
-    var(--paper);
+  background: var(--paper);
   -webkit-font-smoothing: antialiased;
 }
 body.nav-open { overflow: hidden; }

@@ -9,9 +9,9 @@
 }
 .sample-pill {
   display: inline-flex; align-items: center;
-  padding: .22rem .65rem; border-radius: 999px;
-  font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--accent-ink); background: #f0fdfa; border: 1px solid rgba(15, 118, 110, .28);
+  padding: 0; border-radius: 0;
+  font-size: .88rem; font-weight: 500; letter-spacing: 0; text-transform: none;
+  color: var(--text-muted); background: none; border: 0;
 }
 .demo-back {
   display: inline-flex; align-items: center; gap: .35rem;
@@ -19,32 +19,33 @@
 }
 
 .tier-bar {
-  display: grid; gap: .85rem;
+  display: grid; gap: .7rem;
   margin: 0 0 1.25rem;
-  padding: 1rem 1.05rem;
-  border-radius: var(--radius);
-  background: #ffffff;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 .tier-switch {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem;
-  padding: .3rem; border-radius: 999px;
-  background: #f3f7f8; border: 1px solid var(--border);
+  padding: 0; border-radius: 0;
+  background: transparent; border: 0;
 }
 .tier-switch button {
-  appearance: none; border: 0; background: transparent; cursor: pointer;
-  min-height: 44px; padding: .55rem .4rem; border-radius: 999px;
-  font: inherit; font-weight: 700; font-size: .92rem; color: var(--text-soft);
+  appearance: none; border: 1px solid var(--border-strong); background: #fff; cursor: pointer;
+  min-height: 44px; padding: .55rem .4rem; border-radius: var(--radius);
+  font: inherit; font-weight: 600; font-size: .92rem; color: var(--text-soft);
 }
 .tier-switch button[aria-selected="true"] {
-  background: linear-gradient(135deg, #5eead4, #14b8a6);
-  color: var(--accent-ink);
-  box-shadow: 0 8px 18px -12px rgba(13, 148, 136, .9);
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: none;
 }
 .unlock-bar {
-  margin: 0; padding: .75rem .9rem; border-radius: 12px;
-  background: #f0fdfa; border-left: 3px solid var(--accent);
+  margin: 0; padding: 0;
+  background: none; border: 0;
   color: var(--text-soft); font-size: .95rem;
 }
 .unlock-bar strong { color: var(--text); }
@@ -57,7 +58,7 @@
   border-radius: var(--radius);
   background: #ffffff;
   border: 1px solid var(--border);
-  box-shadow: var(--shadow);
+  box-shadow: none;
 }
 .panel h2, .panel h3 { font-size: 1.05rem; letter-spacing: -.01em; }
 .panel-lead { margin-top: .35rem; color: var(--text-soft); font-size: .92rem; }
@@ -66,8 +67,8 @@
 .field-grid { display: grid; gap: .75rem; margin-top: .9rem; }
 .demo-field { display: grid; gap: .3rem; }
 .demo-field label, .demo-label {
-  font-size: .78rem; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--text-muted);
+  font-size: .88rem; font-weight: 600; letter-spacing: 0;
+  text-transform: none; color: var(--text);
 }
 .demo-field .req { color: var(--accent); }
 .demo-field input, .demo-field select, .demo-field textarea,
@@ -83,16 +84,18 @@
 }
 .choice, .chip, .seg, .tab-btn {
   appearance: none; cursor: pointer;
-  min-height: 44px; padding: .48rem .8rem; border-radius: 999px;
+  min-height: 44px; padding: .48rem .8rem; border-radius: var(--radius);
   border: 1px solid var(--border-strong); background: #fff;
   color: var(--text); font: inherit; font-size: .88rem; font-weight: 600;
 }
 .choice[aria-pressed="true"], .chip.is-on, .chip[aria-pressed="true"], .seg[aria-pressed="true"],
-.tab-btn[aria-selected="true"] {
-  border-color: transparent;
-  background: linear-gradient(135deg, #5eead4, #14b8a6);
-  color: var(--accent-ink);
+.tab-btn[aria-selected="true"],
+.choice:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
 }
+.choice:has(input:checked) input { accent-color: #ffffff; }
 .choice:disabled, .chip:disabled {
   opacity: .45; cursor: not-allowed;
 }
@@ -138,7 +141,7 @@
   padding: .85rem .9rem; border-radius: 14px;
   background: #f6fbfb; border: 1px solid var(--border);
 }
-.kpi-k { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.kpi-k { font-size: .82rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
 .kpi-v { margin-top: .2rem; font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; color: var(--accent); }
 .kpi-s { font-size: .8rem; color: var(--text-soft); }
 
@@ -152,7 +155,7 @@
 .table-wrap { overflow-x: auto; margin-top: .75rem; -webkit-overflow-scrolling: touch; }
 .demo-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
 .demo-table th, .demo-table td { padding: .55rem .5rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-.demo-table th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.demo-table th { font-size: .82rem; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
 .tag-pill {
   display: inline-flex; padding: .12rem .45rem; border-radius: 999px;
   font-size: .72rem; font-weight: 700;
@@ -368,7 +371,7 @@
   margin-top: .7rem; padding: .75rem; border-radius: 12px;
   background: #f8fafc; border: 1px solid var(--border); font-size: .82rem;
 }
-.seo-box dt { font-weight: 700; color: var(--text-muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+.seo-box dt { font-weight: 600; color: var(--text-muted); font-size: .82rem; letter-spacing: 0; text-transform: none; }
 .seo-box dd { margin: .1rem 0 .5rem; }
 .qa-widget {
   position: sticky; bottom: 8px; margin: .8rem .9rem 0;
@@ -392,13 +395,7 @@
 }
 
 .demo-shot-mock {
-  aspect-ratio: 16 / 10;
-  display: grid; place-items: center;
-  background:
-    radial-gradient(70% 80% at 100% 0%, rgba(45, 212, 191, .22), transparent 55%),
-    linear-gradient(180deg, #f8fffe, #eef6f6);
-  border-bottom: 1px solid var(--border);
-  padding: 1.1rem;
+  display: none;
 }
 .mock-browser {
   width: min(100%, 340px); border-radius: 12px; overflow: hidden;

@@ -209,9 +209,9 @@
   function init() {
     var tiers = D.initTiers({
       unlock: {
-        starter: "<strong>Starter:</strong> private chat over a 50-document sample library, with citations and keyword search.",
-        standard: "<strong>Standard:</strong> adds a filterable accounts table, hybrid questions, the generated query, and a usage log.",
-        plus: "<strong>Plus:</strong> role-scoped libraries, restricted answers, invoices plus dispatch and inventory, and a one-click executive summary."
+        starter: "<strong>Chat:</strong> private chat over a 50-document sample library, with citations and keyword search.",
+        standard: "<strong>Accounts:</strong> adds a filterable accounts table, hybrid questions, the generated query, and a usage log.",
+        plus: "<strong>Roles:</strong> role-scoped libraries, restricted answers, invoices plus dispatch and inventory, and a one-click executive summary."
       },
       onChange: onTier
     });

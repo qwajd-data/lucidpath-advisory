@@ -113,7 +113,6 @@
     <section class="section" aria-labelledby="a11y-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Accessibility</p>
           <h1 id="a11y-title">Accessibility statement</h1>
           <p class="section-lead">Lucid Path Advisory wants this website to work for as many people as possible, including people who use a keyboard, screen reader, zoom, or reduced motion.</p>
         </div>
@@ -196,9 +195,8 @@
     <div class="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-title">
       <div class="booking-head">
         <div>
-          <p class="eyebrow">Consultation</p>
           <h2 id="booking-title">Book a 20-minute call</h2>
-          <p>Pick a weekday and time in Central Time, then share a phone number so we can confirm by call or text.</p>
+          <p>Weekdays, Central Time. We confirm by call or text.</p>
         </div>
         <button class="booking-close" type="button" data-booking-close aria-label="Close booking calendar">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -212,7 +210,7 @@
           <form class="booking-layout" id="booking-form" novalidate>
             <div class="booking-panel">
               <h3>Choose a date</h3>
-              <p class="booking-tz">Times shown in CT (America/Chicago)</p>
+              <p class="booking-tz">Central Time</p>
               <div class="booking-cal-nav">
                 <button type="button" id="booking-cal-prev" aria-label="Previous month">‹</button>
                 <p id="booking-cal-label">Month</p>
@@ -237,17 +235,17 @@
                 <input type="text" id="booking-honey" name="_honey" tabindex="-1" autocomplete="off">
               </div>
               <div class="booking-field">
-                <label for="booking-name">Full name <span class="req">Required</span></label>
+                <label for="booking-name">Full name <span class="req">(required)</span></label>
                 <input id="booking-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="booking-name-error">
                 <p class="booking-error" id="booking-name-error" role="status"></p>
               </div>
               <div class="booking-field">
-                <label for="booking-email">Work email <span class="req">Required</span></label>
+                <label for="booking-email">Work email <span class="req">(required)</span></label>
                 <input id="booking-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="booking-email-error">
                 <p class="booking-error" id="booking-email-error" role="status"></p>
               </div>
               <div class="booking-field">
-                <label for="booking-phone">Phone number <span class="req">Required</span></label>
+                <label for="booking-phone">Phone number <span class="req">(required)</span></label>
                 <input id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(713) 555-0148" required aria-required="true" aria-describedby="booking-phone-error">
                 <p class="booking-error" id="booking-phone-error" role="status"></p>
               </div>
@@ -256,15 +254,15 @@
                 <input id="booking-company" name="company" type="text" autocomplete="organization">
               </div>
               <div class="booking-field">
-                <label for="booking-topic">Topic / service interest <span class="req">Required</span></label>
+                <label for="booking-topic">Topic / service interest <span class="req">(required)</span></label>
                 <select id="booking-topic" name="topic" required aria-required="true" aria-describedby="booking-topic-error">
                   <option value="consultation">Free 20-minute consultation</option>
                   <option value="demo">Product demo</option>
-                  <option value="offer-01">Offer 01 · AI Report &amp; Insight Automation</option>
-                  <option value="offer-02">Offer 02 · Internal AI Assistant over Company Docs &amp; Data</option>
-                  <option value="offer-03">Offer 03 · Dashboard + Forecasting Setup</option>
-                  <option value="offer-04">Offer 04 · Website to App</option>
-                  <option value="offer-05">Offer 05 · Business Websites</option>
+                  <option value="offer-01">AI Report &amp; Insight Automation</option>
+                  <option value="offer-02">Internal AI Assistant</option>
+                  <option value="offer-03">Dashboard + Forecasting Setup</option>
+                  <option value="offer-04">Website to App</option>
+                  <option value="offer-05">Business Websites</option>
                   <option value="security-audit">Security Audit / Check-Up</option>
                   <option value="security-founders">Founders · AI App Security Check-Up</option>
                   <option value="security-lockdown">Small Business · Full Security Lockdown</option>

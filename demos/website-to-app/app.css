@@ -44,10 +44,7 @@ body {
   font-size: 16px;
   line-height: 1.5;
   color: var(--ink);
-  background:
-    radial-gradient(70% 50% at 100% 0%, rgba(45, 212, 191, .22), transparent 55%),
-    radial-gradient(50% 40% at 0% 100%, rgba(15, 118, 110, .08), transparent 50%),
-    #f3f7f8;
+  background: #f3f7f8;
   overflow-x: clip;
 }
 img, svg { display: block; max-width: 100%; }
@@ -161,13 +158,14 @@ h1 {
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 16px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  padding: .85rem 1.3rem; border-radius: 999px; font-weight: 600; font-size: .98rem; line-height: 1;
-  text-decoration: none; color: var(--accent-ink);
-  background: linear-gradient(135deg, #5eead4, #14b8a6);
-  box-shadow: 0 10px 24px -12px rgba(13, 148, 136, .85);
+  min-height: 44px;
+  padding: .7rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: .95rem; line-height: 1;
+  text-decoration: none; color: #ffffff;
+  background: var(--accent);
+  box-shadow: none;
 }
 .btn svg { width: 18px; height: 18px; }
-.btn:hover { transform: translateY(-2px); }
+.btn:hover { background: #0c5f59; }
 .text-link { color: var(--accent); font-weight: 600; text-decoration: none; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .noscript { margin-top: 12px; color: var(--clay); font-size: 14px; }
