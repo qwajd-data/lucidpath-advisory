@@ -91,7 +91,7 @@
     var tiers = D.initTiers({
       packages: {
         starter: {
-          timeline: "Starter · delivered in about 1 week",
+          timeline: "Starter · delivered in 3–4 days",
           items: [
             "Modern 1–5 page mobile-friendly site with a contact or quote form and basic SEO",
             "Can be built from an Instagram, Facebook, or LinkedIn page, with a mockup shown first",
@@ -99,7 +99,7 @@
           ]
         },
         standard: {
-          timeline: "Standard · delivered in 1–2 weeks",
+          timeline: "Standard · delivered in 4–7 days",
           items: [
             "6–10 page custom site",
             "Online booking or intake forms",
@@ -107,7 +107,7 @@
           ]
         },
         pro: {
-          timeline: "Pro · delivered in about 2 weeks",
+          timeline: "Pro · delivered in about 1 week",
           items: [
             "Full custom site with a built-in AI Q&A assistant",
             "Calendar or CRM integration",

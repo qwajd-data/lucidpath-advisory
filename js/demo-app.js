@@ -118,7 +118,7 @@
       defaultTier: "starter",
       packages: {
         starter: {
-          timeline: "Starter · built in 2–3 weeks",
+          timeline: "Starter · built in 1–1.5 weeks",
           items: [
             "Your site rebuilt as an iPhone and Android app with your branding and push notifications",
             "Submitted to both stores",

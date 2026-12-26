@@ -213,7 +213,7 @@
     var tiers = D.initTiers({
       packages: {
         starter: {
-          timeline: "Starter · 1–2 weeks",
+          timeline: "Starter · 3–5 days",
           items: [
             "One text source and one summary template",
             "Pilot pipeline with a prompt and style guide matched to your report voice",
@@ -222,7 +222,7 @@
           ]
         },
         standard: {
-          timeline: "Standard · 3–4 weeks",
+          timeline: "Standard · 1.5–2 weeks",
           items: [
             "Up to 3 sources and up to 3 templates",
             "Scheduled daily or weekly runs",
@@ -231,7 +231,7 @@
           ]
         },
         pro: {
-          timeline: "Pro · 4–6 weeks",
+          timeline: "Pro · 2–3 weeks",
           items: [
             "Up to 5 sources, plus theme and sentiment tagging",
             "Trend and theme extraction across time",
