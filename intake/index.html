@@ -44,9 +44,8 @@
       <p class="sr-only" id="intake-live" aria-live="polite"></p>
 
       <div class="intake-intro" id="intake-intro">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Client intake</p>
         <h1>Tell us what you need.</h1>
-        <p class="lede">A few questions so we can scope the right project. It takes about three minutes, and your answers go straight to Qaseem.</p>
+        <p class="lede">About three minutes. Your answers go to Qaseem.</p>
       </div>
 
       <div class="intake-card" id="intake-card">
@@ -92,36 +91,35 @@
 
             <section data-step="1" id="step-contact" aria-labelledby="contact-title">
               <h2 class="step-title" id="contact-title" tabindex="-1">How can we reach you?</h2>
-              <p class="step-lead">We use this only to reply about your project.</p>
               <p class="preselect" id="preselect-note" hidden></p>
 
               <div class="fields">
                 <div class="field-grid two">
                   <div class="field">
-                    <label for="intake-name">Full name <span class="req">Required</span></label>
+                    <label for="intake-name">Full name <span class="req">(required)</span></label>
                     <input id="intake-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="intake-name-error">
                     <p class="field-error" id="intake-name-error"></p>
                   </div>
                   <div class="field">
-                    <label for="intake-email">Work email <span class="req">Required</span></label>
+                    <label for="intake-email">Work email <span class="req">(required)</span></label>
                     <input id="intake-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="160" required aria-describedby="intake-email-error">
                     <p class="field-error" id="intake-email-error"></p>
                   </div>
                 </div>
                 <div class="field-grid two">
                   <div class="field">
-                    <label for="intake-company">Company name <span class="req">Required</span></label>
+                    <label for="intake-company">Company name <span class="req">(required)</span></label>
                     <input id="intake-company" name="company" type="text" autocomplete="organization" maxlength="160" required aria-describedby="intake-company-error">
                     <p class="field-error" id="intake-company-error"></p>
                   </div>
                   <div class="field">
-                    <label for="intake-role">Role / title <span class="opt">Optional</span></label>
+                    <label for="intake-role">Role / title <span class="opt">(optional)</span></label>
                     <input id="intake-role" name="role" type="text" autocomplete="organization-title" maxlength="120" aria-describedby="intake-role-error">
                     <p class="field-error" id="intake-role-error"></p>
                   </div>
                 </div>
                 <div class="field">
-                  <label for="intake-phone">Phone <span class="opt">Optional</span></label>
+                  <label for="intake-phone">Phone <span class="opt">(optional)</span></label>
                   <input id="intake-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="(713) 555-0148" aria-describedby="intake-phone-error">
                   <p class="field-error" id="intake-phone-error"></p>
                 </div>
@@ -130,7 +128,6 @@
 
             <section data-step="2" id="step-service" hidden aria-labelledby="service-title">
               <h2 class="step-title" id="service-title" tabindex="-1">Which service should we scope?</h2>
-              <p class="step-lead">Pick one. You can change it before you send.</p>
               <div class="choice-set" id="service-block">
                 <div class="service-list" id="service-list" role="radiogroup" aria-labelledby="service-title" aria-required="true" aria-describedby="service-error"></div>
                 <p class="field-error" id="service-error"></p>
@@ -145,15 +142,15 @@
 
             <section data-step="4" id="step-context" hidden aria-labelledby="context-title">
               <h2 class="step-title" id="context-title" tabindex="-1">Project context</h2>
-              <p class="step-lead">A few closing notes for every project.</p>
+             
               <div class="fields" id="context-fields">
                 <div class="field">
-                  <label for="intake-goal">What bottleneck or goal made you reach out right now? <span class="req">Required</span></label>
+                  <label for="intake-goal">What bottleneck or goal made you reach out right now? <span class="req">(required)</span></label>
                   <textarea id="intake-goal" name="goal" rows="5" maxlength="2000" required aria-describedby="intake-goal-error" placeholder="What is stuck right now, and what should be working?"></textarea>
                   <p class="field-error" id="intake-goal-error"></p>
                 </div>
                 <fieldset class="choice-set" id="timeline-block" aria-describedby="timeline-error">
-                  <legend>Target timeline <span class="req">Required</span></legend>
+                  <legend>Target timeline <span class="req">(required)</span></legend>
                   <div class="choices">
                     <label class="choice">
                       <input type="radio" name="timeline" value="ASAP / 1–2 weeks" required aria-describedby="timeline-error">
@@ -175,12 +172,12 @@
                   <p class="field-error" id="timeline-error"></p>
                 </fieldset>
                 <div class="field">
-                  <label for="intake-compliance">Any data residency, compliance, or account-ownership requirements? <span class="opt">Optional</span></label>
+                  <label for="intake-compliance">Any data residency, compliance, or account-ownership requirements? <span class="opt">(optional)</span></label>
                   <input id="intake-compliance" name="compliance" type="text" maxlength="240" placeholder="For example, data must stay in our Microsoft 365 tenant" aria-describedby="intake-compliance-error">
                   <p class="field-error" id="intake-compliance-error"></p>
                 </div>
                 <div class="field">
-                  <label for="intake-win">What does a clear win look like 30 days after launch? <span class="opt">Optional</span></label>
+                  <label for="intake-win">What does a clear win look like 30 days after launch? <span class="opt">(optional)</span></label>
                   <input id="intake-win" name="win" type="text" maxlength="240" placeholder="What should be true a month after launch?" aria-describedby="intake-win-error">
                   <p class="field-error" id="intake-win-error"></p>
                 </div>

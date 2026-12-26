@@ -190,9 +190,9 @@
   function init() {
     var tiers = D.initTiers({
       unlock: {
-        starter: "<strong>Starter:</strong> one text source, one brand-voice brief, and a copy-ready executive summary.",
-        standard: "<strong>Standard:</strong> up to three sources, three templates, and a scheduled delivery preview.",
-        plus: "<strong>Plus:</strong> up to five sources, plus a theme and sentiment tracker with drill-down excerpts."
+        starter: "<strong>Brief:</strong> one text source, one brand-voice brief, and a copy-ready executive summary.",
+        standard: "<strong>Scheduled:</strong> up to three sources, three templates, and a scheduled delivery preview.",
+        plus: "<strong>Themes:</strong> up to five sources, plus a theme and sentiment tracker with drill-down excerpts."
       },
       onChange: onTier
     });

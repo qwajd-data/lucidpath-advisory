@@ -52,7 +52,7 @@
     if (state.page === "about") return "<h2>About the shop</h2><p>A fictional neighborhood HVAC team used only in this demo. No real license or address is claimed.</p>";
     if (state.page === "areas") return "<h2>Service areas</h2><p>Sample coverage: Montrose, Heights, and West University. These neighborhoods are named only as demo geography.</p>";
     if (state.page === "book") {
-      return "<h2>Book a visit</h2><p>Intake stays in this browser.</p><form id=\"book-form\" class=\"field-grid\"><div class=\"demo-field\"><label for=\"b-day\">Day</label><select id=\"b-day\"><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div class=\"demo-field\"><label for=\"b-window\">Window</label><select id=\"b-window\"><option>Morning</option><option>Afternoon</option></select></div><button class=\"btn btn-primary btn-sm\" type=\"submit\">Save sample booking</button><p id=\"book-done\" hidden role=\"status\">Sample booking saved. Calendar sync is a preview on Pro.</p></form>";
+      return "<h2>Book a visit</h2><p>Intake stays in this browser.</p><form id=\"book-form\" class=\"field-grid\"><div class=\"demo-field\"><label for=\"b-day\">Day</label><select id=\"b-day\"><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div class=\"demo-field\"><label for=\"b-window\">Window</label><select id=\"b-window\"><option>Morning</option><option>Afternoon</option></select></div><button class=\"btn btn-primary btn-sm\" type=\"submit\">Save sample booking</button><p id=\"book-done\" hidden role=\"status\">Sample booking saved. Calendar sync is a preview in the tools view.</p></form>";
     }
     return "<h2>Contact and quote</h2><p>Tell the sample shop what failed.</p>" + quote;
   }
@@ -86,9 +86,9 @@
   function init() {
     var tiers = D.initTiers({
       unlock: {
-        starter: "<strong>Starter:</strong> a four-page sample site with a working quote form inside the preview.",
-        standard: "<strong>Standard:</strong> more pages, booking intake, local metadata, and an analytics event feed.",
-        pro: "<strong>Pro:</strong> an on-site Q&amp;A widget, calendar sync preview, and a live quote calculator."
+        starter: "<strong>Pages:</strong> a four-page sample site with a working quote form inside the preview.",
+        standard: "<strong>Booking:</strong> more pages, booking intake, local metadata, and an analytics event feed.",
+        pro: "<strong>Tools:</strong> an on-site Q&amp;A widget, calendar sync preview, and a live quote calculator."
       },
       onChange: onTier
     });

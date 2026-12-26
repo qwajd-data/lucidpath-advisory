@@ -114,7 +114,6 @@
       <div class="container">
         <div class="founder-card reveal">
           <div class="founder-main">
-            <p class="eyebrow">About Lucid Path</p>
             <h1 id="founder-title">Founded by Qaseem Wajd</h1>
             <p class="founder-blurb">Lucid Path Advisory is led by Qaseem, a Houston data scientist who is currently a Data Scientist (Energy, Oil &amp; Gas) at Context Labs. Before that he built GenAI, NLP, and forecasting solutions at Pacific Consulting Group, Booz Allen Hamilton, and the Federal Reserve. That background shapes how we work with clients: fixed scope, clear documentation, and careful handling of your data.</p>
             <ul class="cred-list">
@@ -124,7 +123,7 @@
               <li>B.A. Finance, Morehouse College</li>
               <li>CompTIA Security+ and Secret clearance</li>
             </ul>
-            <p class="verify-label">Where to verify</p>
+            <p class="verify-label">Verify this background</p>
             <div class="founder-links">
               <a class="btn btn-ghost btn-sm" href="https://qwajd-data.github.io/" target="_blank" rel="noopener noreferrer">Personal site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
               <a class="founder-social" href="https://www.linkedin.com/in/qaseem-wajd-2083a9164" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.4c0-3.13-1.67-4.58-3.9-4.58a3.36 3.36 0 0 0-3.05 1.68V8.5H10.1c.05.95 0 11.5 0 11.5h3.39v-6.42c0-.34.02-.69.13-.93.27-.69.9-1.4 1.95-1.4 1.38 0 1.93 1.05 1.93 2.59V20h3.38l-.44-6.6Z"/></svg><span>LinkedIn</span><span class="sr-only"> profile (opens in a new tab)</span></a>
@@ -135,7 +134,7 @@
             <h2 id="process-title">How we work with you</h2>
             <ol class="process-steps">
               <li><span class="step-n">1</span><div><strong>Discovery call</strong><p>You tell us which task eats your team's time. We tell you whether it's worth automating.</p></div></li>
-              <li><span class="step-n">2</span><div><strong>Written scope &amp; fixed price</strong><p>You get the deliverables, timeline, and acceptance criteria in writing before we start.</p></div></li>
+              <li><span class="step-n">2</span><div><strong>Written scope</strong><p>You get the deliverables, timeline, and acceptance criteria in writing before we start.</p></div></li>
               <li><span class="step-n">3</span><div><strong>Build in your accounts</strong><p>We build and test on your data, in your own accounts, and review the output with you.</p></div></li>
               <li><span class="step-n">4</span><div><strong>Handover &amp; support</strong><p>You get documentation and training, plus optional monthly support if you want it.</p></div></li>
             </ol>
@@ -203,9 +202,8 @@
     <div class="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-title">
       <div class="booking-head">
         <div>
-          <p class="eyebrow">Consultation</p>
           <h2 id="booking-title">Book a 20-minute call</h2>
-          <p>Pick a weekday and time in Central Time, then share a phone number so we can confirm by call or text.</p>
+          <p>Weekdays, Central Time. We confirm by call or text.</p>
         </div>
         <button class="booking-close" type="button" data-booking-close aria-label="Close booking calendar">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -219,7 +217,7 @@
           <form class="booking-layout" id="booking-form" novalidate>
             <div class="booking-panel">
               <h3>Choose a date</h3>
-              <p class="booking-tz">Times shown in CT (America/Chicago)</p>
+              <p class="booking-tz">Central Time</p>
               <div class="booking-cal-nav">
                 <button type="button" id="booking-cal-prev" aria-label="Previous month">‹</button>
                 <p id="booking-cal-label">Month</p>
@@ -244,17 +242,17 @@
                 <input type="text" id="booking-honey" name="_honey" tabindex="-1" autocomplete="off">
               </div>
               <div class="booking-field">
-                <label for="booking-name">Full name <span class="req">Required</span></label>
+                <label for="booking-name">Full name <span class="req">(required)</span></label>
                 <input id="booking-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="booking-name-error">
                 <p class="booking-error" id="booking-name-error" role="status"></p>
               </div>
               <div class="booking-field">
-                <label for="booking-email">Work email <span class="req">Required</span></label>
+                <label for="booking-email">Work email <span class="req">(required)</span></label>
                 <input id="booking-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="booking-email-error">
                 <p class="booking-error" id="booking-email-error" role="status"></p>
               </div>
               <div class="booking-field">
-                <label for="booking-phone">Phone number <span class="req">Required</span></label>
+                <label for="booking-phone">Phone number <span class="req">(required)</span></label>
                 <input id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(713) 555-0148" required aria-required="true" aria-describedby="booking-phone-error">
                 <p class="booking-error" id="booking-phone-error" role="status"></p>
               </div>
@@ -263,15 +261,15 @@
                 <input id="booking-company" name="company" type="text" autocomplete="organization">
               </div>
               <div class="booking-field">
-                <label for="booking-topic">Topic / service interest <span class="req">Required</span></label>
+                <label for="booking-topic">Topic / service interest <span class="req">(required)</span></label>
                 <select id="booking-topic" name="topic" required aria-required="true" aria-describedby="booking-topic-error">
                   <option value="consultation">Free 20-minute consultation</option>
                   <option value="demo">Product demo</option>
-                  <option value="offer-01">Offer 01 · AI Report &amp; Insight Automation</option>
-                  <option value="offer-02">Offer 02 · Internal AI Assistant over Company Docs &amp; Data</option>
-                  <option value="offer-03">Offer 03 · Dashboard + Forecasting Setup</option>
-                  <option value="offer-04">Offer 04 · Website to App</option>
-                  <option value="offer-05">Offer 05 · Business Websites</option>
+                  <option value="offer-01">AI Report &amp; Insight Automation</option>
+                  <option value="offer-02">Internal AI Assistant</option>
+                  <option value="offer-03">Dashboard + Forecasting Setup</option>
+                  <option value="offer-04">Website to App</option>
+                  <option value="offer-05">Business Websites</option>
                   <option value="security-audit">Security Audit / Check-Up</option>
                   <option value="security-founders">Founders · AI App Security Check-Up</option>
                   <option value="security-lockdown">Small Business · Full Security Lockdown</option>

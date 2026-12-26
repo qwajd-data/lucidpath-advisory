@@ -189,9 +189,9 @@
   function init() {
     var tiers = D.initTiers({
       unlock: {
-        starter: "<strong>Starter:</strong> a three-tab KPI dashboard from two sample sources, with date and segment filters.",
-        standard: "<strong>Standard:</strong> adds a 90-day forecast for revenue, demand, or churn, with a back-test panel.",
-        plus: "<strong>Plus:</strong> segment dashboards and live KPI threshold alerts you can retune with a slider."
+        starter: "<strong>KPIs:</strong> a three-tab KPI dashboard from two sample sources, with date and segment filters.",
+        standard: "<strong>Forecast:</strong> adds a 90-day forecast for revenue, demand, or churn, with a back-test panel.",
+        plus: "<strong>Alerts:</strong> segment dashboards and live KPI threshold alerts you can retune with a slider."
       },
       onChange: onTier
     });

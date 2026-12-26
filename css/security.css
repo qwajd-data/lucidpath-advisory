@@ -25,7 +25,7 @@
   align-items: center;
   min-height: 44px;
   padding: .45rem .9rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   border: 1px solid var(--border-strong);
   background: #ffffff;
   color: var(--text);
@@ -75,11 +75,12 @@
 }
 
 .security-cta-card {
-  padding: 1.6rem;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: #ffffff;
-  box-shadow: var(--shadow);
+  padding: 1.15rem 0 0;
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  box-shadow: none;
 }
 
 .security-cta-card h2 {

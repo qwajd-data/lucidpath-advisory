@@ -117,9 +117,9 @@
     var tiers = D.initTiers({
       defaultTier: "starter",
       unlock: {
-        starter: "<strong>Starter:</strong> branded home, services, bottom navigation, and a test push notification.",
-        standard: "<strong>Standard:</strong> booking flow and an in-app concierge.",
-        pro: "<strong>Pro:</strong> loyalty wallet, member features, and owner usage analytics."
+        starter: "<strong>Home:</strong> branded home, services, bottom navigation, and a test push notification.",
+        standard: "<strong>Booking:</strong> booking flow and an in-app concierge.",
+        pro: "<strong>Rewards:</strong> loyalty wallet, member features, and owner usage analytics."
       },
       onChange: onTier
     });

@@ -46,7 +46,6 @@
   <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="container">
-        <p class="eyebrow">Consults</p>
         <h1>See a fee range, then request a time</h1>
         <p>Use the estimate to plan the engagement, then pick a weekday and a consult window. The office confirms by phone or email.</p>
       </div>
@@ -99,7 +98,7 @@
               <div class="cal-grid" id="cal-grid" role="group" aria-labelledby="cal-label"></div>
               <p class="error" id="date-error" role="status"></p>
 
-              <p class="label" id="time-label" style="margin-top:.8rem">Time <span class="req">Required</span></p>
+              <p class="label" id="time-label" style="margin-top:.8rem">Time <span class="req">(required)</span></p>
               <p class="fine" id="slot-hint">Select a weekday to see consult times.</p>
               <div class="slots" id="slot-list" role="group" aria-labelledby="time-label"></div>
               <p class="error" id="time-error" role="status"></p>
@@ -115,17 +114,17 @@
                 </select>
               </div>
               <div class="field">
-                <label for="book-name">Full name <span class="req">Required</span></label>
+                <label for="book-name">Full name <span class="req">(required)</span></label>
                 <input id="book-name" name="name" autocomplete="name" required aria-required="true" aria-describedby="name-error">
                 <p class="error" id="name-error" role="status"></p>
               </div>
               <div class="field">
-                <label for="book-email">Email <span class="req">Required</span></label>
+                <label for="book-email">Email <span class="req">(required)</span></label>
                 <input id="book-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="email-error">
                 <p class="error" id="email-error" role="status"></p>
               </div>
               <div class="field">
-                <label for="book-phone">Phone <span class="req">Required</span></label>
+                <label for="book-phone">Phone <span class="req">(required)</span></label>
                 <input id="book-phone" name="phone" type="tel" autocomplete="tel" placeholder="(713) 555-0148" required aria-required="true" aria-describedby="phone-error">
                 <p class="error" id="phone-error" role="status"></p>
               </div>

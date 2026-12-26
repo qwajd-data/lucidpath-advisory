@@ -440,7 +440,7 @@
 
   function flag(required) {
     var span = el("span", required ? "req" : "opt");
-    span.textContent = required ? "Required" : "Optional";
+    span.textContent = required ? "(required)" : "(optional)";
     return span;
   }
 
@@ -522,7 +522,7 @@
     var mark = fs.querySelector(".detail-flag");
     if (mark) {
       mark.className = required ? "detail-flag req" : "detail-flag opt";
-      mark.textContent = required ? "Required" : "Optional";
+      mark.textContent = required ? "(required)" : "(optional)";
     }
   }
 
@@ -614,7 +614,7 @@
     mark.classList.add("detail-flag");
     if (question.type === "choice-text") {
       mark.className = "detail-flag opt";
-      mark.textContent = "Optional";
+      mark.textContent = "(optional)";
     }
     label.appendChild(mark);
     var input = document.createElement(multiline ? "textarea" : "input");
