@@ -6,8 +6,8 @@
 
   var PAGES = {
     starter: ["home", "services", "about", "contact"],
-    standard: ["home", "services", "repair", "install", "about", "areas", "book", "contact"],
-    pro: ["home", "services", "repair", "install", "about", "areas", "book", "contact"]
+    standard: ["home", "services", "repair", "install", "about", "areas", "reviews", "faq", "book", "contact"],
+    pro: ["home", "services", "repair", "install", "about", "areas", "reviews", "faq", "book", "tools", "contact"]
   };
 
   function logEvent(text) {
@@ -28,7 +28,8 @@
     if (pages.indexOf(state.page) === -1) state.page = "home";
     var labels = {
       home: "Home", services: "Services", about: "About", contact: "Contact",
-      repair: "Repair", install: "Install", areas: "Areas", book: "Book"
+      repair: "Repair", install: "Install", areas: "Areas", book: "Book",
+      reviews: "Reviews", faq: "FAQ", tools: "Quote tools"
     };
     var html = "<strong>Westheimer Climate</strong>";
     D.$("#site-nav-mini").setAttribute("aria-label", "Sample site");
@@ -51,8 +52,11 @@
     if (state.page === "install") return "<h2>Install</h2><p>Sample page for replacement consults. Load notes stay on the intake form.</p>";
     if (state.page === "about") return "<h2>About the shop</h2><p>A fictional neighborhood HVAC team used only in this demo. No real license or address is claimed.</p>";
     if (state.page === "areas") return "<h2>Service areas</h2><p>Sample coverage: Montrose, Heights, and West University. These neighborhoods are named only as demo geography.</p>";
+    if (state.page === "reviews") return "<h2>Reviews</h2><p>Sample comments from fictional customers. These notes stay in the demo.</p>";
+    if (state.page === "faq") return "<h2>FAQ</h2><p>Sample answers about visit windows, seasonal checks, and what to send before a consult.</p>";
+    if (state.page === "tools") return "<h2>Interactive quote tools</h2><p>Use the calculator beside the preview to estimate sample weekly jobs. Figures stay in this browser.</p>";
     if (state.page === "book") {
-      return "<h2>Book a visit</h2><p>Intake stays in this browser.</p><form id=\"book-form\" class=\"field-grid\"><div class=\"demo-field\"><label for=\"b-day\">Day</label><select id=\"b-day\"><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div class=\"demo-field\"><label for=\"b-window\">Window</label><select id=\"b-window\"><option>Morning</option><option>Afternoon</option></select></div><button class=\"btn btn-primary btn-sm\" type=\"submit\">Save sample booking</button><p id=\"book-done\" hidden role=\"status\">Sample booking saved. Calendar sync is a preview in the tools view.</p></form>";
+      return "<h2>Book a visit</h2><p>Intake stays in this browser.</p><form id=\"book-form\" class=\"field-grid\"><div class=\"demo-field\"><label for=\"b-day\">Day</label><select id=\"b-day\"><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div class=\"demo-field\"><label for=\"b-window\">Window</label><select id=\"b-window\"><option>Morning</option><option>Afternoon</option></select></div><button class=\"btn btn-primary btn-sm\" type=\"submit\">Save sample booking</button><p id=\"book-done\" hidden role=\"status\">Sample booking saved." + (tier === "pro" ? " Calendar and CRM sync is shown beside the preview." : "") + "</p></form>";
     }
     return "<h2>Contact and quote</h2><p>Tell the sample shop what failed.</p>" + quote;
   }
@@ -85,10 +89,36 @@
 
   function init() {
     var tiers = D.initTiers({
+      packages: {
+        starter: {
+          timeline: "Starter · delivered in about 1 week",
+          items: [
+            "Modern 1–5 page mobile-friendly site with a contact or quote form and basic SEO",
+            "Can be built from an Instagram, Facebook, or LinkedIn page, with a mockup shown first",
+            "You own the site, domain, and hosting accounts"
+          ]
+        },
+        standard: {
+          timeline: "Standard · delivered in 1–2 weeks",
+          items: [
+            "6–10 page custom site",
+            "Online booking or intake forms",
+            "Analytics and local SEO setup"
+          ]
+        },
+        pro: {
+          timeline: "Pro · delivered in about 2 weeks",
+          items: [
+            "Full custom site with a built-in AI Q&A assistant",
+            "Calendar or CRM integration",
+            "Interactive quote or client tools"
+          ]
+        }
+      },
       unlock: {
-        starter: "<strong>Pages:</strong> a four-page sample site with a working quote form inside the preview.",
-        standard: "<strong>Booking:</strong> more pages, booking intake, local metadata, and an analytics event feed.",
-        pro: "<strong>Tools:</strong> an on-site Q&amp;A widget, calendar sync preview, and a live quote calculator."
+        starter: "This sample is a four-page site with a quote form and basic SEO.",
+        standard: "This sample opens a ten-page site with booking, analytics, and local SEO.",
+        pro: "This sample adds the on-site assistant, calendar and CRM preview, and quote tools."
       },
       onChange: onTier
     });

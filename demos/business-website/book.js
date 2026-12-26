@@ -2,9 +2,11 @@
 (function () {
   "use strict";
 
-  var money = function (n) {
-    return "$" + Math.round(n).toLocaleString("en-US");
-  };
+  function band(low) {
+    if (low < 400) return "Standard planning band";
+    if (low < 700) return "Expanded planning band";
+    return "Complex planning band";
+  }
 
   var state = {
     kind: "individual",
@@ -49,7 +51,7 @@
       note = "A planning session covers withholding, estimates, and entity questions. Notice support is scoped after we read the letter. This range is a planning figure, not a final quote.";
     }
 
-    $("#estimate-range").textContent = money(low) + " – " + money(high);
+    $("#estimate-range").textContent = band(low);
     $("#estimate-note").textContent = note;
     $("#complexity-val").textContent = String(c);
     $("#extras-val").textContent = String(x);

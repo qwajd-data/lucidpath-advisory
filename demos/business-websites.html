@@ -6,7 +6,7 @@
   <script>document.documentElement.classList.remove("no-js");</script>
 
   <title>Business Websites demo | Lucid Path Advisory</title>
-  <meta name="description" content="Interactive website preview for a fictional Houston HVAC shop. Toggle desktop and mobile, and try the sample quote form.">
+  <meta name="description" content="Interactive website preview for a fictional Houston HVAC shop. Switch Starter, Standard, and Pro, toggle desktop and mobile, and try the sample quote form.">
   <meta name="author" content="Qaseem Wajd">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://lucidpathadvisory.com/demos/business-websites.html">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lucid Path Advisory">
   <meta property="og:title" content="Business Websites demo | Lucid Path Advisory">
-  <meta property="og:description" content="Interactive website preview for a fictional Houston HVAC shop. Toggle desktop and mobile, and try the sample quote form.">
+  <meta property="og:description" content="Interactive website preview for a fictional Houston HVAC shop. Switch Starter, Standard, and Pro, toggle desktop and mobile, and try the sample quote form.">
   <meta property="og:url" content="https://lucidpathadvisory.com/demos/business-websites.html">
   <meta property="og:image" content="https://lucidpathadvisory.com/assets/img/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
@@ -107,11 +107,13 @@
       </div>
 
       <div class="tier-bar">
-        <div class="tier-switch" role="tablist" aria-label="Demo scope">
-          <button type="button" role="tab" data-tier="starter" aria-selected="true">Pages</button>
-          <button type="button" role="tab" data-tier="standard" aria-selected="false">Booking</button>
-          <button type="button" role="tab" data-tier="pro" aria-selected="false">Tools</button>
+        <div class="tier-switch" role="tablist" aria-label="Package">
+          <button type="button" role="tab" data-tier="starter" aria-selected="true">Starter</button>
+          <button type="button" role="tab" data-tier="standard" aria-selected="false">Standard</button>
+          <button type="button" role="tab" data-tier="pro" aria-selected="false">Pro</button>
         </div>
+        <p class="package-time" id="package-time"></p>
+        <ul class="package-list" id="package-list"></ul>
         <p class="unlock-bar" id="unlock-copy"></p>
       </div>
 
@@ -134,8 +136,13 @@
         </div>
 
         <div>
+          <section class="panel" data-only-tier="starter">
+            <h2>Basic SEO</h2>
+            <p class="panel-lead">Starter includes a mobile-friendly site with a contact or quote form and basic SEO. You own the site, domain, and hosting accounts.</p>
+          </section>
+
           <section class="panel" data-min-tier="standard">
-            <h2>Local metadata</h2>
+            <h2>Local SEO and analytics</h2>
             <dl class="seo-box">
               <dt>Title</dt><dd id="seo-title"></dd>
               <dt>Description</dt><dd id="seo-desc"></dd>

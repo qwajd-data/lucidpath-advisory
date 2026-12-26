@@ -54,7 +54,7 @@
       var pick = D.$("input[name='starter-source']:checked");
       return [pick ? pick.value : "ops"];
     }
-    var max = tier === "plus" ? 5 : 3;
+    var max = tier === "pro" ? 5 : 3;
     var ids = D.$all("[data-source]:checked").map(function (el) { return el.getAttribute("data-source"); });
     return ids.slice(0, max);
   }
@@ -66,7 +66,7 @@
   }
 
   function capSources(tier) {
-    var max = tier === "plus" ? 5 : tier === "standard" ? 3 : 1;
+    var max = tier === "pro" ? 5 : tier === "standard" ? 3 : 1;
     var boxes = D.$all("[data-source]");
     var checked = 0;
     boxes.forEach(function (box) {
@@ -108,9 +108,14 @@
       lines.push("This week the sample agency completed scheduled visits, followed up on family questions, and logged two access issues for the portal team.");
       lines.push("Families asked for clearer arrival windows and discharge instructions. Those requests are queued for the next huddle.");
     }
-    if (tier === "plus") {
+    if (tier === "standard" || tier === "pro") {
+      lines.push("");
+      lines.push("Quality checks: brand voice matched, sources named, and no empty sections.");
+    }
+    if (tier === "pro") {
       lines.push("");
       lines.push("Theme snapshot: visit timing and nurse communication remain the loudest tags in the sample comments.");
+      lines.push("Trend note: nurse communication mentions rose across the last four sample weeks.");
     }
     return lines.join("\n");
   }
@@ -131,6 +136,7 @@
     btn.disabled = true;
     window.setTimeout(function () {
       renderOutput(buildReport(tier));
+      renderQuality(tier);
       status.hidden = true;
       btn.disabled = false;
       state.generating = false;
@@ -180,19 +186,64 @@
     }));
   }
 
+  function renderQuality(tier) {
+    var list = D.$("#quality-checks");
+    if (!list || tier === "starter") return;
+    list.replaceChildren();
+    [
+      "Brand voice matched to the sample style guide.",
+      "Each selected source is named in the report.",
+      "No empty sections in the generated output."
+    ].forEach(function (text) {
+      var li = document.createElement("li");
+      li.textContent = text;
+      list.appendChild(li);
+    });
+  }
+
   function onTier(tier) {
     capSources(tier);
     D.$("#generate-btn").textContent = tier === "starter" ? "Generate Brief" : "Generate report";
     renderSchedule();
-    if (tier === "plus") renderThemes();
+    if (tier !== "starter") renderQuality(tier);
+    if (tier === "pro") renderThemes();
   }
 
   function init() {
     var tiers = D.initTiers({
+      packages: {
+        starter: {
+          timeline: "Starter · 1–2 weeks",
+          items: [
+            "One text source and one summary template",
+            "Pilot pipeline with a prompt and style guide matched to your report voice",
+            "Sample output review",
+            "1 revision, documentation, and a 30-minute walkthrough"
+          ]
+        },
+        standard: {
+          timeline: "Standard · 3–4 weeks",
+          items: [
+            "Up to 3 sources and up to 3 templates",
+            "Scheduled daily or weekly runs",
+            "Output delivered to email, Drive, or SharePoint",
+            "Quality checks, 2 revisions, and 1-hour training"
+          ]
+        },
+        pro: {
+          timeline: "Pro · 4–6 weeks",
+          items: [
+            "Up to 5 sources, plus theme and sentiment tagging",
+            "Trend and theme extraction across time",
+            "Simple review dashboard of themes",
+            "30-day tuning and 2 training sessions"
+          ]
+        }
+      },
       unlock: {
-        starter: "<strong>Brief:</strong> one text source, one brand-voice brief, and a copy-ready executive summary.",
-        standard: "<strong>Scheduled:</strong> up to three sources, three templates, and a scheduled delivery preview.",
-        plus: "<strong>Themes:</strong> up to five sources, plus a theme and sentiment tracker with drill-down excerpts."
+        starter: "This sample uses one text source and one executive brief.",
+        standard: "This sample lets you pick up to three sources, three templates, a schedule, and quality checks.",
+        pro: "This sample opens up to five sources and a theme review dashboard."
       },
       onChange: onTier
     });

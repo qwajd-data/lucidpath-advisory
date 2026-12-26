@@ -14,7 +14,7 @@
   var TABS = {
     starter: ["home", "services", "alerts"],
     standard: ["home", "services", "book", "ask"],
-    pro: ["home", "book", "ask", "rewards"]
+    pro: ["home", "services", "book", "ask", "rewards"]
   };
 
   function setPush(title, body) {
@@ -108,18 +108,44 @@
   function onTier(tier) {
     renderTabs(tier);
     var cap = D.$("#cap-copy");
-    if (tier === "starter") cap.textContent = "Branded home, services menu, native tabs, and a test push you can drop onto the phone.";
-    if (tier === "standard") cap.textContent = "Adds in-app booking and an AI concierge tab inside the same phone frame.";
-    if (tier === "pro") cap.textContent = "Adds a rewards wallet, member perks, and a sample owner analytics strip.";
+    if (tier === "starter") cap.textContent = "Branded iPhone and Android sample app with push notifications. The client owns the app and the store accounts.";
+    if (tier === "standard") cap.textContent = "Everything in Starter, plus booking connected to the tools the studio already uses, and the in-app assistant.";
+    if (tier === "pro") cap.textContent = "Everything in Standard, plus loyalty rewards, a custom member feature, and a simple dashboard of app usage.";
   }
 
   function init() {
     var tiers = D.initTiers({
       defaultTier: "starter",
+      packages: {
+        starter: {
+          timeline: "Starter · built in 2–3 weeks",
+          items: [
+            "Your site rebuilt as an iPhone and Android app with your branding and push notifications",
+            "Submitted to both stores",
+            "Can also be built straight from an Instagram, Facebook, or LinkedIn page",
+            "You own the app and the store accounts"
+          ]
+        },
+        standard: {
+          timeline: "Standard · everything in Starter, plus",
+          items: [
+            "Booking or ordering connected to the tools you already use",
+            "The AI assistant"
+          ]
+        },
+        pro: {
+          timeline: "Pro · everything in Standard, plus",
+          items: [
+            "Loyalty or rewards",
+            "Custom features",
+            "A simple dashboard of app usage"
+          ]
+        }
+      },
       unlock: {
-        starter: "<strong>Home:</strong> branded home, services, bottom navigation, and a test push notification.",
-        standard: "<strong>Booking:</strong> booking flow and an in-app concierge.",
-        pro: "<strong>Rewards:</strong> loyalty wallet, member features, and owner usage analytics."
+        starter: "This sample shows the branded studio app and a test push notification.",
+        standard: "This sample adds booking and the in-app assistant.",
+        pro: "This sample adds rewards and an owner usage dashboard."
       },
       onChange: onTier
     });
