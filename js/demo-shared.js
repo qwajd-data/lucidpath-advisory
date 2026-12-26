@@ -164,7 +164,7 @@
       wrap.className = "chart-data";
       host.insertAdjacentElement("afterend", wrap);
     }
-    var html = "<summary>Show chart data as a table</summary><div class=\"table-wrap\"><table class=\"demo-table\"><caption>" + caption + "</caption><thead><tr>";
+    var html = "<summary>Show chart data as a table</summary><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"" + caption + "\"><table class=\"demo-table\"><caption>" + caption + "</caption><thead><tr>";
     headers.forEach(function (h) { html += "<th scope=\"col\">" + h + "</th>"; });
     html += "</tr></thead><tbody>";
     rows.forEach(function (row) {
