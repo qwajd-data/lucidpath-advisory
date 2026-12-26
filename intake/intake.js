@@ -19,9 +19,9 @@
   };
 
   var SECURITY_TRACKS = {
-    founders: "Founders — AI App Security Check-Up",
-    lockdown: "Small Business — Full Security Lockdown",
-    opsec: "Personal OpSec",
+    founders: "Founders — AI App Security Audit",
+    lockdown: "Small Business — Security Audit & Roadmap",
+    opsec: "Personal OpSec Audit & Action Plan",
     monthly: "Monthly check-ups"
   };
 
@@ -299,8 +299,8 @@
     },
     {
       id: "security-audit",
-      name: "Security Audit / Check-Up",
-      blurb: "AI app reviews, small-business lockdowns, personal OpSec, and monthly check-ups",
+      name: "Security Audit & Roadmap",
+      blurb: "AI app audits, small-business roadmaps, personal OpSec action plans, and monthly check-ups",
       icon: ICONS.shield,
       questions: [
         {
@@ -309,9 +309,9 @@
           type: "choice",
           required: true,
           options: [
-            "Founders — AI App Security Check-Up",
-            "Small Business — Full Security Lockdown",
-            "Personal OpSec",
+            "Founders — AI App Security Audit",
+            "Small Business — Security Audit & Roadmap",
+            "Personal OpSec Audit & Action Plan",
             "Monthly check-ups",
             "More than one track"
           ]
@@ -322,8 +322,8 @@
           type: "choice",
           required: true,
           options: [
-            "One-time audit or check-up",
-            "One-time review plus monthly check-ups",
+            "One-time audit and roadmap",
+            "One-time audit plus monthly check-ups",
             "Monthly check-ups only",
             "Not sure yet"
           ]
@@ -358,11 +358,11 @@
         },
         {
           id: "access",
-          label: "Can you share read access, screenshots, or a walkthrough when we start?",
+          label: "Can you share read-only access, screenshots, or a walkthrough when we start?",
           type: "choice",
           required: true,
           options: [
-            "Yes, we can share access or a walkthrough",
+            "Yes, we can share read-only access or a walkthrough",
             "We can share screenshots and a call",
             "Need guidance on what to prepare"
           ]
