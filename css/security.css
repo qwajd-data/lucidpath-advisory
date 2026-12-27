@@ -61,6 +61,11 @@
   letter-spacing: -.01em;
 }
 
+.security-track .scope-list code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .88em;
+}
+
 .security-process {
   max-width: 46rem;
 }
@@ -129,7 +134,7 @@
   }
 
   .security-track-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     align-items: stretch;
   }
 

@@ -94,6 +94,11 @@ p a,
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.section-lead a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 strong { font-weight: 600; color: var(--text); }
 ::selection { background: rgba(45, 212, 191, .35); color: var(--text); }
 
@@ -460,6 +465,11 @@ main:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem;
   margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border);
   font-size: .85rem; color: var(--text-muted);
+}
+.footer-bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* Content is visible immediately. Do not hide sections until they scroll into view. */

@@ -19,7 +19,8 @@
   };
 
   var SECURITY_TRACKS = {
-    founders: "Founders — AI App Security Audit",
+    founders: "AI App Security Audit",
+    webpage: "Webpage & Web App Security Audit",
     lockdown: "Small Business — Security Audit & Roadmap",
     opsec: "Personal OpSec Audit & Action Plan",
     monthly: "Monthly check-ups"
@@ -300,7 +301,7 @@
     {
       id: "security-audit",
       name: "Security Audit & Roadmap",
-      blurb: "AI app audits, small-business roadmaps, personal OpSec action plans, and monthly check-ups",
+      blurb: "AI app and webpage audits, small-business roadmaps, personal OpSec action plans, and monthly check-ups",
       icon: ICONS.shield,
       questions: [
         {
@@ -309,7 +310,8 @@
           type: "choice",
           required: true,
           options: [
-            "Founders — AI App Security Audit",
+            "AI App Security Audit",
+            "Webpage & Web App Security Audit",
             "Small Business — Security Audit & Roadmap",
             "Personal OpSec Audit & Action Plan",
             "Monthly check-ups",
@@ -334,10 +336,11 @@
           type: "choice-text",
           required: true,
           detailLabel: "Name the app, accounts, or systems",
-          detailPlaceholder: "App URL, email/admin tools, or the accounts that matter most",
-          detailError: "Name the app, accounts, or systems to review.",
+          detailPlaceholder: "App or site URL, email/admin tools, or the accounts that matter most",
+          detailError: "Name the app, site, accounts, or systems to review.",
           options: [
-            "An AI-built app before launch or after an update",
+            "An AI app or agent before launch or after an update",
+            "A webpage or web app, including forms, logins, and hosting",
             "Small-business email, banking, payroll, and staff logins",
             "Personal email, financial, and social accounts",
             "A mix of the above"
@@ -349,6 +352,8 @@
           type: "choice",
           required: true,
           options: [
+            "Prompt injection, exposed model keys, or AI agent permissions",
+            "Webpage secrets, auth, headers, forms, or HTTPS and email authentication",
             "Exposed secrets, API keys, or open customer data",
             "Auth, permissions, or leftover staff logins",
             "Passwords, 2FA, backups, or SIM-swap risk",
