@@ -98,6 +98,7 @@ main:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
 }
 .brand {
   display: flex; align-items: center; gap: .7rem;
+  min-height: 44px;
   color: var(--ink); text-decoration: none;
 }
 .brand:hover { text-decoration: none; }
@@ -347,7 +348,7 @@ a.card:hover { text-decoration: none; border-color: rgba(154, 63, 36, 0.35); }
 .choice-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .55rem; }
 .choice {
   appearance: none; cursor: pointer;
-  min-height: 42px; padding: .45rem .8rem;
+  min-height: 44px; padding: .45rem .8rem;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: #fff;
