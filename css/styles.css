@@ -158,7 +158,7 @@ main:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .site-header.is-scrolled { border-bottom-color: var(--border); background: rgba(255, 255, 255, .94); }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 
-.brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--text); font-weight: 600; text-decoration: none !important; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; color: var(--text); font-weight: 600; text-decoration: none !important; }
 .brand-mark { width: 40px; height: 40px; flex: none; border-radius: 10px; }
 .brand-word { display: inline-flex; flex-direction: column; line-height: 1; white-space: nowrap; }
 .brand-name {
@@ -389,7 +389,7 @@ main:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .demo-repo { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: 2.2rem; color: var(--text-soft); }
 .demo-repo svg { width: 20px; height: 20px; fill: currentColor; }
-.demo-repo a { font-weight: 600; }
+.demo-repo a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .fine-print { margin-top: .6rem; font-size: .85rem; color: var(--text-muted); }
 
 /* Four cards: two columns from tablet up, a 2×2 grid on desktop. */

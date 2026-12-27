@@ -38,6 +38,8 @@
   };
 
   var state = { role: "executive", filter: "all", log: [] };
+  var citeOpener = null;
+  var citeOpenerId = null;
 
   function allowedDoc(doc, tier) {
     if (tier !== "pro") return true;
@@ -73,10 +75,12 @@
     return '<button type="button" class="cite" data-doc="' + doc.id + '">' + doc.title + "</button>";
   }
 
-  function openDoc(id) {
+  function openDoc(id, opener) {
     var doc = DOCS.filter(function (d) { return d.id === id; })[0];
     if (!doc) return;
     var drawer = D.$("#doc-drawer");
+    citeOpener = opener || citeOpener;
+    citeOpenerId = id;
     drawer.hidden = false;
     D.$("#doc-title").textContent = doc.title;
     D.$("#doc-body").textContent = doc.text;
@@ -85,10 +89,19 @@
     else D.$("#doc-title").focus();
   }
 
+  function restoreCiteFocus() {
+    var target = citeOpener;
+    if (!target || !document.contains(target)) {
+      target = citeOpenerId ? document.querySelector('[data-doc="' + citeOpenerId + '"]') : null;
+    }
+    if (target && typeof target.focus === "function") target.focus();
+  }
+
   function closeDoc() {
     var drawer = D.$("#doc-drawer");
     if (!drawer || drawer.hidden) return;
     drawer.hidden = true;
+    restoreCiteFocus();
   }
 
   var STOP = {
@@ -319,7 +332,7 @@
     D.$("#doc-search").addEventListener("input", function () { renderLibrary(tiers.get()); });
     document.addEventListener("click", function (event) {
       var cite = event.target.closest("[data-doc]");
-      if (cite) openDoc(cite.getAttribute("data-doc"));
+      if (cite) openDoc(cite.getAttribute("data-doc"), cite);
     });
     var closeBtn = D.$("#doc-close");
     if (closeBtn) closeBtn.addEventListener("click", closeDoc);

@@ -188,12 +188,20 @@
     renderKpis();
   }
 
+  function syncPlusSegButtons() {
+    D.$all("[data-plus-seg]").forEach(function (btn) {
+      var on = btn.getAttribute("data-plus-seg") === state.segment;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
   function renderSegmentKpis() {
     var d = current();
     if (D.$("#seg-jobs")) D.$("#seg-jobs").textContent = d.jobs[d.jobs.length - 1];
     if (D.$("#seg-rev")) D.$("#seg-rev").textContent = d.revenue[d.revenue.length - 1];
     if (D.$("#seg-util")) D.$("#seg-util").textContent = d.util[d.util.length - 1] + "%";
     if (D.$("#seg-pipe")) D.$("#seg-pipe").textContent = d.pipe[d.pipe.length - 1];
+    syncPlusSegButtons();
   }
 
   function showView(tier) {
@@ -250,6 +258,7 @@
         state.segment = "all";
         if (D.$("#segment")) D.$("#segment").value = "all";
       }
+      syncPlusSegButtons();
     }
     showView(tier);
     renderPipeline(tier);
@@ -369,9 +378,6 @@
           D.$("#segment").value = state.segment;
         }
         renderSegmentKpis();
-        D.$all("[data-plus-seg]").forEach(function (b) {
-          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-        });
         renderKpis();
         renderAlerts();
       });
