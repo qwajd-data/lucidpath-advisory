@@ -16,6 +16,7 @@
 .demo-back {
   display: inline-flex; align-items: center; gap: .35rem;
   margin-bottom: .85rem; font-weight: 600; font-size: .92rem;
+  min-height: 44px;
 }
 
 .tier-bar {
@@ -192,7 +193,8 @@
 .msg-user .bubble { background: #0f766e; color: #fff; border-bottom-right-radius: 5px; }
 .msg-bot .bubble { background: #fff; border: 1px solid var(--border); border-bottom-left-radius: 5px; }
 .cite {
-  display: inline; padding: 0; border: 0; background: none;
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: .2rem 0; border: 0; background: none;
   color: var(--accent); font: inherit; font-weight: 700; cursor: pointer;
   text-decoration: underline; text-underline-offset: 2px;
 }
@@ -203,6 +205,9 @@
 .doc-drawer {
   margin-top: .75rem; padding: .9rem; border-radius: 14px;
   background: #fff; border: 1px solid var(--border-strong);
+}
+.doc-drawer-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
 }
 .doc-drawer h3 { font-size: 1rem; }
 .doc-drawer p { margin-top: .4rem; color: var(--text-soft); font-size: .9rem; }
@@ -224,6 +229,7 @@
 .theme-list { display: grid; gap: .5rem; margin-top: .75rem; }
 .theme-item {
   width: 100%; text-align: left; cursor: pointer;
+  min-height: 44px;
   padding: .75rem .85rem; border-radius: 12px;
   border: 1px solid var(--border); background: #fff; font: inherit; color: inherit;
 }
@@ -244,7 +250,7 @@
 .alert-item.is-clear { border-color: rgba(15, 118, 110, .28); background: #f0fdfa; color: var(--accent-ink); }
 
 .range-row { display: grid; gap: .35rem; margin-top: .8rem; }
-.range-row input[type="range"] { width: 100%; accent-color: var(--accent); }
+.range-row input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--accent); }
 
 .split-2 { display: grid; gap: 1rem; }
 @media (min-width: 900px) {
@@ -316,8 +322,10 @@
 }
 .app-card h3 { font-size: .92rem; }
 .app-card p, .app-card li { font-size: .8rem; color: #57534e; }
-.app-svc { width: 100%; text-align: left; border: 0; border-top: 1px solid #eadfce; background: transparent; padding: .65rem 0; font: inherit; cursor: pointer; }
+.app-svc { width: 100%; text-align: left; border: 0; border-top: 1px solid #eadfce; background: transparent; padding: .65rem 0; font: inherit; cursor: pointer; min-height: 44px; }
 .app-svc:first-child { border-top: 0; }
+.app-svc.is-on { color: #9f1239; }
+.app-pick-note { margin: .35rem 0 .2rem; font-size: .78rem; color: #57534e; }
 .app-svc strong { display: block; font-size: .88rem; }
 .app-svc span { font-size: .75rem; color: #78716c; }
 .app-btn {
@@ -394,11 +402,13 @@
 .qa-widget strong { color: inherit; }
 .qa-widget p { color: #ccfbf1; font-size: .82rem; }
 .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.qa-widget input { margin-top: .4rem; }
+.qa-widget-row { display: flex; gap: .4rem; margin-top: .4rem; }
+.qa-widget input { flex: 1; min-width: 0; min-height: 44px; padding: .45rem .6rem; border-radius: 10px; border: 0; font: inherit; }
+.qa-widget .btn { min-height: 44px; background: #ecfdf8; color: #042f2e; border: 0; }
 .phone-body:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 .hub-secondary { margin-top: .55rem; font-size: .82rem; color: var(--text-muted); }
-.hub-secondary a { font-weight: 600; }
+.hub-secondary a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .demo-grid-5 .demo-card:last-child { }
 @media (min-width: 720px) {
   .demo-grid-5 { grid-template-columns: repeat(2, 1fr); }
@@ -423,7 +433,9 @@
 .mock-browser span { display: block; margin-top: .3rem; height: 8px; border-radius: 99px; background: #dbe7e8; }
 .mock-browser span:nth-child(3) { width: 70%; }
 
-.fine-print a { font-weight: 600; }
+.fine-print a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.section-lead a { display: inline-flex; align-items: center; min-height: 44px; }
+.demo-page .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 719.98px) {
   .demo-page { padding: 1.4rem 0 2.4rem; }

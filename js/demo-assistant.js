@@ -80,14 +80,59 @@
     drawer.hidden = false;
     D.$("#doc-title").textContent = doc.title;
     D.$("#doc-body").textContent = doc.text;
-    D.$("#doc-title").focus();
+    var closeBtn = D.$("#doc-close");
+    if (closeBtn) closeBtn.focus();
+    else D.$("#doc-title").focus();
+  }
+
+  function closeDoc() {
+    var drawer = D.$("#doc-drawer");
+    if (!drawer || drawer.hidden) return;
+    drawer.hidden = true;
+  }
+
+  var STOP = {
+    a: 1, an: 1, the: 1, is: 1, are: 1, was: 1, were: 1, be: 1, to: 1, of: 1, in: 1, on: 1,
+    for: 1, and: 1, or: 1, what: 1, how: 1, does: 1, do: 1, did: 1, which: 1, who: 1,
+    about: 1, your: 1, you: 1, me: 1, my: 1, with: 1, from: 1, that: 1, this: 1, it: 1
+  };
+
+  function tokens(text) {
+    return String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(function (word) {
+      return word.length > 2 && !STOP[word];
+    });
+  }
+
+  function hasWord(hay, word) {
+    var bag = " " + String(hay || "").toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ";
+    var needle = " " + word + " ";
+    if (bag.indexOf(needle) !== -1) return true;
+    if (word.length > 3 && bag.indexOf(" " + word + "s ") !== -1) return true;
+    if (word.slice(-1) === "s" && bag.indexOf(" " + word.slice(0, -1) + " ") !== -1) return true;
+    return false;
   }
 
   function searchDocs(query, tier) {
-    var q = query.toLowerCase();
+    var q = String(query || "").toLowerCase().trim();
+    var words = tokens(query);
     return DOCS.filter(function (doc) {
-      if (!allowedDoc(doc, tier)) return false;
-      return (doc.title + " " + doc.text).toLowerCase().indexOf(q) !== -1;
+      return allowedDoc(doc, tier);
+    }).map(function (doc) {
+      var hay = (doc.title + " " + doc.text).toLowerCase();
+      var title = doc.title.toLowerCase();
+      var score = 0;
+      if (q && hay.indexOf(q) !== -1) score += 8;
+      words.forEach(function (word) {
+        if (hasWord(hay, word)) score += word.length >= 6 ? 3 : 2;
+        if (hasWord(title, word)) score += 2;
+      });
+      return { doc: doc, score: score };
+    }).filter(function (row) {
+      return row.score >= 4;
+    }).sort(function (a, b) {
+      return b.score - a.score;
+    }).map(function (row) {
+      return row.doc;
     });
   }
 
@@ -121,6 +166,12 @@
       return;
     }
 
+    if (tier === "starter" && /overdue|past due|account|invoice|crm|collections/.test(q)) {
+      addMsg("bot", "Account lookup sits in the Standard sample, which connects one structured data source. This Starter view answers from the document library only. Try a handbook, SOP, or checklist question.");
+      addLog("Starter view kept the question on documents");
+      return;
+    }
+
     if ((tier === "standard" || tier === "pro") && wantsOverdue) {
       var overdue = ACCOUNTS.filter(function (a) { return a.status === "overdue"; });
       var policy = DOCS.filter(function (d) { return d.id === "escalate"; })[0];
@@ -128,7 +179,9 @@
       D.$("#query-box").textContent = "SELECT account_id, name, days_overdue\nFROM sample_invoices\nWHERE status = 'overdue'\nORDER BY days_overdue DESC;";
       state.filter = "overdue";
       D.$all("[data-filter]").forEach(function (btn) {
-        btn.classList.toggle("is-on", btn.getAttribute("data-filter") === "overdue");
+        var on = btn.getAttribute("data-filter") === "overdue";
+        btn.classList.toggle("is-on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
       });
       renderTable();
       addMsg("bot", overdue.length + " sample accounts are overdue: " + overdue.map(function (a) { return a.name; }).join(", ") + ". The escalation policy says to notify Finance after 14 days and pause premium pickups. Source: " + citeButton(policy) + ".");
@@ -144,7 +197,7 @@
       return;
     }
     var top = hits[0];
-    addMsg("bot", top.text + " Source: " + citeButton(top) + (hits[1] ? " · also " + citeButton(hits[1]) : "") + ".");
+    addMsg("bot", top.text + " Source: " + citeButton(top) + ".");
     addLog("Answered from " + top.title);
   }
 
@@ -175,6 +228,13 @@
       li.appendChild(btn);
       list.appendChild(li);
     });
+    if (!list.childElementCount) {
+      var empty = document.createElement("li");
+      empty.textContent = q
+        ? "No documents match that keyword in the libraries this role can open."
+        : "No sample documents are open for this role.";
+      list.appendChild(empty);
+    }
     var visible = DOCS.filter(function (d) { return allowedDoc(d, tier); }).length;
     D.$("#lib-count").textContent = tier === "pro"
       ? "3 sample libraries · " + visible + " documents in view for this role"
@@ -260,6 +320,11 @@
     document.addEventListener("click", function (event) {
       var cite = event.target.closest("[data-doc]");
       if (cite) openDoc(cite.getAttribute("data-doc"));
+    });
+    var closeBtn = D.$("#doc-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeDoc);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeDoc();
     });
     D.$all("[data-filter]").forEach(function (btn) {
       btn.addEventListener("click", function () {

@@ -40,7 +40,7 @@
   }
 
   function pageHtml(tier) {
-    var quote = '<form id="quote-form" class="field-grid"><div class="demo-field"><label for="q-name">Name <span class="req">Required</span></label><input id="q-name" name="name" autocomplete="name" required aria-required="true"></div><div class="demo-field"><label for="q-need">What do you need?</label><select id="q-need"><option>AC repair</option><option>Heating check</option><option>New system consult</option></select></div><button class="btn btn-primary btn-sm" type="submit">Send sample quote request</button><p id="quote-done" hidden role="status">Sample request saved in this browser. The company is fictional.</p></form>';
+    var quote = '<form id="quote-form" class="field-grid" novalidate><div class="demo-field"><label for="q-name">Name <span class="req">Required</span></label><input id="q-name" name="name" autocomplete="name" required aria-required="true" aria-describedby="quote-error"></div><div class="demo-field"><label for="q-need">What do you need?</label><select id="q-need"><option>AC repair</option><option>Heating check</option><option>New system consult</option></select></div><button class="btn btn-primary btn-sm" type="submit">Send sample quote request</button><p class="booking-error" id="quote-error" role="status"></p><p id="quote-done" hidden role="status">Sample request saved in this browser. The company is fictional.</p></form>';
     if (state.page === "home") {
       return "<h2>Same-week heating and cooling in Houston</h2><p>Westheimer Climate Co. is a fictional shop used for this sample site.</p><div class=\"site-cards\"><button type=\"button\" data-site-page=\"services\">See services</button><button type=\"button\" data-site-page=\"contact\">Request a quote</button></div>";
     }
@@ -52,9 +52,15 @@
     if (state.page === "install") return "<h2>Install</h2><p>Sample page for replacement consults. Load notes stay on the intake form.</p>";
     if (state.page === "about") return "<h2>About the shop</h2><p>A fictional neighborhood HVAC team used only in this demo. No real license or address is claimed.</p>";
     if (state.page === "areas") return "<h2>Service areas</h2><p>Sample coverage: Montrose, Heights, and West University. These neighborhoods are named only as demo geography.</p>";
-    if (state.page === "reviews") return "<h2>Reviews</h2><p>Sample comments from fictional customers. These notes stay in the demo.</p>";
-    if (state.page === "faq") return "<h2>FAQ</h2><p>Sample answers about visit windows, seasonal checks, and what to send before a consult.</p>";
-    if (state.page === "tools") return "<h2>Interactive quote tools</h2><p>Use the calculator beside the preview to estimate sample weekly jobs. Figures stay in this browser.</p>";
+    if (state.page === "reviews") {
+      return "<h2>Reviews</h2><p>Synthetic sample notes for this fictional shop. These are not real customer reviews.</p><div class=\"site-cards\"><article><strong>Sample note · Montrose</strong><p>The technician explained the frozen coil in plain language and left the filter size on the invoice.</p></article><article><strong>Sample note · Heights</strong><p>The visit window moved, and a same-day text made the change easy to plan around.</p></article><article><strong>Sample note · West University</strong><p>The seasonal check covered the thermostat schedule and what to watch before the next heat wave.</p></article></div>";
+    }
+    if (state.page === "faq") {
+      return "<h2>FAQ</h2><div class=\"site-cards\"><article><strong>When can a technician come?</strong><p>Sample windows are weekday mornings or afternoons. Same-week visits depend on the intake notes.</p></article><article><strong>What should I send before a consult?</strong><p>The system age, a photo of the thermostat, and whether the issue is no-cool, no-heat, or a strange noise.</p></article><article><strong>Do you offer seasonal checks?</strong><p>Yes. The sample shop books spring cooling checks and fall heating checks.</p></article></div>";
+    }
+    if (state.page === "tools") {
+      return "<h2>Interactive quote tools</h2><p>Move the weekly-inquiry and close-rate controls beside this preview. The estimate stays in this browser and uses synthetic figures only.</p><p id=\"tools-calc-mirror\" class=\"excerpt\"></p>";
+    }
     if (state.page === "book") {
       return "<h2>Book a visit</h2><p>Intake stays in this browser.</p><form id=\"book-form\" class=\"field-grid\"><div class=\"demo-field\"><label for=\"b-day\">Day</label><select id=\"b-day\"><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div class=\"demo-field\"><label for=\"b-window\">Window</label><select id=\"b-window\"><option>Morning</option><option>Afternoon</option></select></div><button class=\"btn btn-primary btn-sm\" type=\"submit\">Save sample booking</button><p id=\"book-done\" hidden role=\"status\">Sample booking saved." + (tier === "pro" ? " Calendar and CRM sync is shown beside the preview." : "") + "</p></form>";
     }
@@ -65,9 +71,10 @@
     nav(tier);
     var html = pageHtml(tier);
     if (tier === "pro") {
-      html += '<div class="qa-widget"><strong>Ask the site</strong><p id="site-qa" aria-live="polite">Ask about hours or a repair visit.</p><label class="sr-only" for="site-qa-input">Ask the sample site</label><input id="site-qa-input" placeholder="Ask a question"></div>';
+      html += '<form class="qa-widget" id="site-qa-form"><strong>Ask the site</strong><p id="site-qa" aria-live="polite">Ask about hours or a repair visit.</p><label class="sr-only" for="site-qa-input">Ask the sample site</label><div class="qa-widget-row"><input id="site-qa-input" placeholder="Ask a question"><button class="btn btn-sm" type="submit">Ask</button></div></form>';
     }
     D.$("#site-page").innerHTML = html;
+    if (tier === "pro" && state.page === "tools") updateCalc();
     D.$("#browser-url").textContent = "westheimer-climate.example/" + (state.page === "home" ? "" : state.page);
     D.$("#seo-title").textContent = "Westheimer Climate Co. · " + state.page;
     D.$("#seo-desc").textContent = "Sample local page for a fictional Houston HVAC shop. " + state.page + ".";
@@ -79,7 +86,10 @@
     D.$("#calc-calls-val").textContent = String(calls);
     D.$("#calc-close-val").textContent = close + "%";
     var jobs = Math.round(calls * (close / 100));
-    D.$("#calc-out").textContent = "At " + calls + " weekly inquiries and a " + close + "% sample close rate, the shop would book about " + jobs + " jobs. These figures are synthetic.";
+    var text = "At " + calls + " weekly inquiries and a " + close + "% sample close rate, the shop would book about " + jobs + " jobs. These figures are synthetic.";
+    D.$("#calc-out").textContent = text;
+    var mirror = D.$("#tools-calc-mirror");
+    if (mirror) mirror.textContent = text;
   }
 
   function onTier(tier) {
@@ -140,24 +150,37 @@
     D.$("#site-page").addEventListener("submit", function (event) {
       event.preventDefault();
       if (event.target.id === "quote-form") {
+        var name = (D.$("#q-name").value || "").trim();
+        var err = D.$("#quote-error");
+        if (name.length < 2) {
+          if (err) err.textContent = "Enter a name for the sample request.";
+          D.$("#q-name").setAttribute("aria-invalid", "true");
+          D.$("#q-name").focus();
+          return;
+        }
+        if (err) err.textContent = "";
+        D.$("#q-name").setAttribute("aria-invalid", "false");
         D.$("#quote-done").hidden = false;
         logEvent("Submitted sample quote form");
+      }
+      if (event.target.id === "site-qa-form") {
+        answerSiteQuestion();
       }
       if (event.target.id === "book-form") {
         D.$("#book-done").hidden = false;
         logEvent("Saved sample booking intake");
       }
     });
-    D.$("#site-page").addEventListener("keydown", function (event) {
-      if (event.key === "Enter" && event.target.id === "site-qa-input") {
-        event.preventDefault();
-        var q = event.target.value.toLowerCase();
-        D.$("#site-qa").textContent = /hour|open/.test(q)
-          ? "Sample hours: 7:30 AM to 6:00 PM, Monday through Saturday."
+    function answerSiteQuestion() {
+      var input = D.$("#site-qa-input");
+      var q = ((input && input.value) || "").toLowerCase();
+      D.$("#site-qa").textContent = /hour|open/.test(q)
+        ? "Sample hours: 7:30 AM to 6:00 PM, Monday through Saturday."
+        : /area|montrose|height|university/.test(q)
+          ? "Sample coverage includes Montrose, the Heights, and West University."
           : "The sample shop can take a repair visit or a replacement consult. Use Book or Contact.";
-        logEvent("Asked the sample site assistant");
-      }
-    });
+      logEvent("Asked the sample site assistant");
+    }
     D.$all("[data-viewport]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.viewport = btn.getAttribute("data-viewport");

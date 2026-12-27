@@ -8,7 +8,8 @@
     day: "Thu",
     slot: "10:30 AM",
     booked: false,
-    points: 180
+    points: 180,
+    redeemed: false
   };
 
   var TABS = {
@@ -52,21 +53,42 @@
     if (state.tab === "home") {
       body.innerHTML = '<div class="app-hero"><p>Montrose · sample studio</p><h2>Lumen &amp; Leaf</h2><p>Skin, massage, and quiet recovery rooms.</p></div><div class="app-sheet"><article class="app-card"><h3>Today</h3><p>Open 9:00 AM – 7:00 PM. Walk-ins waitlisted after 4:00 PM.</p></article><article class="app-card"><h3>Member note</h3><p>This studio is fictional. The app is a browser demo.</p></article></div>';
     } else if (state.tab === "services") {
-      body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif;padding-top:.4rem">Services</h2><button type="button" class="app-svc" data-pick="Glow facial"><strong>Glow facial</strong><span>50 minutes · sample menu</span></button><button type="button" class="app-svc" data-pick="Restorative massage"><strong>Restorative massage</strong><span>60 minutes</span></button><button type="button" class="app-svc" data-pick="Scalp ritual"><strong>Scalp ritual</strong><span>40 minutes</span></button></div>';
+      body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif;padding-top:.4rem">Services</h2><p class="app-pick-note" id="svc-pick-note" role="status"></p><button type="button" class="app-svc" data-pick="Glow facial"><strong>Glow facial</strong><span>50 minutes · sample menu</span></button><button type="button" class="app-svc" data-pick="Restorative massage"><strong>Restorative massage</strong><span>60 minutes</span></button><button type="button" class="app-svc" data-pick="Scalp ritual"><strong>Scalp ritual</strong><span>40 minutes</span></button></div>';
+      markPickedService();
     } else if (state.tab === "book") {
       body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif">Book</h2><p style="font-size:.8rem;color:#57534e">Pick a service, day, and time. Saved on this phone only.</p><p id="svc-slots-label" style="margin-top:.6rem;font-size:.75rem;font-weight:700">Service</p><div class="slot-grid" id="svc-slots" role="group" aria-labelledby="svc-slots-label"></div><p id="day-slots-label" style="margin-top:.6rem;font-size:.75rem;font-weight:700">Day</p><div class="slot-grid" id="day-slots" role="group" aria-labelledby="day-slots-label"></div><p id="time-slots-label" style="margin-top:.6rem;font-size:.75rem;font-weight:700">Time</p><div class="slot-grid" id="time-slots" role="group" aria-labelledby="time-slots-label"></div><button type="button" class="app-btn" id="confirm-book">Confirm booking</button><p id="book-confirm" role="status" style="margin-top:.5rem;font-size:.8rem"></p></div>';
       fillSlots();
+      if (state.booked) {
+        D.$("#book-confirm").textContent = "Saved: " + state.service + " · " + state.day + " · " + state.slot + ". Nothing was sent to a server.";
+      }
     } else if (state.tab === "ask") {
       body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif">Concierge</h2><p style="font-size:.8rem;color:#57534e">Answers from the sample studio notes.</p><div class="slot-grid"><button type="button" data-ask="hours">Hours</button><button type="button" data-ask="parking">Parking</button><button type="button" data-ask="cancel">Cancel</button></div><p id="ask-answer" style="margin-top:.7rem;font-size:.82rem;color:#44403c">Ask a sample question.</p></div>';
     } else if (state.tab === "rewards") {
-      body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif">Rewards</h2><p style="font-size:.8rem">Sample wallet · ' + state.points + ' points</p><div class="loyalty-bar" aria-hidden="true"><span style="width:' + Math.min(100, state.points / 3) + '%"></span></div><article class="app-card"><h3>Next perk</h3><p>Complimentary scalp add-on at 240 points.</p></article><button type="button" class="app-btn" id="redeem-btn">Redeem 80 points</button></div>';
+      var canRedeem = state.points >= 80;
+      body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif">Rewards</h2><p style="font-size:.8rem">Sample wallet · ' + state.points + ' points</p><div class="loyalty-bar" aria-hidden="true"><span style="width:' + Math.min(100, state.points / 3) + '%"></span></div><article class="app-card"><h3>Next perk</h3><p>Complimentary scalp add-on at 240 points.</p></article><button type="button" class="app-btn" id="redeem-btn"' + (canRedeem ? "" : " disabled") + ">" + (canRedeem ? "Redeem 80 points" : "Need 80 points to redeem") + "</button><p id=\"redeem-note\" role=\"status\" style=\"margin-top:.5rem;font-size:.8rem\">" + (state.redeemed ? "Sample perk redeemed. Points stay on this phone." : "") + "</p></div>";
     } else if (state.tab === "alerts") {
       body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif">Alerts</h2><article class="app-card"><h3>Studio note</h3><p>Thursday evenings now include a later massage slot. Sample notice.</p></article></div>';
     }
   }
 
+  function markPickedService() {
+    D.$all("[data-pick]").forEach(function (btn) {
+      var on = btn.getAttribute("data-pick") === state.service;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var note = D.$("#svc-pick-note");
+    if (note) note.textContent = "Selected: " + state.service + ".";
+  }
+
   function fillSlots() {
     var svc = D.$("#svc-slots");
+    var days = D.$("#day-slots");
+    var times = D.$("#time-slots");
+    if (!svc || !days || !times) return;
+    svc.replaceChildren();
+    days.replaceChildren();
+    times.replaceChildren();
     ["Glow facial", "Restorative massage", "Scalp ritual"].forEach(function (name) {
       var b = document.createElement("button");
       b.type = "button";
@@ -76,7 +98,6 @@
       b.addEventListener("click", function () { state.service = name; fillSlots(); });
       svc.appendChild(b);
     });
-    var days = D.$("#day-slots");
     ["Thu", "Fri", "Sat"].forEach(function (name) {
       var b = document.createElement("button");
       b.type = "button";
@@ -86,7 +107,6 @@
       b.addEventListener("click", function () { state.day = name; fillSlots(); });
       days.appendChild(b);
     });
-    var times = D.$("#time-slots");
     ["10:30 AM", "1:00 PM", "4:30 PM"].forEach(function (name) {
       var b = document.createElement("button");
       b.type = "button";
@@ -96,16 +116,11 @@
       b.addEventListener("click", function () { state.slot = name; fillSlots(); });
       times.appendChild(b);
     });
-    D.$("#confirm-book").addEventListener("click", function () {
-      state.booked = true;
-      var confirm = D.$("#book-confirm");
-      confirm.setAttribute("role", "status");
-      confirm.textContent = "Saved: " + state.service + " · " + state.day + " · " + state.slot + ". Nothing was sent to a server.";
-      setPush("Booking saved", state.service + " on " + state.day + " at " + state.slot + ".");
-    });
   }
 
   function onTier(tier) {
+    var banner = D.$("#phone-push");
+    if (banner) banner.hidden = true;
     renderTabs(tier);
     var cap = D.$("#cap-copy");
     if (tier === "starter") cap.textContent = "Branded iPhone and Android sample app with push notifications. The client owns the app and the store accounts.";
@@ -176,7 +191,16 @@
         if ((TABS[tiers.get()] || []).indexOf("book") !== -1) {
           state.tab = "book";
           renderTabs(tiers.get());
+        } else {
+          markPickedService();
         }
+      }
+      if (event.target.id === "confirm-book") {
+        state.booked = true;
+        var confirm = D.$("#book-confirm");
+        confirm.setAttribute("role", "status");
+        confirm.textContent = "Saved: " + state.service + " · " + state.day + " · " + state.slot + ". Nothing was sent to a server.";
+        setPush("Booking saved", state.service + " on " + state.day + " at " + state.slot + ".");
       }
       var ask = event.target.closest("[data-ask]");
       if (ask) {
@@ -190,7 +214,9 @@
         answer.textContent = map[ask.getAttribute("data-ask")];
       }
       if (event.target.id === "redeem-btn") {
-        state.points = Math.max(0, state.points - 80);
+        if (state.points < 80) return;
+        state.points -= 80;
+        state.redeemed = true;
         renderScreen();
       }
     });

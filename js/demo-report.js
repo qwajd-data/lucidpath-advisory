@@ -59,6 +59,14 @@
     return ids.slice(0, max);
   }
 
+  function clearOutput() {
+    state.lastText = "";
+    var box = D.$("#report-output");
+    if (box) box.hidden = true;
+    var status = D.$("#gen-state");
+    if (status) status.hidden = true;
+  }
+
   function currentTemplate(tier) {
     if (tier === "starter") return "brief";
     var pick = D.$("input[name='template']:checked");
@@ -82,7 +90,7 @@
 
   function buildReport(tier) {
     var ids = selectedSources(tier);
-    if (!ids.length) ids = ["ops"];
+    if (!ids.length) return "";
     var template = currentTemplate(tier);
     var bits = ids.map(function (id) { return SOURCES[id]; });
     var title = TEMPLATES[template];
@@ -129,10 +137,16 @@
 
   function generate(tier) {
     if (state.generating) return;
-    state.generating = true;
     var status = D.$("#gen-state");
     var btn = D.$("#generate-btn");
+    if (!selectedSources(tier).length) {
+      status.hidden = false;
+      status.textContent = "Select at least one source before generating a report.";
+      return;
+    }
+    state.generating = true;
     status.hidden = false;
+    status.innerHTML = '<span class="spinner" aria-hidden="true"></span> Reading the sample sources…';
     btn.disabled = true;
     window.setTimeout(function () {
       renderOutput(buildReport(tier));
@@ -173,6 +187,13 @@
       });
       list.appendChild(btn);
     });
+    var visible = THEMES.filter(function (t) {
+      return state.sentiment === "all" || t.sentiment === state.sentiment;
+    });
+    if (visible.length && visible.every(function (t) { return t.id !== state.theme; })) {
+      state.theme = visible[0].id;
+      return renderThemes();
+    }
     var active = THEMES.filter(function (t) { return t.id === state.theme; })[0] || THEMES[0];
     D.$("#theme-excerpt").textContent = active.excerpt + " Synthetic excerpt from fictional family comments.";
     var svg = D.$("#theme-chart");
@@ -207,6 +228,7 @@
     renderSchedule();
     if (tier !== "starter") renderQuality(tier);
     if (tier === "pro") renderThemes();
+    clearOutput();
   }
 
   function init() {
@@ -249,7 +271,13 @@
     });
 
     D.$all("[data-source]").forEach(function (box) {
-      box.addEventListener("change", function () { capSources(tiers.get()); });
+      box.addEventListener("change", function () {
+        capSources(tiers.get());
+        clearOutput();
+      });
+    });
+    D.$all("input[name='starter-source'], input[name='template']").forEach(function (input) {
+      input.addEventListener("change", clearOutput);
     });
     D.$("#generate-btn").addEventListener("click", function () { generate(tiers.get()); });
     D.$("#copy-btn").addEventListener("click", function () {

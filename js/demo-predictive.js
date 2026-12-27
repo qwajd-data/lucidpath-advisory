@@ -84,10 +84,13 @@
         return [w, String(rev[i]), String(jobs[i])];
       }));
     } else if (state.tab === "pipeline") {
-      D.barChart(svg, weeks, pipe, "#0f766e");
-      svg.setAttribute("aria-label", "Sample pipeline count by week");
-      D.chartTable(svg, "Sample pipeline count by week", ["Week", "Open pipeline"], weeks.map(function (w, i) {
-        return [w, String(pipe[i])];
+      D.lineChart(svg, [
+        { values: rev, color: "#0f766e" },
+        { values: pipe, color: "#d97706" }
+      ], { label: "Sample revenue index and open pipeline" });
+      svg.setAttribute("aria-label", "Sample revenue index and open pipeline");
+      D.chartTable(svg, "Sample revenue index and open pipeline", ["Week", "Revenue index", "Open pipeline"], weeks.map(function (w, i) {
+        return [w, String(rev[i]), String(pipe[i])];
       }));
     } else {
       D.lineChart(svg, [{ values: util, color: "#0f766e" }], { label: "Sample crew utilization" });
@@ -241,7 +244,13 @@
       state.view = "kpi";
       state.forecastSeg = "all";
     }
-    if (tier !== "pro") state.forecastSeg = "all";
+    if (tier !== "pro") {
+      state.forecastSeg = "all";
+      if (["hvac", "plumbing", "core", "priority", "plus"].indexOf(state.segment) !== -1) {
+        state.segment = "all";
+        if (D.$("#segment")) D.$("#segment").value = "all";
+      }
+    }
     showView(tier);
     renderPipeline(tier);
     renderKpis();
@@ -356,7 +365,9 @@
     D.$all("[data-plus-seg]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.segment = btn.getAttribute("data-plus-seg");
-        D.$("#segment").value = ["all", "north", "gulf"].indexOf(state.segment) !== -1 ? state.segment : "all";
+        if (D.$("#segment").querySelector('option[value="' + state.segment + '"]')) {
+          D.$("#segment").value = state.segment;
+        }
         renderSegmentKpis();
         D.$all("[data-plus-seg]").forEach(function (b) {
           b.setAttribute("aria-pressed", b === btn ? "true" : "false");
