@@ -528,7 +528,12 @@
   gap: .6rem 1.25rem;
 }
 
-.intake-footer a { font-weight: 600; }
+.intake-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
 
 @media (min-width: 720px) {
   .intake-main { padding: 2.6rem 0 3.25rem; }

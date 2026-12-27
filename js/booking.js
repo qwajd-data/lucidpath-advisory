@@ -725,6 +725,14 @@
     if (document.activeElement === phoneInput && start === before.length) {
       phoneInput.setSelectionRange(phoneInput.value.length, phoneInput.value.length);
     }
+    setFieldError("booking-phone", "");
+  });
+
+  ["booking-name", "booking-email", "booking-topic"].forEach(function (id) {
+    var field = document.getElementById(id);
+    if (!field) return;
+    field.addEventListener("input", function () { setFieldError(id, ""); });
+    field.addEventListener("change", function () { setFieldError(id, ""); });
   });
 
   form.addEventListener("submit", function (e) {

@@ -271,7 +271,13 @@ main:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   line-height: 1.45;
   color: var(--text-soft);
 }
-.hero-intake a { font-weight: 600; white-space: nowrap; }
+.hero-intake a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  white-space: nowrap;
+}
 
 @media (min-width: 960px) {
   .hero { padding: 3.25rem 0 2.75rem; }
@@ -441,7 +447,13 @@ main:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .footer-founder { font-size: .82rem; color: var(--text-muted); }
 .footer-role { font-size: .88rem; color: var(--text-muted); }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
-.footer-nav a { color: var(--text-soft); font-size: .95rem; }
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-soft);
+  font-size: .95rem;
+}
 .footer-nav a:hover { color: var(--accent); }
 .footer-nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 .footer-bottom {
@@ -716,7 +728,7 @@ body.modal-open {
 @media (max-width: 420px) {
   .booking-modal { padding: .5rem; }
   .booking-dialog { max-height: 96vh; border-radius: 18px; }
-  .booking-cal-day { min-height: 36px; font-size: .9rem; }
+  .booking-cal-day { min-height: 44px; font-size: .9rem; }
 }
 
 /* ---------- Multi-page layout ---------- */
@@ -889,10 +901,16 @@ body.modal-open {
   .footer-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: .28rem .8rem;
+    gap: .15rem .8rem;
     width: 100%;
   }
-  .footer-nav a { font-size: .86rem; line-height: 1.35; }
+  .footer-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: .86rem;
+    line-height: 1.35;
+  }
   .footer-nav a[href="https://qwajd-data.github.io/"] { grid-column: 1 / -1; }
   .footer-nav a[href="accessibility.html"],
   .footer-nav a[href="../accessibility.html"] { grid-column: 1 / -1; }
