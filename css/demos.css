@@ -326,6 +326,7 @@
 .app-svc:first-child { border-top: 0; }
 .app-svc.is-on { color: #9f1239; }
 .app-pick-note { margin: .35rem 0 .2rem; font-size: .78rem; color: #57534e; }
+.app-pick-detail { margin: 0 0 .55rem; font-size: .78rem; color: #44403c; }
 .app-svc strong { display: block; font-size: .88rem; }
 .app-svc span { font-size: .75rem; color: #78716c; }
 .app-btn {

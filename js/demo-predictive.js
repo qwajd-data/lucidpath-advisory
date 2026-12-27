@@ -103,12 +103,17 @@
 
   function scaleForecast(pack) {
     var factor = { all: 1, north: 0.34, gulf: 0.4, hvac: 0.51 }[state.forecastSeg] || 1;
+    var mapeBySeg = {
+      revenue: { all: "4.1%", north: "4.6%", gulf: "3.8%", hvac: "4.4%" },
+      demand: { all: "3.6%", north: "4.0%", gulf: "3.3%", hvac: "3.9%" },
+      churn: { all: "5.0%", north: "5.4%", gulf: "4.7%", hvac: "5.2%" }
+    };
     function scale(values) { return values.map(function (v) { return Math.round(v * factor * 10) / 10; }); }
     return {
       hist: scale(pack.hist),
       pred: scale(pack.pred),
       actual: scale(pack.actual),
-      mape: pack.mape
+      mape: (mapeBySeg[state.target] && mapeBySeg[state.target][state.forecastSeg]) || pack.mape
     };
   }
 

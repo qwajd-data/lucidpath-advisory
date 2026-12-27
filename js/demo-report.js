@@ -5,31 +5,66 @@
   var SOURCES = {
     ops: {
       name: "Weekly ops notes",
-      text: "Week of Dec 14: 42 visits completed, 3 missed because of weather on the east side. Two nurses flagged delayed supply drops. Family callbacks averaged 11 minutes."
+      text: "Week of Dec 14: 42 visits completed, 3 missed because of weather on the east side. Two nurses flagged delayed supply drops. Family callbacks averaged 11 minutes.",
+      briefKnow: "Ops notes show 42 completed visits and 3 weather misses on the east side. Two nurses flagged late supply drops, and family callbacks averaged 11 minutes.",
+      briefNext: "Rebuild the east-side supply drop for the missed homes and keep a weather callback list for Monday huddle.",
+      opsWatch: "Weather misses, delayed east-side kits, and 11-minute family callbacks.",
+      client: "This week the sample agency completed 42 visits. Three east-side visits moved because of weather, and nurses followed up with those families.",
+      theme: "Visit timing and supply delays are the loudest tags in the weekly ops notes."
     },
     call: {
       name: "Call transcript",
-      text: "Caller asked whether weekend coverage includes wound care. Scheduler confirmed Saturday mornings. Caller mentioned a delayed discharge packet from the hospital."
+      text: "Caller asked whether weekend coverage includes wound care. Scheduler confirmed Saturday mornings. Caller mentioned a delayed discharge packet from the hospital.",
+      briefKnow: "A caller asked whether weekend coverage includes wound care. The scheduler confirmed Saturday mornings, and the caller also flagged a delayed hospital discharge packet.",
+      briefNext: "Add weekend wound-care coverage to the scheduler script and chase the delayed discharge packet with the referring hospital.",
+      opsWatch: "Saturday wound-care coverage and the delayed hospital discharge packet.",
+      client: "A family called about weekend wound care. Saturday morning coverage is available, and the office is following up on a delayed hospital discharge packet.",
+      theme: "The call transcript centers on weekend wound-care access and a delayed discharge packet."
     },
     crm: {
       name: "CRM notes",
-      text: "Account Magnolia East: referral partner asked for a Friday census. Two new physician offices requested intake packets. One stalled referral cited missing insurance notes."
+      text: "Account Magnolia East: referral partner asked for a Friday census. Two new physician offices requested intake packets. One stalled referral cited missing insurance notes.",
+      briefKnow: "CRM notes show Magnolia East’s referral partner asking for a Friday census. Two physician offices requested intake packets, and one referral stalled on missing insurance notes.",
+      briefNext: "Send the Friday census to Magnolia East, mail the two intake packets, and collect the missing insurance notes on the stalled referral.",
+      opsWatch: "Friday census request, two intake-packet asks, and one stalled referral.",
+      client: "Referral partners asked for a Friday census, and two new physician offices requested intake packets. One referral is waiting on insurance notes.",
+      theme: "CRM notes highlight referral follow-up and stalled intake paperwork."
     },
     tickets: {
       name: "Support tickets",
-      text: "Ticket 1842: portal login loop for a family caregiver. Ticket 1849: visit window changed without a text. Ticket 1855: request for Spanish discharge instructions."
+      text: "Ticket 1842: portal login loop for a family caregiver. Ticket 1849: visit window changed without a text. Ticket 1855: request for Spanish discharge instructions.",
+      briefKnow: "Support logged a family-portal login loop, a visit window that changed without a text, and a request for Spanish discharge instructions.",
+      briefNext: "Clear the portal login loop, send a same-day text when a visit window moves, and queue Spanish discharge instructions.",
+      opsWatch: "Portal login loop, unannounced window change, and Spanish discharge instructions.",
+      client: "Families reported a portal login loop and a visit-window change that arrived without a text. One household asked for Spanish discharge instructions.",
+      theme: "Support tickets point to portal access, visit-window texts, and language support."
     },
     finance: {
       name: "Weekly financials",
-      text: "Synthetic ledger: visit volume held steady, overtime clustered on Thursday evenings, supply variance rose after the weather delays. No client names in this extract."
+      text: "Synthetic ledger: visit volume held steady, overtime clustered on Thursday evenings, supply variance rose after the weather delays. No client names in this extract.",
+      briefKnow: "The synthetic ledger shows steady visit volume, overtime clustered on Thursday evenings, and a supply variance after the weather delays. No client names appear in this extract.",
+      briefNext: "Review Thursday-evening overtime with scheduling and match the supply variance to the weather-delayed kits.",
+      opsWatch: "Thursday-evening overtime and supply variance after the weather delays.",
+      client: "Visit volume held steady this week. The office is reviewing Thursday-evening staffing and supply use after the weather delays.",
+      theme: "The ledger excerpt flags Thursday overtime and supply variance, without client names."
     },
     survey: {
       name: "Family survey comments",
-      text: "Comments mention kind nurses, two notes about late arrival windows, and one request for clearer medication lists after discharge."
+      text: "Comments mention kind nurses, two notes about late arrival windows, and one request for clearer medication lists after discharge.",
+      briefKnow: "Family survey comments praise kind nurses, note two late arrival windows, and ask for clearer medication lists after discharge.",
+      briefNext: "Keep the nurse-communication examples in the next huddle and tighten the two late arrival windows named in the survey.",
+      opsWatch: "Two late arrival windows and one request for a clearer medication list.",
+      client: "Families described kind nurses, asked for tighter arrival windows, and requested clearer medication lists after discharge.",
+      theme: "Survey comments stay positive on nurse communication and mixed on visit timing."
     },
     field: {
       name: "Field visit notes",
-      text: "Clinician notes: two homes needed a second wound-care kit. One visit started late after a gate code failed. Education on fall risk was completed at four homes."
+      text: "Clinician notes: two homes needed a second wound-care kit. One visit started late after a gate code failed. Education on fall risk was completed at four homes.",
+      briefKnow: "Field notes show two homes that needed a second wound-care kit, one late start after a failed gate code, and fall-risk education completed at four homes.",
+      briefNext: "Restock second wound-care kits for those two homes and confirm gate codes before the next visit window.",
+      opsWatch: "Second wound-care kits, a failed gate code, and fall-risk education at four homes.",
+      client: "Clinicians completed fall-risk education at four homes. Two homes needed an extra wound-care kit, and one visit started late after a gate-code issue.",
+      theme: "Field notes focus on wound-care kits, arrival delays, and fall-risk education."
     }
   };
 
@@ -55,7 +90,10 @@
       return [pick ? pick.value : "ops"];
     }
     var max = tier === "pro" ? 5 : 3;
-    var ids = D.$all("[data-source]:checked").map(function (el) { return el.getAttribute("data-source"); });
+    var allowed = tier === "pro" ? ["crm", "tickets", "finance", "survey", "field"] : ["crm", "tickets", "finance"];
+    var ids = D.$all("[data-source]:checked").map(function (el) { return el.getAttribute("data-source"); }).filter(function (id) {
+      return allowed.indexOf(id) !== -1;
+    });
     return ids.slice(0, max);
   }
 
@@ -75,7 +113,11 @@
 
   function capSources(tier) {
     var max = tier === "pro" ? 5 : tier === "standard" ? 3 : 1;
+    var allowed = tier === "pro" ? ["crm", "tickets", "finance", "survey", "field"] : ["crm", "tickets", "finance"];
     var boxes = D.$all("[data-source]");
+    boxes.forEach(function (box) {
+      if (allowed.indexOf(box.getAttribute("data-source")) === -1) box.checked = false;
+    });
     var checked = 0;
     boxes.forEach(function (box) {
       if (box.checked) checked += 1;
@@ -88,11 +130,19 @@
     if (note) note.textContent = "Select up to " + max + " source" + (max === 1 ? "" : "s") + ".";
   }
 
+  function sourceList(ids) {
+    return ids.map(function (id) { return SOURCES[id]; });
+  }
+
+  function joinSentences(parts) {
+    return parts.filter(Boolean).join(" ");
+  }
+
   function buildReport(tier) {
     var ids = selectedSources(tier);
     if (!ids.length) return "";
     var template = currentTemplate(tier);
-    var bits = ids.map(function (id) { return SOURCES[id]; });
+    var bits = sourceList(ids);
     var title = TEMPLATES[template];
     var lines = [];
     lines.push(title + " · Magnolia Ridge Home Health");
@@ -102,27 +152,33 @@
     lines.push("");
     if (template === "brief") {
       lines.push("What leadership should know");
-      lines.push("Visit volume held, with weather misses on the east side and a handful of family callbacks about timing and portal access.");
+      bits.forEach(function (b) { lines.push(b.briefKnow); });
+      if (bits.length > 1) {
+        lines.push("Taken together, these " + bits.length + " sources point leadership at " + bits.map(function (b) { return b.name.toLowerCase(); }).join(", ") + ".");
+      }
       lines.push("");
       lines.push("Recommended next step");
-      lines.push("Confirm weekend wound-care coverage in the scheduler script, and send a same-day text when a visit window moves.");
+      bits.forEach(function (b) { lines.push(b.briefNext); });
     } else if (template === "ops") {
       lines.push("Operations digest");
       bits.forEach(function (b) { lines.push("• " + b.name + ": " + b.text); });
       lines.push("");
-      lines.push("Watch items: supply drops, portal login, and late Thursday starts.");
+      lines.push("Watch items: " + bits.map(function (b) { return b.opsWatch; }).join(" "));
     } else {
       lines.push("Client-facing summary");
-      lines.push("This week the sample agency completed scheduled visits, followed up on family questions, and logged two access issues for the portal team.");
-      lines.push("Families asked for clearer arrival windows and discharge instructions. Those requests are queued for the next huddle.");
+      bits.forEach(function (b) { lines.push(b.client); });
+      lines.push("These notes stay in plain language for families and referral partners. Internal ticket numbers and ledger labels stay out of this summary.");
     }
+    lines.push("");
+    lines.push("Source excerpts");
+    bits.forEach(function (b) { lines.push(b.name + ": " + b.text); });
     if (tier === "standard" || tier === "pro") {
       lines.push("");
-      lines.push("Quality checks: brand voice matched, sources named, and no empty sections.");
+      lines.push("Quality checks: brand voice matched, " + bits.map(function (b) { return b.name; }).join(", ") + " named, and no empty sections.");
     }
     if (tier === "pro") {
       lines.push("");
-      lines.push("Theme snapshot: visit timing and nurse communication remain the loudest tags in the sample comments.");
+      lines.push("Theme snapshot: " + joinSentences(bits.map(function (b) { return b.theme; })));
       lines.push("Trend note: nurse communication mentions rose across the last four sample weeks.");
     }
     return lines.join("\n");
@@ -211,9 +267,10 @@
     var list = D.$("#quality-checks");
     if (!list || tier === "starter") return;
     list.replaceChildren();
+    var names = selectedSources(tier).map(function (id) { return SOURCES[id] && SOURCES[id].name; }).filter(Boolean);
     [
       "Brand voice matched to the sample style guide.",
-      "Each selected source is named in the report.",
+      names.length ? "Named sources: " + names.join(", ") + "." : "Each selected source is named in the report.",
       "No empty sections in the generated output."
     ].forEach(function (text) {
       var li = document.createElement("li");
@@ -263,7 +320,7 @@
         }
       },
       unlock: {
-        starter: "This sample uses one text source and one executive brief.",
+        starter: "Starter generates one executive brief from the source you pick.",
         standard: "This sample lets you pick up to three sources, three templates, a schedule, and quality checks.",
         pro: "This sample opens up to five sources and a theme review dashboard."
       },

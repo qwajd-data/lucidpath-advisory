@@ -62,7 +62,7 @@
       return "<h2>Interactive quote tools</h2><p>Move the weekly-inquiry and close-rate controls beside this preview. The estimate stays in this browser and uses synthetic figures only.</p><p id=\"tools-calc-mirror\" class=\"excerpt\"></p>";
     }
     if (state.page === "book") {
-      return "<h2>Book a visit</h2><p>Intake stays in this browser.</p><form id=\"book-form\" class=\"field-grid\"><div class=\"demo-field\"><label for=\"b-day\">Day</label><select id=\"b-day\"><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div class=\"demo-field\"><label for=\"b-window\">Window</label><select id=\"b-window\"><option>Morning</option><option>Afternoon</option></select></div><button class=\"btn btn-primary btn-sm\" type=\"submit\">Save sample booking</button><p id=\"book-done\" hidden role=\"status\">Sample booking saved." + (tier === "pro" ? " Calendar and CRM sync is shown beside the preview." : "") + "</p></form>";
+      return "<h2>Book a visit</h2><p>Intake stays in this browser.</p><form id=\"book-form\" class=\"field-grid\"><div class=\"demo-field\"><label for=\"b-day\">Day</label><select id=\"b-day\"><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div class=\"demo-field\"><label for=\"b-window\">Window</label><select id=\"b-window\"><option>Morning</option><option>Afternoon</option></select></div><button class=\"btn btn-primary btn-sm\" type=\"submit\">Save sample booking</button><p id=\"book-done\" hidden role=\"status\"></p></form>";
     }
     return "<h2>Contact and quote</h2><p>Tell the sample shop what failed.</p>" + quote;
   }
@@ -76,8 +76,22 @@
     D.$("#site-page").innerHTML = html;
     if (tier === "pro" && state.page === "tools") updateCalc();
     D.$("#browser-url").textContent = "westheimer-climate.example/" + (state.page === "home" ? "" : state.page);
-    D.$("#seo-title").textContent = "Westheimer Climate Co. · " + state.page;
-    D.$("#seo-desc").textContent = "Sample local page for a fictional Houston HVAC shop. " + state.page + ".";
+    var seo = {
+      home: { title: "Westheimer Climate Co. · Same-week heating and cooling in Houston", desc: "Fictional Houston HVAC shop offering same-week heating and cooling visits." },
+      services: { title: "Services · Westheimer Climate Co.", desc: "Repair, seasonal checks, and replacement consults for the sample HVAC shop." },
+      repair: { title: "AC repair · Westheimer Climate Co.", desc: "No-cool calls, frozen coils, and thermostat faults for the fictional shop." },
+      install: { title: "System install consults · Westheimer Climate Co.", desc: "Replacement consults with load notes kept on the sample intake form." },
+      about: { title: "About the shop · Westheimer Climate Co.", desc: "A fictional neighborhood HVAC team used only in this demo." },
+      areas: { title: "Service areas · Westheimer Climate Co.", desc: "Sample coverage for Montrose, the Heights, and West University." },
+      reviews: { title: "Sample notes · Westheimer Climate Co.", desc: "Synthetic sample notes for the fictional shop. These are not real customer reviews." },
+      faq: { title: "FAQ · Westheimer Climate Co.", desc: "Sample answers about visit windows, consult prep, and seasonal checks." },
+      book: { title: "Book a visit · Westheimer Climate Co.", desc: "Sample intake for a weekday or Saturday visit window." },
+      tools: { title: "Quote tools · Westheimer Climate Co.", desc: "Interactive sample calculator for weekly inquiries and close rate." },
+      contact: { title: "Contact and quote · Westheimer Climate Co.", desc: "Sample quote form for AC repair, heating checks, or a new system consult." }
+    };
+    var meta = seo[state.page] || seo.home;
+    if (D.$("#seo-title")) D.$("#seo-title").textContent = meta.title;
+    if (D.$("#seo-desc")) D.$("#seo-desc").textContent = meta.desc;
   }
 
   function updateCalc() {
@@ -160,25 +174,37 @@
         }
         if (err) err.textContent = "";
         D.$("#q-name").setAttribute("aria-invalid", "false");
+        var need = D.$("#q-need") ? D.$("#q-need").value : "AC repair";
         D.$("#quote-done").hidden = false;
-        logEvent("Submitted sample quote form");
+        D.$("#quote-done").textContent = "Sample request saved for " + name + " · " + need + ". The company is fictional.";
+        logEvent("Submitted sample quote form · " + need);
       }
       if (event.target.id === "site-qa-form") {
         answerSiteQuestion();
       }
       if (event.target.id === "book-form") {
+        var day = D.$("#b-day") ? D.$("#b-day").value : "Thursday";
+        var windowName = D.$("#b-window") ? D.$("#b-window").value : "Morning";
         D.$("#book-done").hidden = false;
-        logEvent("Saved sample booking intake");
+        D.$("#book-done").textContent = "Sample booking saved for " + day + " " + windowName.toLowerCase() + "." + (tiers.get() === "pro" ? " Calendar and CRM sync is shown beside the preview." : "");
+        logEvent("Saved sample booking · " + day + " " + windowName);
+        var crm = D.$("#crm-preview");
+        if (crm && tiers.get() === "pro") {
+          crm.textContent = "Next sample opening: " + day + " " + windowName.toLowerCase() + " · intake tagged from the Book form.";
+        }
       }
     });
     function answerSiteQuestion() {
       var input = D.$("#site-qa-input");
       var q = ((input && input.value) || "").toLowerCase();
-      D.$("#site-qa").textContent = /hour|open/.test(q)
-        ? "Sample hours: 7:30 AM to 6:00 PM, Monday through Saturday."
-        : /area|montrose|height|university/.test(q)
-          ? "Sample coverage includes Montrose, the Heights, and West University."
-          : "The sample shop can take a repair visit or a replacement consult. Use Book or Contact.";
+      var reply = "The sample shop can take a repair visit or a replacement consult. Use Book or Contact.";
+      if (/hour|open/.test(q)) reply = "Sample hours: 7:30 AM to 6:00 PM, Monday through Saturday.";
+      else if (/area|montrose|height|university/.test(q)) reply = "Sample coverage includes Montrose, the Heights, and West University.";
+      else if (/repair|frozen|coil|no-cool|thermostat|no cool/.test(q)) reply = "Repair visits cover no-cool calls, frozen coils, and thermostat faults. A technician window is confirmed after intake.";
+      else if (/install|replac|new system|consult/.test(q)) reply = "Replacement consults stay on the Install page. Load notes are collected on the intake form.";
+      else if (/book|visit|window|saturday|thursday|friday/.test(q)) reply = "Sample booking windows are Thursday, Friday, or Saturday, morning or afternoon. Intake stays in this browser.";
+      else if (/seasonal|spring|fall|check/.test(q)) reply = "The sample shop books spring cooling checks and fall heating checks.";
+      D.$("#site-qa").textContent = reply;
       logEvent("Asked the sample site assistant");
     }
     D.$all("[data-viewport]").forEach(function (btn) {

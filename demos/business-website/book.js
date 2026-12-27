@@ -51,8 +51,14 @@
       note = "A planning session covers withholding, estimates, and entity questions. Notice support is scoped after we read the letter. This range is a planning figure, not a final quote.";
     }
 
-    $("#estimate-range").textContent = band(low);
-    $("#estimate-note").textContent = note;
+    var extraName = {
+      individual: x === 1 ? "extra schedule" : "extra schedules",
+      business: x === 1 ? "owner filing" : "owner filings",
+      books: x === 1 ? "account" : "accounts",
+      planning: x === 1 ? "follow-up item" : "follow-up items"
+    }[kind] || (x === 1 ? "add-on" : "add-ons");
+    $("#estimate-range").textContent = band(low) + " · level " + c + " · " + x + " " + extraName;
+    $("#estimate-note").textContent = note + " Current controls: complexity " + c + " of 5 and " + x + " " + extraName + ".";
     $("#complexity-val").textContent = String(c);
     $("#extras-val").textContent = String(x);
     updateComplexityLabel();
