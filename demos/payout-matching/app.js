@@ -41,6 +41,26 @@
     return ids && ids.length ? ids.join(", ") : "None";
   }
 
+  function formatDay(iso) {
+    var parts = String(iso || "").split("-");
+    if (parts.length !== 3) return iso || "";
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var month = months[parseInt(parts[1], 10) - 1] || parts[1];
+    return month + " " + parseInt(parts[2], 10) + ", " + parts[0];
+  }
+
+  function paymentTitle(item) {
+    var who = item.customer || item.description || sourceLabel(item.source);
+    return who + " · " + money(item.amountCents);
+  }
+
+  function appendId(parent, id) {
+    var line = document.createElement("p");
+    line.className = "pm-id";
+    line.textContent = id;
+    parent.appendChild(line);
+  }
+
   function setTab(name, focusTab) {
     currentTab = name;
     $all("[data-pm-tab]").forEach(function (btn) {
@@ -76,6 +96,7 @@
         type: "Charge",
         id: row.txnId,
         date: row.txnDate,
+        who: row.customer || row.description || "Charge",
         detail: row.description || row.customer || "—",
         amount: row.amountCents,
         fee: row.feeCents,
@@ -87,6 +108,7 @@
         type: "Refund",
         id: row.txnId,
         date: row.txnDate,
+        who: row.customer || row.description || "Refund",
         detail: row.description || "—",
         amount: row.amountCents,
         fee: row.feeCents,
@@ -107,15 +129,15 @@
       head.className = "pm-payout-head";
       var title = document.createElement("div");
       var h3 = document.createElement("h3");
-      h3.textContent = payout.payoutId;
+      h3.textContent = formatDay(payout.arrivalDate) + " payout · " + money(payout.computedNetCents);
       var meta = document.createElement("p");
       meta.className = "pm-payout-meta";
-      meta.textContent = payout.arrivalDate + " · charges " + money(payout.chargeTotalCents) +
+      meta.textContent = "Charges " + money(payout.chargeTotalCents) +
         " · fees " + money(payout.feeTotalCents) +
-        " · refunds " + money(payout.refundTotalCents) +
-        " · net " + money(payout.computedNetCents);
+        " · refunds " + money(payout.refundTotalCents);
       title.appendChild(h3);
       title.appendChild(meta);
+      appendId(title, payout.payoutId);
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "pm-expand";
@@ -144,11 +166,19 @@
         wrap.setAttribute("aria-label", "Breakdown for " + payout.payoutId);
         var table = document.createElement("table");
         table.className = "pm-table";
-        table.innerHTML = "<caption>Charges, fees, and refunds</caption><thead><tr><th scope=\"col\">Type</th><th scope=\"col\">ID</th><th scope=\"col\">Date</th><th scope=\"col\">Detail</th><th scope=\"col\" class=\"num\">Amount</th><th scope=\"col\" class=\"num\">Fee</th><th scope=\"col\" class=\"num\">Net</th></tr></thead>";
+        table.innerHTML = "<caption>Charges, fees, and refunds</caption><thead><tr><th scope=\"col\">Customer</th><th scope=\"col\">Date</th><th scope=\"col\">Detail</th><th scope=\"col\">Type</th><th scope=\"col\" class=\"num\">Amount</th><th scope=\"col\" class=\"num\">Fee</th><th scope=\"col\" class=\"num\">Net</th></tr></thead>";
         var tbody = document.createElement("tbody");
         txnRows(payout).forEach(function (row) {
           var tr = document.createElement("tr");
-          [["Type", row.type], ["ID", row.id], ["Date", row.date], ["Detail", row.detail]].forEach(function (pair) {
+          var who = document.createElement("td");
+          who.setAttribute("data-label", "Customer");
+          who.textContent = row.who;
+          var idLine = document.createElement("div");
+          idLine.className = "pm-id";
+          idLine.textContent = row.id;
+          who.appendChild(idLine);
+          tr.appendChild(who);
+          [["Date", formatDay(row.date)], ["Detail", row.detail], ["Type", row.type]].forEach(function (pair) {
             var td = document.createElement("td");
             td.setAttribute("data-label", pair[0]);
             td.textContent = pair[1];
@@ -169,7 +199,7 @@
         var eq = document.createElement("p");
         eq.className = "pm-eq";
         var bank = payout.bankDeposit
-          ? "Bank deposit " + payout.bankDeposit.depositId + " on " + payout.bankDeposit.date + " is " + money(payout.bankDeposit.amountCents) + "."
+          ? "Bank deposit on " + formatDay(payout.bankDeposit.date) + " is " + money(payout.bankDeposit.amountCents) + " (" + payout.bankDeposit.depositId + ")."
           : "No bank deposit matched this payout.";
         eq.textContent = "Net " + money(payout.computedNetCents) + " = charges " +
           money(payout.chargeTotalCents) + " − fees " + money(payout.feeTotalCents) +
@@ -211,7 +241,7 @@
           : linked.status === "unmatched"
             ? "Left unmatched."
             : "Waiting in Review.";
-      row.textContent = dep.depositId + " · " + dep.date + " · " + dep.description + " · " + money(dep.amountCents) + ". " + status;
+      row.textContent = dep.description + " · " + formatDay(dep.date) + " · " + money(dep.amountCents) + ". " + status + " " + dep.depositId;
       host.appendChild(row);
     });
   }
@@ -230,23 +260,23 @@
       var article = document.createElement("article");
       article.className = "pm-match";
       var h3 = document.createElement("h3");
-      h3.textContent = item.paymentId + " · " + money(item.amountCents);
+      h3.textContent = paymentTitle(item);
       var meta = document.createElement("p");
       meta.className = "pm-meta";
-      meta.textContent = item.date + " · " + sourceLabel(item.source) +
-        (item.customer ? " · " + item.customer : "") +
+      meta.textContent = formatDay(item.date) + " · " + sourceLabel(item.source) +
         " · " + invoiceLabel(item.invoiceIds);
       var reason = document.createElement("p");
       reason.className = "pm-reason";
       reason.textContent = item.reason;
       article.appendChild(h3);
       article.appendChild(meta);
-      if (item.description) {
+      if (item.description && item.description !== item.customer) {
         var desc = document.createElement("p");
         desc.className = "pm-meta";
         desc.textContent = item.description;
         article.appendChild(desc);
       }
+      appendId(article, item.paymentId);
       article.appendChild(reason);
       host.appendChild(article);
     });
@@ -262,8 +292,7 @@
       var opt = document.createElement("option");
       opt.value = inv.invoiceId;
       var remain = state.remaining[inv.invoiceId] || 0;
-      opt.textContent = inv.invoiceId + " · " + inv.customer + " · " + money(inv.amountCents) +
-        " · open " + money(remain);
+      opt.textContent = inv.customer + " · " + money(inv.amountCents) + " · " + inv.invoiceId;
       if (remain <= 0) opt.disabled = true;
       if (selectedIds && selectedIds[0] === inv.invoiceId) opt.selected = true;
       frag.appendChild(opt);
@@ -289,23 +318,23 @@
       article.className = "pm-review-item";
       article.setAttribute("data-review-id", item.paymentId);
       var h3 = document.createElement("h3");
-      h3.textContent = item.paymentId + " · " + money(item.amountCents);
+      h3.textContent = paymentTitle(item);
       var meta = document.createElement("p");
       meta.className = "pm-meta";
-      meta.textContent = item.date + " · " + sourceLabel(item.source) +
-        (item.customer ? " · " + item.customer : "") +
+      meta.textContent = formatDay(item.date) + " · " + sourceLabel(item.source) +
         (item.status === "unmatched" ? " · left unmatched" : "");
       var reason = document.createElement("p");
       reason.className = "pm-reason";
       reason.textContent = item.reason;
       article.appendChild(h3);
       article.appendChild(meta);
-      if (item.description) {
+      if (item.description && item.description !== item.customer) {
         var desc = document.createElement("p");
         desc.className = "pm-meta";
         desc.textContent = item.description;
         article.appendChild(desc);
       }
+      appendId(article, item.paymentId);
       article.appendChild(reason);
       if (item.suggestedInvoiceIds.length) {
         var sug = document.createElement("p");
@@ -359,6 +388,18 @@
         var select = document.createElement("select");
         select.id = selectId;
         select.appendChild(invoiceOptions(item.suggestedInvoiceIds));
+        var current = document.createElement("p");
+        current.className = "pm-pick-current";
+        current.id = selectId + "-current";
+        function syncPick() {
+          var chosen = state.invoices.filter(function (inv) { return inv.invoiceId === select.value; })[0];
+          current.textContent = chosen
+            ? "Selected: " + chosen.customer + ", " + chosen.invoiceId + ", " + money(chosen.amountCents) +
+              ", open " + money(state.remaining[chosen.invoiceId] || 0)
+            : "No invoice selected.";
+        }
+        select.addEventListener("change", syncPick);
+        syncPick();
         var apply = document.createElement("button");
         apply.type = "button";
         apply.className = "btn btn-ghost";
@@ -383,6 +424,7 @@
         });
         pick.appendChild(label);
         pick.appendChild(select);
+        pick.appendChild(current);
         pick.appendChild(apply);
         article.appendChild(pick);
       }
@@ -532,8 +574,6 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     bind();
-    var totals = $("#pm-totals-wrap");
-    if (totals && window.matchMedia("(max-width: 719.98px)").matches) totals.open = false;
     loadSample();
   });
 })();

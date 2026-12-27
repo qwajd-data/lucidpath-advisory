@@ -103,7 +103,6 @@
 
   <main id="main" class="demo-page pm-page" tabindex="-1">
     <div class="container">
-      <a class="demo-back" href="../../demos.html">← All demos</a>
       <div class="section-head">
         <div class="demo-kicker">
           <span class="sample-pill">Fictional November books · Redbud Workshop</span>
@@ -121,20 +120,24 @@
         </div>
       </div>
 
-      <details class="pm-totals-wrap" id="pm-totals-wrap" open>
-        <summary>November totals</summary>
-        <dl class="pm-totals" aria-live="polite">
+      <div class="pm-totals-block">
+        <dl class="pm-totals pm-totals-primary" aria-live="polite">
           <div><dt>Bank deposits</dt><dd id="tot-bank">—</dd></div>
           <div><dt>Stripe payout nets</dt><dd id="tot-payouts">—</dd></div>
-          <div><dt>Wires, checks, and other deposits</dt><dd id="tot-other">—</dd></div>
-          <div><dt>Stripe fees</dt><dd id="tot-fees">—</dd></div>
-          <div><dt>Refunds</dt><dd id="tot-refunds">—</dd></div>
           <div><dt>Matched to invoices</dt><dd id="tot-matched">—</dd></div>
           <div><dt>Waiting for review</dt><dd id="tot-review">—</dd></div>
-          <div><dt>Left unmatched</dt><dd id="tot-unmatched">—</dd></div>
-          <div><dt>Invoice amount still open</dt><dd id="tot-open">—</dd></div>
         </dl>
-      </details>
+        <details class="pm-totals-more" id="pm-totals-more">
+          <summary>More totals</summary>
+          <dl class="pm-totals">
+            <div><dt>Wires, checks, and other deposits</dt><dd id="tot-other">—</dd></div>
+            <div><dt>Stripe fees</dt><dd id="tot-fees">—</dd></div>
+            <div><dt>Refunds</dt><dd id="tot-refunds">—</dd></div>
+            <div><dt>Left unmatched</dt><dd id="tot-unmatched">—</dd></div>
+            <div><dt>Invoice amount still open</dt><dd id="tot-open">—</dd></div>
+          </dl>
+        </details>
+      </div>
 
       <section class="panel pm-panel" id="panel-payouts" role="tabpanel" data-pm-panel="payouts" aria-labelledby="tab-payouts">
         <h2>Stripe payouts and bank deposits</h2>
