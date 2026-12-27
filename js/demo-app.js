@@ -18,6 +18,21 @@
     pro: ["home", "services", "book", "ask", "rewards"]
   };
 
+  var SERVICES = {
+    "Glow facial": {
+      length: "50 minutes",
+      detail: "A sample hydration facial. Arrive with a clean face. The studio holds one late opening on Thursday evenings."
+    },
+    "Restorative massage": {
+      length: "60 minutes",
+      detail: "A sample full-body massage in a quiet recovery room. Ask for a firmer or lighter pressure note at booking."
+    },
+    "Scalp ritual": {
+      length: "40 minutes",
+      detail: "A sample scalp treatment with a short rest afterward. This is the perk named on the rewards card at 240 points."
+    }
+  };
+
   function setPush(title, body) {
     var banner = D.$("#phone-push");
     banner.hidden = false;
@@ -53,13 +68,13 @@
     if (state.tab === "home") {
       body.innerHTML = '<div class="app-hero"><p>Montrose · sample studio</p><h2>Lumen &amp; Leaf</h2><p>Skin, massage, and quiet recovery rooms.</p></div><div class="app-sheet"><article class="app-card"><h3>Today</h3><p>Open 9:00 AM – 7:00 PM. Walk-ins waitlisted after 4:00 PM.</p></article><article class="app-card"><h3>Member note</h3><p>This studio is fictional. The app is a browser demo.</p></article></div>';
     } else if (state.tab === "services") {
-      body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif;padding-top:.4rem">Services</h2><p class="app-pick-note" id="svc-pick-note" role="status"></p><button type="button" class="app-svc" data-pick="Glow facial"><strong>Glow facial</strong><span>50 minutes · sample menu</span></button><button type="button" class="app-svc" data-pick="Restorative massage"><strong>Restorative massage</strong><span>60 minutes</span></button><button type="button" class="app-svc" data-pick="Scalp ritual"><strong>Scalp ritual</strong><span>40 minutes</span></button></div>';
+      body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif;padding-top:.4rem">Services</h2><p class="app-pick-note" id="svc-pick-note" role="status"></p><p class="app-pick-detail" id="svc-pick-detail"></p><button type="button" class="app-svc" data-pick="Glow facial"><strong>Glow facial</strong><span>50 minutes · sample menu</span></button><button type="button" class="app-svc" data-pick="Restorative massage"><strong>Restorative massage</strong><span>60 minutes</span></button><button type="button" class="app-svc" data-pick="Scalp ritual"><strong>Scalp ritual</strong><span>40 minutes</span></button></div>';
       markPickedService();
     } else if (state.tab === "book") {
       body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif">Book</h2><p style="font-size:.8rem;color:#57534e">Pick a service, day, and time. Saved on this phone only.</p><p id="svc-slots-label" style="margin-top:.6rem;font-size:.75rem;font-weight:700">Service</p><div class="slot-grid" id="svc-slots" role="group" aria-labelledby="svc-slots-label"></div><p id="day-slots-label" style="margin-top:.6rem;font-size:.75rem;font-weight:700">Day</p><div class="slot-grid" id="day-slots" role="group" aria-labelledby="day-slots-label"></div><p id="time-slots-label" style="margin-top:.6rem;font-size:.75rem;font-weight:700">Time</p><div class="slot-grid" id="time-slots" role="group" aria-labelledby="time-slots-label"></div><button type="button" class="app-btn" id="confirm-book">Confirm booking</button><p id="book-confirm" role="status" style="margin-top:.5rem;font-size:.8rem"></p></div>';
       fillSlots();
       if (state.booked) {
-        D.$("#book-confirm").textContent = "Saved: " + state.service + " · " + state.day + " · " + state.slot + ". Nothing was sent to a server.";
+        D.$("#book-confirm").textContent = "Saved: " + state.service + " · " + state.day + " · " + state.slot + ". " + (SERVICES[state.service] ? SERVICES[state.service].detail : "") + " Nothing was sent to a server.";
       }
     } else if (state.tab === "ask") {
       body.innerHTML = '<div class="app-sheet"><h2 style="font-family:Fraunces,serif">Concierge</h2><p style="font-size:.8rem;color:#57534e">Answers from the sample studio notes.</p><div class="slot-grid"><button type="button" data-ask="hours">Hours</button><button type="button" data-ask="parking">Parking</button><button type="button" data-ask="cancel">Cancel</button></div><p id="ask-answer" style="margin-top:.7rem;font-size:.82rem;color:#44403c">Ask a sample question.</p></div>';
@@ -78,7 +93,10 @@
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
     var note = D.$("#svc-pick-note");
-    if (note) note.textContent = "Selected: " + state.service + ".";
+    var detail = D.$("#svc-pick-detail");
+    var info = SERVICES[state.service] || SERVICES["Glow facial"];
+    if (note) note.textContent = "Selected: " + state.service + " · " + info.length + ".";
+    if (detail) detail.textContent = info.detail;
   }
 
   function fillSlots() {
@@ -199,8 +217,8 @@
         state.booked = true;
         var confirm = D.$("#book-confirm");
         confirm.setAttribute("role", "status");
-        confirm.textContent = "Saved: " + state.service + " · " + state.day + " · " + state.slot + ". Nothing was sent to a server.";
-        setPush("Booking saved", state.service + " on " + state.day + " at " + state.slot + ".");
+        confirm.textContent = "Saved: " + state.service + " · " + state.day + " · " + state.slot + ". " + (SERVICES[state.service] ? SERVICES[state.service].detail : "") + " Nothing was sent to a server.";
+        setPush("Booking saved", state.service + " on " + state.day + " at " + state.slot + ". " + (SERVICES[state.service] ? SERVICES[state.service].length : "") + ".");
       }
       var ask = event.target.closest("[data-ask]");
       if (ask) {
@@ -221,7 +239,8 @@
       }
     });
     D.$("#send-push").addEventListener("click", function () {
-      setPush("Lumen & Leaf", "Your Thursday glow facial still has one sample opening at 4:30 PM.");
+      var info = SERVICES[state.service] || SERVICES["Glow facial"];
+      setPush("Lumen & Leaf", "Your " + state.service.toLowerCase() + " still has one sample opening. " + info.detail);
     });
     onTier(tiers.get());
   }

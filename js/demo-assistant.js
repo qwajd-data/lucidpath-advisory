@@ -163,42 +163,123 @@
     });
   }
 
+  function namedAccount(query) {
+    var q = String(query || "").toLowerCase();
+    return ACCOUNTS.filter(function (row) {
+      return q.indexOf(row.name.toLowerCase()) !== -1 || q.indexOf(row.id.toLowerCase()) !== -1;
+    })[0] || null;
+  }
+
+  function showAccountFilter(status) {
+    state.filter = status;
+    D.$all("[data-filter]").forEach(function (btn) {
+      var on = btn.getAttribute("data-filter") === status;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderTable();
+  }
+
+  function financeRestricted(tier) {
+    return tier === "pro" && ROLE_ACCESS[state.role].libs.indexOf("finance") === -1;
+  }
+
+  function opsRestricted(tier) {
+    return tier === "pro" && ROLE_ACCESS[state.role].libs.indexOf("ops") === -1;
+  }
+
   function answer(raw, tier) {
     var q = raw.toLowerCase();
-    var wantsOverdue = /overdue|past due|collections|hold/.test(q);
-    var wantsPolicy = /escalat|policy|handbook|sop|checklist|onboard/.test(q);
+    var wantsCredit = /credit hold|lift a hold|hold rules|credit-hold/.test(q);
+    var wantsOverdue = /overdue|past due|collections/.test(q);
+    var wantsWatch = /\bwatch\b/.test(q);
+    var wantsCurrent = /\bcurrent\b/.test(q) && /account/.test(q);
+    var wantsInvoiceDoc = /invoice handling|invoice guide|bill of lading|disputed charge/.test(q);
+    var wantsSafety = /yard safety|high-vis|near miss|yellow line/.test(q);
+    var wantsAccounts = /overdue|past due|account|crm|collections|invoice aging/.test(q);
+    var account = namedAccount(raw);
 
-    if (tier === "pro" && wantsOverdue && ROLE_ACCESS[state.role].libs.indexOf("finance") === -1 && state.role === "operations") {
+    if (wantsCredit) {
+      if (financeRestricted(tier) || (tier === "pro" && state.role === "operations")) {
+        addMsg("bot", "Credit-hold rules are limited to Finance and Executive in this sample. Operations does not receive that document.");
+        addLog("Restricted credit-hold lookup");
+        return;
+      }
+      var credit = DOCS.filter(function (d) { return d.id === "credit"; })[0];
+      addMsg("bot", credit.text + " Source: " + citeButton(credit) + ".");
+      addLog("Answered from Credit Hold Rules");
+      return;
+    }
+
+    if (tier === "pro" && (wantsOverdue || wantsAccounts) && financeRestricted(tier) && state.role === "operations") {
       addMsg("bot", "Operations can see the dispatch side of an account, but invoice aging sits with Finance. Switch to Finance or Executive to open that source. Sample restriction for this fictional company.");
       addLog("Restricted overdue lookup for Operations");
       return;
     }
-    if (tier === "pro" && /credit hold|lift a hold/.test(q) && state.role !== "executive" && state.role !== "finance") {
-      addMsg("bot", "Credit-hold rules are limited to Finance and Executive in this sample. Operations does not receive that document.");
-      addLog("Restricted credit-hold lookup");
+    if (tier === "pro" && wantsInvoiceDoc && financeRestricted(tier)) {
+      addMsg("bot", "Invoice handling sits in the Finance library. Switch to Finance or Executive to open that guide. Sample restriction for this fictional company.");
+      addLog("Restricted invoice-guide lookup");
+      return;
+    }
+    if (tier === "pro" && wantsSafety && opsRestricted(tier)) {
+      addMsg("bot", "Yard safety notes sit in the Operations library. Switch to Operations or Executive to open that brief. Sample restriction for this fictional company.");
+      addLog("Restricted yard-safety lookup");
       return;
     }
 
-    if (tier === "starter" && /overdue|past due|account|invoice|crm|collections/.test(q)) {
-      addMsg("bot", "Account lookup sits in the Standard sample, which connects one structured data source. This Starter view answers from the document library only. Try a handbook, SOP, or checklist question.");
+    if (tier === "starter" && wantsAccounts && !wantsInvoiceDoc) {
+      addMsg("bot", "Account lookup sits in the Standard sample, which connects one structured data source. This Starter view answers from the document library only. Try a handbook, SOP, invoice-handling, or checklist question.");
       addLog("Starter view kept the question on documents");
+      return;
+    }
+
+    if ((tier === "standard" || tier === "pro") && account) {
+      var statusLine = account.status === "current" ? "current" : account.status + (account.days ? " · " + account.days + " days" : "");
+      showAccountFilter(account.status);
+      if (D.$("#query-box")) {
+        D.$("#query-box").hidden = false;
+        D.$("#query-box").textContent = "SELECT account_id, name, lane, status, days_overdue\nFROM sample_invoices\nWHERE account_id = '" + account.id + "';";
+      }
+      addMsg("bot", account.name + " (" + account.id + ") is on the " + account.lane + " lane and is " + statusLine + ". This lookup uses the sample invoice table for the fictional company.");
+      addLog("Account lookup · " + account.name);
       return;
     }
 
     if ((tier === "standard" || tier === "pro") && wantsOverdue) {
       var overdue = ACCOUNTS.filter(function (a) { return a.status === "overdue"; });
-      var policy = DOCS.filter(function (d) { return d.id === "escalate"; })[0];
+      var citeDoc = DOCS.filter(function (d) { return d.id === (opsRestricted(tier) ? "invoice" : "escalate"); })[0];
+      var policyLine = opsRestricted(tier)
+        ? " Finance holds disputed invoices for the first 10 days while the account is reviewed."
+        : " The escalation policy says to notify Finance after 14 days and pause premium pickups.";
       D.$("#query-box").hidden = false;
       D.$("#query-box").textContent = "SELECT account_id, name, days_overdue\nFROM sample_invoices\nWHERE status = 'overdue'\nORDER BY days_overdue DESC;";
-      state.filter = "overdue";
-      D.$all("[data-filter]").forEach(function (btn) {
-        var on = btn.getAttribute("data-filter") === "overdue";
-        btn.classList.toggle("is-on", on);
-        btn.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      renderTable();
-      addMsg("bot", overdue.length + " sample accounts are overdue: " + overdue.map(function (a) { return a.name; }).join(", ") + ". The escalation policy says to notify Finance after 14 days and pause premium pickups. Source: " + citeButton(policy) + ".");
+      showAccountFilter("overdue");
+      addMsg("bot", overdue.length + " sample accounts are overdue: " + overdue.map(function (a) { return a.name + " (" + a.days + " days)"; }).join(", ") + "." + policyLine + " Source: " + citeButton(citeDoc) + ".");
       addLog("Hybrid question · overdue accounts + escalation policy");
+      return;
+    }
+
+    if ((tier === "standard" || tier === "pro") && wantsWatch) {
+      var watch = ACCOUNTS.filter(function (a) { return a.status === "watch"; });
+      showAccountFilter("watch");
+      if (D.$("#query-box")) {
+        D.$("#query-box").hidden = false;
+        D.$("#query-box").textContent = "SELECT account_id, name, days_overdue\nFROM sample_invoices\nWHERE status = 'watch';";
+      }
+      addMsg("bot", watch.length + " sample account is on watch: " + watch.map(function (a) { return a.name + " (" + a.days + " days, " + a.lane + " lane)"; }).join(", ") + ". Watch status is synthetic sample data.");
+      addLog("Structured question · watch accounts");
+      return;
+    }
+
+    if ((tier === "standard" || tier === "pro") && wantsCurrent) {
+      var current = ACCOUNTS.filter(function (a) { return a.status === "current"; });
+      showAccountFilter("current");
+      if (D.$("#query-box")) {
+        D.$("#query-box").hidden = false;
+        D.$("#query-box").textContent = "SELECT account_id, name, lane\nFROM sample_invoices\nWHERE status = 'current';";
+      }
+      addMsg("bot", current.length + " sample accounts are current: " + current.map(function (a) { return a.name + " (" + a.lane + " lane)"; }).join(", ") + ". Current status is synthetic sample data.");
+      addLog("Structured question · current accounts");
       return;
     }
 
@@ -229,7 +310,10 @@
     list.replaceChildren();
     DOCS.filter(function (doc) {
       if (!allowedDoc(doc, tier)) return false;
-      if (!q) return ["handbook", "onboard", "comply", "escalate"].indexOf(doc.id) !== -1;
+      if (!q) {
+        var featured = ["handbook", "onboard", "comply", "escalate", "safety", "invoice", "credit", "privacy"];
+        return featured.indexOf(doc.id) !== -1;
+      }
       return (doc.title + " " + doc.text).toLowerCase().indexOf(q) !== -1;
     }).slice(0, 8).forEach(function (doc) {
       var li = document.createElement("li");
@@ -381,7 +465,7 @@
           return;
         }
         D.$("#exec-output").hidden = false;
-        D.$("#exec-output").textContent = "Harborline sample summary: three accounts are overdue past 14 days, the escalation policy asks Operations to pause premium pickups, and Finance still holds disputed invoices for the first 10 days. Synthetic figures for a fictional company.";
+        D.$("#exec-output").textContent = "Harborline sample summary for the Executive role: Red Oak Foods is 18 days overdue, Northline Clinic Supply is 21 days overdue, and Pine Yard Metals is 16 days overdue. Cedar Wharf is on watch at 9 days. The escalation policy asks Operations to pause premium pickups after 14 days, and Finance still holds disputed invoices for the first 10 days. Synthetic figures for a fictional company.";
         addLog("Executive summary generated");
       });
     }
