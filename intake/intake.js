@@ -400,8 +400,11 @@
     answers: {},
     submitting: false,
     summaryText: "",
-    subject: ""
+    subject: "",
+    startedAt: Date.now()
   };
+  var MIN_FILL_MS = 4000;
+  var MIN_RESUBMIT_MS = 20000;
 
   function serviceById(id) {
     for (var i = 0; i < SERVICES.length; i += 1) {
@@ -1037,6 +1040,7 @@
       if (result && (result.success === "false" || result.success === false)) {
         throw new Error(result.message || "FormSubmit rejected the request");
       }
+      try { sessionStorage.setItem("lp-intake-sent", String(Date.now())); } catch (err) {}
       showSuccess(data);
     }).catch(function () {
       showError(data);
@@ -1144,6 +1148,17 @@
       goNext();
       return;
     }
+    if (Date.now() - state.startedAt < MIN_FILL_MS) {
+      announce("Please take a moment to review your answers, then send again.");
+      return;
+    }
+    try {
+      var lastSent = Number(sessionStorage.getItem("lp-intake-sent") || "0");
+      if (lastSent && Date.now() - lastSent < MIN_RESUBMIT_MS) {
+        announce("An intake was just sent. Wait a few seconds before sending another.");
+        return;
+      }
+    } catch (err) {}
     if (!validateThrough(4) || !validateStep(4)) return;
     sendIntake(collectPayload());
   });

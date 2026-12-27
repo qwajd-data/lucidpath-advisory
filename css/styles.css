@@ -842,6 +842,8 @@ body.modal-open {
 .a11y-copy h2 { margin-top: 1.6rem; font-size: 1.25rem; }
 .a11y-copy p { margin-top: .7rem; color: var(--text-soft); }
 .a11y-copy .cred-list { margin-top: .8rem; }
+.legal-copy .legal-ctas { margin-top: 1.5rem; }
+.not-found .hero-ctas { margin-top: 1.5rem; }
 
 .cred-list { margin-top: 1.15rem; display: grid; gap: .45rem; }
 .cred-list li {
@@ -923,7 +925,8 @@ body.modal-open {
   }
   .footer-nav a[href="https://qwajd-data.github.io/"] { grid-column: 1 / -1; }
   .footer-nav a[href="accessibility.html"],
-  .footer-nav a[href="../accessibility.html"] { grid-column: 1 / -1; }
+  .footer-nav a[href="../accessibility.html"],
+  .footer-nav a[href="/accessibility.html"] { grid-column: 1 / -1; }
   .footer-cta { display: none; }
   .footer-role, .footer-founder { font-size: .78rem; }
   .footer-role { white-space: nowrap; }
