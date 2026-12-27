@@ -1148,6 +1148,7 @@
       goNext();
       return;
     }
+    if (!validateThrough(4) || !validateStep(4)) return;
     if (Date.now() - state.startedAt < MIN_FILL_MS) {
       announce("Please take a moment to review your answers, then send again.");
       return;
@@ -1159,7 +1160,6 @@
         return;
       }
     } catch (err) {}
-    if (!validateThrough(4) || !validateStep(4)) return;
     sendIntake(collectPayload());
   });
 

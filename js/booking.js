@@ -746,17 +746,6 @@
     if (submitting) return;
     var payload = collectPayload();
     if (payload.honey) return;
-    if (openedAt && Date.now() - openedAt < MIN_FILL_MS) {
-      announce("Please take a moment to review the booking details, then send again.");
-      return;
-    }
-    try {
-      var lastSent = Number(sessionStorage.getItem("lp-booking-sent") || "0");
-      if (lastSent && Date.now() - lastSent < MIN_RESUBMIT_MS) {
-        announce("A booking request was just sent. Wait a few seconds before sending another.");
-        return;
-      }
-    } catch (err) {}
     if (!validate(payload)) {
       announce("Please complete the required booking fields.");
       if (!payload.date) {
@@ -771,6 +760,17 @@
       }
       return;
     }
+    if (openedAt && Date.now() - openedAt < MIN_FILL_MS) {
+      announce("Please take a moment to review the booking details, then send again.");
+      return;
+    }
+    try {
+      var lastSent = Number(sessionStorage.getItem("lp-booking-sent") || "0");
+      if (lastSent && Date.now() - lastSent < MIN_RESUBMIT_MS) {
+        announce("A booking request was just sent. Wait a few seconds before sending another.");
+        return;
+      }
+    } catch (err) {}
     submitBooking(payload);
   });
 
