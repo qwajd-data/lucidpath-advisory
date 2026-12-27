@@ -99,7 +99,7 @@ main:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   color: var(--accent);
 }
 
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none; }
 .brand img { width: 36px; height: 36px; border-radius: 9px; }
 .brand-name {
   display: block; font-family: var(--display); font-weight: 600; font-size: 1.15rem; line-height: 1;
@@ -166,7 +166,7 @@ h1 {
 }
 .btn svg { width: 18px; height: 18px; }
 .btn:hover { background: #0c5f59; }
-.text-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: none; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .noscript { margin-top: 12px; color: var(--clay); font-size: 14px; }
 
@@ -316,7 +316,7 @@ h1 {
 .next-when { margin-top: 3px; font-size: 14.5px; font-weight: 700; }
 .next-what { color: #4a5852; font-size: 13px; }
 .linkish {
-  margin-top: 4px; padding: 0; border: 0; background: none; color: var(--accent);
+  margin-top: 4px; padding: 8px 0; min-height: 44px; border: 0; background: none; color: var(--accent);
   font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;
 }
 .addr { display: flex; gap: 8px; }
@@ -361,7 +361,7 @@ h1 {
 .preview-title { margin-top: 6px; font-size: 14.5px; font-weight: 700; }
 .preview-body { margin-top: 2px; font-size: 13px; color: #3d4a44; line-height: 1.4; }
 .preview-btn, .in-triggers button {
-  margin-top: 10px; width: 100%; border: 0; border-radius: 999px; padding: 9px 12px;
+  margin-top: 10px; width: 100%; min-height: 44px; border: 0; border-radius: 999px; padding: 9px 12px;
   background: var(--pine); color: #fff; font-size: 13px; font-weight: 700;
 }
 .preview-btn:hover, .in-triggers button:hover, .app-btn:hover { background: var(--pine-2); }
