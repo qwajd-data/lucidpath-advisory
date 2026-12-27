@@ -37,9 +37,15 @@
     <loc>https://lucidpathadvisory.com/intake/</loc>
   </url>
   <url>
+    <loc>https://lucidpathadvisory.com/privacy.html</loc>
+  </url>
+  <url>
     <loc>https://lucidpathadvisory.com/security.html</loc>
   </url>
   <url>
     <loc>https://lucidpathadvisory.com/services.html</loc>
+  </url>
+  <url>
+    <loc>https://lucidpathadvisory.com/terms.html</loc>
   </url>
 </urlset>

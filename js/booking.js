@@ -64,6 +64,9 @@
   var selectedTime = "";
   var lastPayload = null;
   var submitting = false;
+  var openedAt = 0;
+  var MIN_FILL_MS = 2500;
+  var MIN_RESUBMIT_MS = 20000;
 
   function pad(n) {
     return n < 10 ? "0" + n : String(n);
@@ -425,6 +428,7 @@
     resetFormState(topic);
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
+    openedAt = Date.now();
     lockScroll();
     var closeBtn = modal.querySelector("[data-booking-close]");
     if (closeBtn) closeBtn.focus();
@@ -619,6 +623,7 @@
         throw new Error(data.message || "FormSubmit rejected the request");
       }
       lastPayload = payload;
+      try { sessionStorage.setItem("lp-booking-sent", String(Date.now())); } catch (err) {}
       fillSuccess(payload);
       showView("success");
       announce("Request sent for " + payload.dateLabel + " at " + payload.time + " Central Time.");
@@ -755,6 +760,17 @@
       }
       return;
     }
+    if (openedAt && Date.now() - openedAt < MIN_FILL_MS) {
+      announce("Please take a moment to review the booking details, then send again.");
+      return;
+    }
+    try {
+      var lastSent = Number(sessionStorage.getItem("lp-booking-sent") || "0");
+      if (lastSent && Date.now() - lastSent < MIN_RESUBMIT_MS) {
+        announce("A booking request was just sent. Wait a few seconds before sending another.");
+        return;
+      }
+    } catch (err) {}
     submitBooking(payload);
   });
 
