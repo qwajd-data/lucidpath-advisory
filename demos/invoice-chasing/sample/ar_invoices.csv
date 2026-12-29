@@ -1,0 +1,17 @@
+invoice_id,customer,contact_name,contact_email,amount,amount_paid,due_date,last_contact_date,last_contact_note,contact_count,disputed,promise_date,promise_note
+INV-2401,Alief Dental Group,Maya Chen,maya.chen@aliefdental.example,1240.00,0.00,2026-12-18,,,0,no,,
+INV-2402,Westheimer Yoga,Luis Ortega,luis.ortega@westheimeryoga.example,680.00,0.00,2026-12-20,2026-12-23,Friendly reminder emailed,1,no,,
+INV-2403,Midtown Print Shop,Dana Brooks,dana.brooks@midtownprint.example,2150.00,0.00,2026-12-08,2026-12-16,Friendly reminder emailed,1,no,,
+INV-2404,Heights Veterinary,Priya Shah,priya.shah@heightsvet.example,890.00,0.00,2026-11-22,2026-12-10,Firm follow-up emailed,2,no,,
+INV-2405,East End Cafe,Omar Haddad,omar.haddad@eastendcafe.example,4200.00,0.00,2026-11-10,2026-12-02,Final notice emailed,2,no,,
+INV-2406,Memorial Counsel,Helen Park,helen.park@memorialcounsel.example,7850.00,0.00,2026-12-12,,,0,no,,
+INV-2407,Spring Branch Clinic,Chris Nguyen,chris.nguyen@springbranchclinic.example,1560.00,0.00,2026-12-05,2026-12-12,Customer wrote that the delivery date on the invoice is wrong,1,yes,,
+INV-2408,Third Ward Studio,Asha Reed,asha.reed@thirdwardstudio.example,3100.00,1200.00,2026-12-01,2026-12-08,Partial payment received,1,no,,
+INV-2409,Galleria Retail Co,Ben Walsh,ben.walsh@galleriaretail.example,2400.00,0.00,2026-12-10,2026-12-18,Customer said payment would go out the first week of January,1,no,2027-01-06,Will pay after the holiday inventory count
+INV-2410,Bellaire Family Dental,Nora Ellis,nora.ellis@bellairedental.example,540.00,0.00,2026-12-22,,,0,no,,
+INV-2411,Katy Youth Soccer,Sam Ruiz,sam.ruiz@katyyouthsoccer.example,1875.00,0.00,2026-11-28,2026-12-12,Firm follow-up emailed,2,no,,
+INV-2412,Sugar Land Offices,Kim Alvarez,kim.alvarez@sugarlandoffices.example,6200.00,0.00,2026-12-15,,,0,no,,
+INV-2413,Downtown Cowork,Jordan Hale,jordan.hale@downtowncowork.example,980.00,0.00,2026-12-16,2026-12-26,Third reminder emailed,3,no,,
+INV-2414,Pearland Auto Body,Rita Gomez,rita.gomez@pearlandauto.example,1120.00,0.00,2026-12-19,2026-12-21,Customer promised to pay on December 24,1,no,2026-12-24,Will pay on December 24
+INV-2415,Cypress Community Church,Paul Ingram,paul.ingram@cypresschurch.example,430.00,0.00,2026-11-18,2026-12-08,Firm follow-up emailed,2,no,,
+INV-2416,Montrose Bookshop,Elena Voss,elena.voss@montrosebookshop.example,760.00,0.00,2026-12-14,,,0,no,,
